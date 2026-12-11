@@ -68,6 +68,7 @@ def inline(s):
             return f'<a href="{url}">{text}</a>'
         return f"<code>{text}</code>"
 
+    s = re.sub(r"!\[([^\]]*)\]\((https://[^)\s]+)\)", r'<img class="ico" src="\2" alt="" width="24" height="24" loading="lazy">', s)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<!\*)\*(?!\s)([^*]+?)\*(?!\*)", r"<em>\1</em>", s)
@@ -362,6 +363,13 @@ body[data-focus="check"] [data-c="ok"], body[data-focus="check"] [data-c="prob"]
 .qcount { font-family: var(--f-mono); font-size: 12px; color: var(--muted); white-space: nowrap; min-width: 5.5em; }
 #qnone { padding: 24px 0; color: var(--muted); }
 main { scroll-margin-top: 120px; }
+.ico { width: 24px; height: 24px; object-fit: contain; vertical-align: -6px; margin-right: 4px; }
+#qback { font: inherit; font-size: 14px; color: var(--accent); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+#qback:focus-visible, main.filtering .jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main.filtering .jump { cursor: pointer; }
+main.filtering .jump:hover { color: var(--accent); }
+main.filtering .jump::after { content: "Open section \203A"; font-family: var(--f-body); font-size: 13px; font-weight: 500; color: var(--accent); margin-left: 10px; white-space: nowrap; }
+.landed { background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); border-radius: 4px; }
 ::highlight(hb) { background: var(--mid-soft); color: var(--fg); text-decoration: underline; text-decoration-color: var(--mid); }
 .small { font-size: 14px; color: var(--muted); }
 @media (max-width: 560px) { .stickybar .cap { display: none; } .stickybar .wrap { padding-block: 6px; } }
@@ -390,13 +398,47 @@ JS = r"""
   var clear = document.getElementById('qclear');
   var none = document.getElementById('qnone');
   var secs = Array.prototype.slice.call(main.querySelectorAll('section'));
-  var leaves = Array.prototype.slice.call(main.querySelectorAll('.ln, p:not(#qnone), tbody tr, h3, h4'));
+  var leaves = Array.prototype.slice.call(main.querySelectorAll('.ln, p:not(#qnone), tbody tr, h2, h3, h4'));
   var text = new Map();
   leaves.forEach(function (el) { text.set(el, el.textContent.toLowerCase()); });
   var canMark = !!(window.CSS && CSS.highlights && window.Highlight);
   var active = false;
+  var back = document.getElementById('qback');
+  var bar = document.querySelector('.stickybar');
+  var heads = Array.prototype.slice.call(main.querySelectorAll('h2, h3, h4, .lbl'));
+  var resultsY = 0;
+
+  // While results are filtered, headings act as links to their full section.
+  function filtering(on) {
+    main.classList.toggle('filtering', on);
+    heads.forEach(function (h) {
+      h.classList.toggle('jump', on);
+      if (on) { h.tabIndex = 0; h.setAttribute('aria-description', 'Opens the full section'); }
+      else { h.removeAttribute('tabindex'); h.removeAttribute('aria-description'); }
+    });
+    if (on) back.hidden = true;
+    main.querySelectorAll('.landed').forEach(function (el) { el.classList.remove('landed'); });
+  }
+
+  function words() { return q.value.trim().toLowerCase().split(/\s+/).filter(Boolean); }
+
+  // Show the whole page again at this heading, with the search words still highlighted.
+  function open(el) {
+    var terms = words();
+    resultsY = window.scrollY;
+    reset();
+    mark(terms, leaves);
+    back.hidden = false;
+    var head = el.tagName === 'SECTION' ? el.querySelector('h2') : el;
+    head.classList.add('landed');
+    head.tabIndex = -1;
+    head.focus({ preventScroll: true });
+    window.scrollTo({ top: head.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 16, behavior: 'instant' });
+  }
 
   function reset() {
+    filtering(false);
+    back.hidden = true;
     leaves.forEach(function (el) { el.classList.remove('hit'); });
     main.querySelectorAll('[hidden]').forEach(function (el) { if (el !== none) el.hidden = false; });
     none.hidden = true;
@@ -405,10 +447,10 @@ JS = r"""
     active = false;
   }
 
-  function mark(terms) {
+  function mark(terms, els) {
     if (!canMark) return;
     var ranges = [];
-    main.querySelectorAll('.hit').forEach(function (el) {
+    (els || main.querySelectorAll('.hit')).forEach(function (el) {
       if (ranges.length > 3000) return;
       var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       var n;
@@ -430,11 +472,12 @@ JS = r"""
   }
 
   function run() {
-    var terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var terms = words();
     clear.hidden = !terms.length;
     if (!terms.length) { reset(); return; }
     var first = !active;
     active = true;
+    filtering(true);
     var hits = 0;
     leaves.forEach(function (el) {
       var t = text.get(el);
@@ -453,7 +496,7 @@ JS = r"""
     secs.forEach(function (sec) {
       var kids = Array.prototype.slice.call(sec.children).slice(1);
       var pend = [];
-      var any = false;
+      var any = sec.firstElementChild.classList.contains('hit');
       kids.forEach(function (k) {
         var head = /^H[34]$/.test(k.tagName) || k.classList.contains('lbl');
         if (head) {
@@ -477,6 +520,25 @@ JS = r"""
   q.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') q.blur();
     if (e.key === 'Escape') { q.value = ''; run(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!active) return;
+    var a = e.target.closest('a[href]');
+    if (a) {
+      var to = (a.getAttribute('href').charAt(0) === '#') && document.getElementById(a.getAttribute('href').slice(1));
+      if (to && main.contains(to)) { e.preventDefault(); open(to); }
+      return;
+    }
+    var h = e.target.closest('.jump');
+    if (h) open(h);
+  });
+  main.addEventListener('keydown', function (e) {
+    if (active && e.key === 'Enter' && e.target.classList.contains('jump')) { e.preventDefault(); open(e.target); }
+  });
+  back.addEventListener('click', function () {
+    var y = resultsY;
+    run();
+    window.scrollTo({ top: y, behavior: 'instant' });
   });
   clear.addEventListener('click', function () { q.value = ''; run(); q.focus(); });
 })();
@@ -547,6 +609,7 @@ def build(src_path):
       <button id="qclear" type="button" aria-label="Clear search" hidden>&times;</button>
     </div>
     <span class="qcount" id="qcount" aria-live="polite"></span>
+    <button id="qback" type="button" hidden>&lsaquo; Results</button>
   </div>
   <span class="cap">Highlight</span>
   <div class="seg" role="group" aria-label="Highlight lines by confidence">

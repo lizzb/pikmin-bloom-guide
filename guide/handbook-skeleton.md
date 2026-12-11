@@ -163,24 +163,31 @@ What it does: you pick a location on the map, and if the rules below allow it, a
 
 ## 3. Collecting all rare decor
 
+**In short:** hoard 1,000-step seedlings from rare categories until you unlock rare decor. After that, if you have space and nectar, raise them until they get their decor, then release them. 🟡R
+
 ### Rules
-- **Eligible categories** (rare unlocked as of the date shown) ✅D:
+- **Only these categories have rare decor.** The list and counts are from my own notes 🟡R; the dates are from Discord ✅D.
 
-| Category | Since |
-|---|---|
-| Restaurant, Waterside, Bakery, Hair salon | launch set |
-| Supermarket (banana) | 2025-06-13 |
-| Coffee cup | 2025-09-12 |
-| Roadside (coin) | 2025-11-01 |
-| Park (clover and four-leaf clover) | 2026-03-13 |
-| Ice Park | 2026-04-10 |
-| Pharmacy | 2026-06-12 |
-| Stadium, Train (ticket) | 2026-07-10 |
-| Ice Toothbrush, Ice Stadium, Ice Ticket | 2026-08-07 |
+| Category | Rare decor to collect | Regular decor needed to unlock | Rare since |
+|---|---|---|---|
+| ![Restaurant](https://pikmin.wiki.gallery/images/thumb/1/13/Restaurant_icon.png/24px-Restaurant_icon.png) Restaurant | 8 | All 8 | Launch set |
+| ![Café](https://pikmin.wiki.gallery/images/thumb/5/59/Caf%C3%A9_icon.png/24px-Caf%C3%A9_icon.png) Café | 7 coffee cup | All 7 | 2025-09-12 |
+| ![Pharmacy](https://pikmin.wiki.gallery/images/thumb/7/79/Pharmacy_icon.png/24px-Pharmacy_icon.png) Pharmacy | 8 toothbrush | All 8 | 2026-06-12; ice 2026-08-07 |
+| ![Forest](https://pikmin.wiki.gallery/images/thumb/2/20/Forest_icon.png/24px-Forest_icon.png) Forest | 8 stag beetle, 8 acorn | Not noted ❓ | Not noted ❓ |
+| ![Waterside](https://pikmin.wiki.gallery/images/thumb/3/3e/Waterside_icon.png/24px-Waterside_icon.png) Waterside | 7 | All 7 | Launch set |
+| ![Station](https://pikmin.wiki.gallery/images/thumb/9/9a/Station_icon.png/24px-Station_icon.png) Station | 8 ticket | All regular Station decor; count not noted ❓ | 2026-07-10; ice 2026-08-07 |
+| ![Supermarket](https://pikmin.wiki.gallery/images/thumb/6/61/Supermarket_icon.png/24px-Supermarket_icon.png) Supermarket | 7 banana | 14: 7 banana + 7 mushroom | 2025-06-13 |
+| ![Bakery](https://pikmin.wiki.gallery/images/thumb/a/ac/Bakery_icon.png/24px-Bakery_icon.png) Bakery | 7 baguette | All regular Bakery decor; count not noted ❓ | Launch set |
+| ![Hair Salon](https://pikmin.wiki.gallery/images/thumb/b/b7/Hair_Salon_icon.png/24px-Hair_Salon_icon.png) Hair Salon | 7 | All 7 | Launch set |
+| ![Park](https://pikmin.wiki.gallery/images/thumb/0/0d/Park_icon.png/24px-Park_icon.png) Park | 8 clover, 8 four-leaf clover | 16: 8 clover + 8 four-leaf clover | 2026-03-13; ice 2026-04-10 |
+| ![Roadside](https://pikmin.wiki.gallery/images/thumb/2/25/Roadside_icon.png/24px-Roadside_icon.png) Roadside | 8 coin | 32: 3 stickers + coin, 8 of each | 2025-11-01 |
+| ![Stadium](https://pikmin.wiki.gallery/images/thumb/c/cc/Stadium_icon.png/24px-Stadium_icon.png) Stadium | 8 | All 8 | 2026-07-10; ice 2026-08-07 |
 
+- **To check in the app:** open the Decor tab and pick a category. If it says "find all the ___ Pikmin", that category has rare decor. 🟡R
 - **Unlock:** collect every base Pikmin in the category: 7 or 8 for most, 14 for supermarket, 32 for roadside, 16 for park. ✅D Once unlocked, new base Pikmin added later don't undo it. ✅D
 - **Earn points** by growing, getting decor, or releasing a Pikmin in that category. ✅D
 - **Reward:** at a threshold, pick one normal decor Pikmin in the category to collect a gold present and become the rare version. ✅D The rare Pikmin keeps its original geotag. ✅D
+- **Points only count toward the category of that Pikmin or seedling.** A Restaurant huge seedling earns points for Restaurant only. 🟡R
 - **Points** ✅D:
 
 | Action | Points |
@@ -196,6 +203,10 @@ What it does: you pick a location on the map, and if the rules below allow it, a
 ### Cost to collect (from the points above)
 The friendship cost is 212 points to reach 4 hearts. 🟡W With the 5th-feed trick (4 feeds at 1, one at 11) that is about 71 nectar. 🟡C
 
+- Each round of 5 feeds, then a 2-hour wait, costs 5 nectar and gives 15 friendship. 🟡C
+- 14 rounds is 70 nectar and 210 friendship. 🟡C
+- The last 2 points can come from one expedition (1) and finishing flower planting with them in the squad (1), or from 1 or 2 more nectar. 🟡C
+
 | Route | Points each | Cost |
 |---|---|---|
 | Pluck and release at once | 35 | Steps only (1,000 to 5,000 each), no nectar, no slot held |
@@ -209,18 +220,34 @@ The friendship cost is 212 points to reach 4 hearts. 🟡W With the 5th-feed tri
 | 5,000 (3rd) | 143 | 20, ~1,420 | 23, 230k |
 | 10,000 (4th) | 286 | 40, ~2,840 | 46, 460k |
 | 15,000 (5th) | 429 | 60, ~4,260 | 69, 690k |
+| 20,000 (6th) | 572 | 80, ~5,680 | 91, 910k |
+| 25,000 (7th) | 715 | 100, ~7,100 | 114, 1.14M |
+| 30,000 (8th) | 858 | 120, ~8,520 | 137, 1.37M |
 
-All rows 🟡C. **Unlocking a category** costs extra: expected seedlings needed ≈ n × H(n) for a set of n: about 18 for 7, 22 for 8, 46 for 14, 54 for 16, 130 for 32. ❓C (assumes every type is equally likely, which the game doesn't promise)
+All rows 🟡C; from the 6th on they assume 5,000 points per level. **Unlocking a category** costs extra: expected seedlings needed ≈ n × H(n) for a set of n: about 18 for 7, 22 for 8, 46 for 14, 54 for 16, 130 for 32. ❓C (assumes every type is equally likely, which the game doesn't promise)
 
 ### Strategy
-1. **Before unlock:** raise gray-icon Pikmin to 4 hearts; release yellow-icon ones at once. 🟡C
+1. **Before unlock:** raise gray-icon Pikmin to 4 hearts. Keep yellow-icon ones until you unlock if you have space, because points probably don't count before that; release them only if you need the room. 🟡R
 2. **After unlock:** raise rare-category Pikmin if you have nectar and slots, because it earns about 7x the points. Release everything else. 🟡C
 3. **Never release a rare-category Pikmin without decor** if you can raise it first. 5 points against 220+.
 4. Huge seedlings are free release fodder (200 + 20 points).
 5. Releasing is also your storage management, so the points come as a side effect.
+6. **Keep 2 of each Pikmin in a rare category:** one stays as the regular decor, the other goes to collect the rare one. 🟡R
+
+### Choosing which Pikmin to send
+- Check your decor collection first to see which rares you're missing. Once you send a Pikmin, the choice is final, and the next one takes another level. 🟡R
+- There's no rush: the gift stays on the map until you send someone. 🟡R
+- The gift appears where you were when you leveled up, not where the Pikmin you send came from. 🟡R
+
+### Good to know
+- Rare decor Pikmin have more colorful costumes, sparkle in menus, and count as their own entries in the Decor Pikmin badge. 🟡R
+- Until you have the full regular set of a category, the app shows nothing about its rares. 🟡R
+- Park needed only 14 Pikmin before ice was added on 2026-04-10; it needs 16 now. 🟡R
 
 ### Unconfirmed
-- Number of rare Pikmin per category, so no grand total. ❓
+- Whether points count before you unlock a category. Probably not. ❓
+- Whether sticker Pikmin count toward Roadside points, since only the coin has a rare version. Probably yes. ❓
+- Whether the Pikmin you send for a rare gift must already have 4 hearts. ❓
 - Whether a Huge seedling's 200 replaces or adds to the 30. ❓
 - Whether gold seedlings count toward points. ❓
 - Whether the rare gift trip itself earns the 200. ❓

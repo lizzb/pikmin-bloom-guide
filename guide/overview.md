@@ -110,7 +110,7 @@ Points will only count towards the location type the Pikmin/seedling is for. For
 
 
 #### Rare Decor Extra details:
-- NEED CLARIFICATION - will sticker roadside still count towards "roadside" even though theres only coin rare decor, not sticker rare decor?
+- NEED CLARIFICATION - will sticker roadside still count towards "roadside" even though theres only coin rare decor, not sticker rare decor? - pretty sure yes
 - All Rare Decor Pikmin have more colorful costumes compared to their normal counterpart, have sparkles around them when viewed in menus, and are treated as unique Decor Pikmin in the Decor Pikmin Badge
 - When a gift is rewarded, it appears on the map where the level up occurred, rather than the location the Pikmin that is sent to retrieve the gift originates from.
 - Check which categories have rares in your app: Open the Decor tab and select a category; the “find all the ___ pikmin” message indicates that category has rare decor. "If it says "find all the ___ pikmin” there are rares, and if that message isn’t there, there are no rares (yet)"
