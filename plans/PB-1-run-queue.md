@@ -36,7 +36,7 @@ Planned 2026-12-11 from the owner's list; not built yet (owner: "PLAN all of the
 | 2.2 | PB-4 | VERIFY | 2.1 | skipped: builder-verified (plans/PB-4-checklist-names-and-wording.md, Built) |
 | 2.3 | PB-6 | BUILD | 2.2 | 224ca0d: VERIFIED by builder (runner re-checked id→n and Wurst live); theme note repeats per design row, left to PB-5 |
 | 2.4 | PB-6 | VERIFY | 2.3 | skipped: builder-verified (plans/PB-6-event-categories-and-availability.md, Built) |
-| 2.5 | PB-5 | BUILD | 2.4 |  |
+| 2.5 | PB-5 | BUILD | 2.4 | running main 2026-12-11 14:04 |
 | 2.6 | PB-5 | VERIFY | 2.5 |  |
 
 ### Phase 3: helper pages
