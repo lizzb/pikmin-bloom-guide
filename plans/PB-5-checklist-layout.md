@@ -20,6 +20,7 @@ Pikipedia has a black-on-transparent 64 x 64 icon per place category, named `<na
 3. If an icon fails to load, the title still shows without a gap.
 4. The list has two parts: place categories, then a divider heading "Event decor" (with the Special icon). No collapsible "Events" group remains; every event category is its own collapsible section, and Expand all / Collapse all covers them all.
 5. A category with a theme label shows it on its own line under the title, in a style unlike both the title and the availability lines (for example small capitals in the accent color).
+5a. In a category with several designs, the theme label shows once, under the category title, not on every design row (PB-6 left it repeated; runner, row 2.3).
 6. Each availability line from PB-6 is on its own line under that, in the muted style.
 7. Search still finds a category by its theme label and by event name in its availability lines.
 8. Checked at 375 px and desktop width, light and dark.
