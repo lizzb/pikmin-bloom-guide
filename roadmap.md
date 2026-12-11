@@ -6,7 +6,7 @@ new work gets the next PB number here and a row there.
 
 #### PB-1 — Run queue: everything in this repo — S / Conf:H
 
-Status: QUEUE OPEN
+Status: QUEUE WAITING ON OWNER
 Approval: APPROVED 2026-12-11 (owner: "i think only 1 run queue is probably sufficient for this project")
 Min agent: n/a (each row runs at its pass's Min agent)
 Plan: plans/PB-1-run-queue.md

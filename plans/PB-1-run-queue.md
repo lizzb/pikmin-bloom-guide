@@ -23,7 +23,7 @@ The one run queue for this project (owner, 2026-12-11). A sequencing pass, never
 | 1.1 | PB-2 | BUILD |  | 26a1a21: VERIFIED by builder |
 | 1.2 | PB-2 | BUILD (Q1 b) | Q1 | 6f6ea35: VERIFIED by builder; C1 |
 | 1.3 | PB-3 | BUILD |  | 6f6ea35: VERIFIED by builder; Q2, A1 |
-| 1.4 | PB-3 | BUILD (as Q2 answers) | Q2 |  |
+| 1.4 | PB-3 | BUILD (as Q2 answers) | Q2 | a76b91e: VERIFIED by builder (Q2: Ice kept, 5th anniversary Ice added) |
 | 1.5 | PB-3 | VERIFY (spreadsheet rows match the app) | A1 | skipped: owner abandoned the spreadsheet |
 
 ## Pass notes
