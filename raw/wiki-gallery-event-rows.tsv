@@ -1,0 +1,554 @@
+528	=IF(J529="","",IMAGE(J529,1))	FALSE	super mario keychain			special events	red		https://www.pikminwiki.com/images/9/92/Decor_Red_Super_Mario_Keychain.png
+529	=IF(J530="","",IMAGE(J530,1))	FALSE	super mario keychain			special events	yellow		https://www.pikminwiki.com/images/b/b0/Decor_Yellow_Super_Mario_Keychain.png
+530	=IF(J531="","",IMAGE(J531,1))	FALSE	super mario keychain			special events	blue		https://www.pikminwiki.com/images/9/96/Decor_Blue_Super_Mario_Keychain.png
+531	=IF(J532="","",IMAGE(J532,1))	FALSE	super mario keychain			special events	purple		https://www.pikminwiki.com/images/4/42/Decor_Purple_Super_Mario_Keychain.png
+532	=IF(J533="","",IMAGE(J533,1))	FALSE	lunar new year ornament				red		https://www.pikminwiki.com/images/b/b7/Decor_Red_Lunar_New_Year_Ornament_1.png
+533	=IF(J534="","",IMAGE(J534,1))	FALSE	lunar new year ornament				yellow		https://www.pikminwiki.com/images/0/06/Decor_Yellow_Lunar_New_Year_Ornament_1.png
+534	=IF(J535="","",IMAGE(J535,1))	FALSE	lunar new year ornament				blue		https://www.pikminwiki.com/images/4/45/Decor_Blue_Lunar_New_Year_Ornament_1.png
+535	=IF(J536="","",IMAGE(J536,1))	FALSE	lunar new year ornament				purple		https://www.pikminwiki.com/images/a/a4/Decor_Purple_Lunar_New_Year_Ornament_1.png
+536	=IF(J537="","",IMAGE(J537,1))	FALSE	lunar new year ornament				white		https://www.pikminwiki.com/images/a/aa/Decor_White_Lunar_New_Year_Ornament_1.png
+537	=IF(J538="","",IMAGE(J538,1))	FALSE	lunar new year ornament				winged		https://www.pikminwiki.com/images/2/27/Decor_Winged_Lunar_New_Year_Ornament_1.png
+538	=IF(J539="","",IMAGE(J539,1))	FALSE	lunar new year ornament				rock		https://www.pikminwiki.com/images/5/5e/Decor_Rock_Lunar_New_Year_Ornament_1.png
+539	=IF(J540="","",IMAGE(J540,1))	FALSE	lunar new year ornament: gold				red		https://www.pikminwiki.com/images/9/9d/Decor_Red_Lunar_New_Year_Ornament_2.png
+540	=IF(J541="","",IMAGE(J541,1))	FALSE	lunar new year ornament: gold				yellow		https://www.pikminwiki.com/images/4/48/Decor_Yellow_Lunar_New_Year_Ornament_2.png
+541	=IF(J542="","",IMAGE(J542,1))	FALSE	lunar new year ornament: gold				blue		https://www.pikminwiki.com/images/b/b8/Decor_Blue_Lunar_New_Year_Ornament_2.png
+542	=IF(J543="","",IMAGE(J543,1))	FALSE	lunar new year ornament: gold				purple		https://www.pikminwiki.com/images/4/43/Decor_Purple_Lunar_New_Year_Ornament_2.png
+543	=IF(J544="","",IMAGE(J544,1))	FALSE	lunar new year ornament: gold				white		https://www.pikminwiki.com/images/f/f1/Decor_White_Lunar_New_Year_Ornament_2.png
+544	=IF(J545="","",IMAGE(J545,1))	FALSE	lunar new year ornament: gold				winged		https://www.pikminwiki.com/images/8/89/Decor_Winged_Lunar_New_Year_Ornament_2.png
+545	=IF(J546="","",IMAGE(J546,1))	FALSE	lunar new year ornament: gold				rock		https://www.pikminwiki.com/images/0/01/Decor_Rock_Lunar_New_Year_Ornament_2.png
+546	=IF(J547="","",IMAGE(J547,1))	FALSE	chess piece: white set			games of the world	red		https://www.pikminwiki.com/images/b/b6/Decor_Red_Chess_Piece_1.png
+547	=IF(J548="","",IMAGE(J548,1))	FALSE	chess piece: white set			games of the world	yellow		https://www.pikminwiki.com/images/7/75/Decor_Yellow_Chess_Piece_1.png
+548	=IF(J549="","",IMAGE(J549,1))	FALSE	chess piece: white set			games of the world	blue		https://www.pikminwiki.com/images/2/2a/Decor_Blue_Chess_Piece_1.png
+549	=IF(J550="","",IMAGE(J550,1))	FALSE	chess piece: white set			games of the world	purple		https://www.pikminwiki.com/images/8/89/Decor_Purple_Chess_Piece_1.png
+550	=IF(J551="","",IMAGE(J551,1))	FALSE	chess piece: white set			games of the world	white		https://www.pikminwiki.com/images/3/36/Decor_White_Chess_Piece_1.png
+551	=IF(J552="","",IMAGE(J552,1))	FALSE	chess piece: white set			games of the world	winged		https://www.pikminwiki.com/images/2/21/Decor_Winged_Chess_Piece_1.png
+552	=IF(J553="","",IMAGE(J553,1))	FALSE	chess piece: white set			games of the world	rock		https://www.pikminwiki.com/images/9/95/Decor_Rock_Chess_Piece_1.png
+553	=IF(J554="","",IMAGE(J554,1))	FALSE	chess piece: black set			games of the world	red		https://www.pikminwiki.com/images/2/2d/Decor_Red_Chess_Piece_2.png
+554	=IF(J555="","",IMAGE(J555,1))	FALSE	chess piece: black set			games of the world	yellow		https://www.pikminwiki.com/images/2/29/Decor_Yellow_Chess_Piece_2.png
+555	=IF(J556="","",IMAGE(J556,1))	FALSE	chess piece: black set			games of the world	blue		https://www.pikminwiki.com/images/2/2c/Decor_Blue_Chess_Piece_2.png
+556	=IF(J557="","",IMAGE(J557,1))	FALSE	chess piece: black set			games of the world	purple		https://www.pikminwiki.com/images/e/e5/Decor_Purple_Chess_Piece_2.png
+557	=IF(J558="","",IMAGE(J558,1))	FALSE	chess piece: black set			games of the world	white		https://www.pikminwiki.com/images/4/41/Decor_White_Chess_Piece_2.png
+558	=IF(J559="","",IMAGE(J559,1))	FALSE	chess piece: black set			games of the world	winged		https://www.pikminwiki.com/images/9/95/Decor_Winged_Chess_Piece_2.png
+559	=IF(J560="","",IMAGE(J560,1))	FALSE	chess piece: black set			games of the world	rock		https://www.pikminwiki.com/images/7/71/Decor_Rock_Chess_Piece_2.png
+560	=IF(J561="","",IMAGE(J561,1))	FALSE	fingerboard				red		https://www.pikminwiki.com/images/d/dc/Decor_Red_Fingerboard.png
+561	=IF(J562="","",IMAGE(J562,1))	FALSE	fingerboard				yellow		https://www.pikminwiki.com/images/9/92/Decor_Yellow_Fingerboard.png
+562	=IF(J563="","",IMAGE(J563,1))	FALSE	fingerboard				blue		https://www.pikminwiki.com/images/2/29/Decor_Blue_Fingerboard.png
+563	=IF(J564="","",IMAGE(J564,1))	FALSE	fingerboard				purple		https://www.pikminwiki.com/images/6/69/Decor_Purple_Fingerboard.png
+564	=IF(J565="","",IMAGE(J565,1))	FALSE	fingerboard				white		https://www.pikminwiki.com/images/c/ca/Decor_White_Fingerboard.png
+565	=IF(J566="","",IMAGE(J566,1))	FALSE	fingerboard				winged		https://www.pikminwiki.com/images/1/19/Decor_Winged_Fingerboard.png
+566	=IF(J567="","",IMAGE(J567,1))	FALSE	fingerboard				rock		https://www.pikminwiki.com/images/e/ef/Decor_Rock_Fingerboard.png
+567	=IF(J568="","",IMAGE(J568,1))	FALSE	hanafuda card: volume 1, card 1			games of the world	red		https://www.pikminwiki.com/images/2/2d/Decor_Red_Hanafuda_Card_%28Volume_1%29_1.png
+568	=IF(J569="","",IMAGE(J569,1))	FALSE	hanafuda card: volume 1, card 1			games of the world	yellow		https://www.pikminwiki.com/images/0/07/Decor_Yellow_Hanafuda_Card_%28Volume_1%29_1.png
+569	=IF(J570="","",IMAGE(J570,1))	FALSE	hanafuda card: volume 1, card 1			games of the world	blue		https://www.pikminwiki.com/images/a/a6/Decor_Blue_Hanafuda_Card_%28Volume_1%29_1.png
+570	=IF(J571="","",IMAGE(J571,1))	FALSE	hanafuda card: volume 1, card 1			games of the world	purple		https://www.pikminwiki.com/images/5/58/Decor_Purple_Hanafuda_Card_%28Volume_1%29_1.png
+571	=IF(J572="","",IMAGE(J572,1))	FALSE	hanafuda card: volume 1, card 2			games of the world	red		https://www.pikminwiki.com/images/1/15/Decor_Red_Hanafuda_Card_%28Volume_1%29_2.png
+572	=IF(J573="","",IMAGE(J573,1))	FALSE	hanafuda card: volume 1, card 2			games of the world	yellow		https://www.pikminwiki.com/images/8/88/Decor_Yellow_Hanafuda_Card_%28Volume_1%29_2.png
+573	=IF(J574="","",IMAGE(J574,1))	FALSE	hanafuda card: volume 1, card 2			games of the world	blue		https://www.pikminwiki.com/images/0/0c/Decor_Blue_Hanafuda_Card_%28Volume_1%29_2.png
+574	=IF(J575="","",IMAGE(J575,1))	FALSE	hanafuda card: volume 1, card 2			games of the world	purple		https://www.pikminwiki.com/images/b/b4/Decor_Purple_Hanafuda_Card_%28Volume_1%29_2.png
+575	=IF(J576="","",IMAGE(J576,1))	FALSE	hanafuda card: volume 1, card 3			games of the world	red		https://www.pikminwiki.com/images/0/0f/Decor_Red_Hanafuda_Card_%28Volume_1%29_3.png
+576	=IF(J577="","",IMAGE(J577,1))	FALSE	hanafuda card: volume 1, card 3			games of the world	yellow		https://www.pikminwiki.com/images/d/d9/Decor_Yellow_Hanafuda_Card_%28Volume_1%29_3.png
+577	=IF(J578="","",IMAGE(J578,1))	FALSE	hanafuda card: volume 1, card 3			games of the world	blue		https://www.pikminwiki.com/images/f/f7/Decor_Blue_Hanafuda_Card_%28Volume_1%29_3.png
+578	=IF(J579="","",IMAGE(J579,1))	FALSE	hanafuda card: volume 1, card 3			games of the world	purple		https://www.pikminwiki.com/images/4/4c/Decor_Purple_Hanafuda_Card_%28Volume_1%29_3.png
+579	=IF(J580="","",IMAGE(J580,1))	FALSE	hanafuda card: volume 1, card 4			games of the world	red		https://www.pikminwiki.com/images/6/6e/Decor_Red_Hanafuda_Card_%28Volume_1%29_4.png
+580	=IF(J581="","",IMAGE(J581,1))	FALSE	hanafuda card: volume 1, card 4			games of the world	yellow		https://www.pikminwiki.com/images/5/51/Decor_Yellow_Hanafuda_Card_%28Volume_1%29_4.png
+581	=IF(J582="","",IMAGE(J582,1))	FALSE	hanafuda card: volume 1, card 4			games of the world	blue		https://www.pikminwiki.com/images/d/d4/Decor_Blue_Hanafuda_Card_%28Volume_1%29_4.png
+582	=IF(J583="","",IMAGE(J583,1))	FALSE	hanafuda card: volume 1, card 4			games of the world	purple		https://www.pikminwiki.com/images/8/85/Decor_Purple_Hanafuda_Card_%28Volume_1%29_4.png
+583	=IF(J584="","",IMAGE(J584,1))	FALSE	hanafuda card: volume 1, card 5			games of the world	red		https://www.pikminwiki.com/images/2/2c/Decor_Red_Hanafuda_Card_%28Volume_1%29_5.png
+584	=IF(J585="","",IMAGE(J585,1))	FALSE	hanafuda card: volume 1, card 5			games of the world	yellow		https://www.pikminwiki.com/images/4/44/Decor_Yellow_Hanafuda_Card_%28Volume_1%29_5.png
+585	=IF(J586="","",IMAGE(J586,1))	FALSE	hanafuda card: volume 1, card 5			games of the world	blue		https://www.pikminwiki.com/images/1/1d/Decor_Blue_Hanafuda_Card_%28Volume_1%29_5.png
+586	=IF(J587="","",IMAGE(J587,1))	FALSE	hanafuda card: volume 1, card 5			games of the world	purple		https://www.pikminwiki.com/images/3/35/Decor_Purple_Hanafuda_Card_%28Volume_1%29_5.png
+587	=IF(J588="","",IMAGE(J588,1))	FALSE	hanafuda card: volume 1, card 6			games of the world	red		https://www.pikminwiki.com/images/e/e6/Decor_Red_Hanafuda_Card_%28Volume_1%29_6.png
+588	=IF(J589="","",IMAGE(J589,1))	FALSE	hanafuda card: volume 1, card 6			games of the world	yellow		https://www.pikminwiki.com/images/1/10/Decor_Yellow_Hanafuda_Card_%28Volume_1%29_6.png
+589	=IF(J590="","",IMAGE(J590,1))	FALSE	hanafuda card: volume 1, card 6			games of the world	blue		https://www.pikminwiki.com/images/d/d3/Decor_Blue_Hanafuda_Card_%28Volume_1%29_6.png
+590	=IF(J591="","",IMAGE(J591,1))	FALSE	hanafuda card: volume 1, card 6			games of the world	purple		https://www.pikminwiki.com/images/9/9d/Decor_Purple_Hanafuda_Card_%28Volume_1%29_6.png
+591	=IF(J592="","",IMAGE(J592,1))	FALSE	hanafuda card: volume 2, card 1			games of the world	red		https://www.pikminwiki.com/images/3/31/Decor_Red_Hanafuda_Card_%28Volume_2%29_1.png
+592	=IF(J593="","",IMAGE(J593,1))	FALSE	hanafuda card: volume 2, card 1			games of the world	yellow		https://www.pikminwiki.com/images/b/b9/Decor_Yellow_Hanafuda_Card_%28Volume_2%29_1.png
+593	=IF(J594="","",IMAGE(J594,1))	FALSE	hanafuda card: volume 2, card 1			games of the world	blue		https://www.pikminwiki.com/images/1/15/Decor_Blue_Hanafuda_Card_%28Volume_2%29_1.png
+594	=IF(J595="","",IMAGE(J595,1))	FALSE	hanafuda card: volume 2, card 1			games of the world	purple		https://www.pikminwiki.com/images/a/a6/Decor_Purple_Hanafuda_Card_%28Volume_2%29_1.png
+595	=IF(J596="","",IMAGE(J596,1))	FALSE	hanafuda card: volume 2, card 1			games of the world	white		https://www.pikminwiki.com/images/2/28/Decor_White_Hanafuda_Card_%28Volume_2%29_1.png
+596	=IF(J597="","",IMAGE(J597,1))	FALSE	hanafuda card: volume 2, card 1			games of the world	winged		https://www.pikminwiki.com/images/2/24/Decor_Winged_Hanafuda_Card_%28Volume_2%29_1.png
+597	=IF(J598="","",IMAGE(J598,1))	FALSE	hanafuda card: volume 2, card 1			games of the world	rock		https://www.pikminwiki.com/images/d/d9/Decor_Rock_Hanafuda_Card_%28Volume_2%29_1.png
+598	=IF(J599="","",IMAGE(J599,1))	FALSE	hanafuda card: volume 2, card 2			games of the world	red		https://www.pikminwiki.com/images/1/19/Decor_Red_Hanafuda_Card_%28Volume_2%29_2.png
+599	=IF(J600="","",IMAGE(J600,1))	FALSE	hanafuda card: volume 2, card 2			games of the world	yellow		https://www.pikminwiki.com/images/0/06/Decor_Yellow_Hanafuda_Card_%28Volume_2%29_2.png
+600	=IF(J601="","",IMAGE(J601,1))	FALSE	hanafuda card: volume 2, card 2			games of the world	blue		https://www.pikminwiki.com/images/7/7f/Decor_Blue_Hanafuda_Card_%28Volume_2%29_2.png
+601	=IF(J602="","",IMAGE(J602,1))	FALSE	hanafuda card: volume 2, card 2			games of the world	purple		https://www.pikminwiki.com/images/2/2a/Decor_Purple_Hanafuda_Card_%28Volume_2%29_2.png
+602	=IF(J603="","",IMAGE(J603,1))	FALSE	hanafuda card: volume 2, card 2			games of the world	white		https://www.pikminwiki.com/images/8/86/Decor_White_Hanafuda_Card_%28Volume_2%29_2.png
+603	=IF(J604="","",IMAGE(J604,1))	FALSE	hanafuda card: volume 2, card 2			games of the world	winged		https://www.pikminwiki.com/images/a/a6/Decor_Winged_Hanafuda_Card_%28Volume_2%29_2.png
+604	=IF(J605="","",IMAGE(J605,1))	FALSE	hanafuda card: volume 2, card 2			games of the world	rock		https://www.pikminwiki.com/images/e/e3/Decor_Rock_Hanafuda_Card_%28Volume_2%29_2.png
+605	=IF(J606="","",IMAGE(J606,1))	FALSE	hanafuda card: volume 2, card 3			games of the world	winged		https://www.pikminwiki.com/images/1/17/Decor_Winged_Hanafuda_Card_%28Volume_2%29_3.png
+606	=IF(J607="","",IMAGE(J607,1))	FALSE	hanafuda card: volume 2, card 3			games of the world	rock		https://www.pikminwiki.com/images/4/4f/Decor_Rock_Hanafuda_Card_%28Volume_2%29_3.png
+607	=IF(J608="","",IMAGE(J608,1))	FALSE	jack-o'-lantern				red		https://www.pikminwiki.com/images/a/ae/Decor_Red_Jack-o%27-lantern.png
+608	=IF(J609="","",IMAGE(J609,1))	FALSE	jack-o'-lantern				yellow		https://www.pikminwiki.com/images/3/38/Decor_Yellow_Jack-o%27-lantern.png
+609	=IF(J610="","",IMAGE(J610,1))	FALSE	jack-o'-lantern				blue		https://www.pikminwiki.com/images/1/17/Decor_Blue_Jack-o%27-lantern.png
+610	=IF(J611="","",IMAGE(J611,1))	FALSE	jack-o'-lantern				purple		https://www.pikminwiki.com/images/2/2c/Decor_Purple_Jack-o%27-lantern.png
+611	=IF(J612="","",IMAGE(J612,1))	FALSE	jack-o'-lantern				white		https://www.pikminwiki.com/images/b/b5/Decor_White_Jack-o%27-lantern.png
+612	=IF(J613="","",IMAGE(J613,1))	FALSE	jack-o'-lantern				winged		https://www.pikminwiki.com/images/6/6d/Decor_Winged_Jack-o%27-lantern.png
+613	=IF(J614="","",IMAGE(J614,1))	FALSE	jack-o'-lantern				rock		https://www.pikminwiki.com/images/f/f5/Decor_Rock_Jack-o%27-lantern.png
+614	=IF(J615="","",IMAGE(J615,1))	FALSE	halloween treat				red	(2023.10) = 2023 Halloween Event; (2024.10) = 2024 Halloween Event; (2025.10) = 2025 Halloween Event; (2026.10) = 2026 Halloween Event	https://www.pikminwiki.com/images/4/4f/Decor_Red_Halloween_Treat.png
+615	=IF(J616="","",IMAGE(J616,1))	FALSE	halloween treat				yellow		https://www.pikminwiki.com/images/e/e7/Decor_Yellow_Halloween_Treat.png
+616	=IF(J617="","",IMAGE(J617,1))	FALSE	halloween treat				blue		https://www.pikminwiki.com/images/e/ee/Decor_Blue_Halloween_Treat.png
+617	=IF(J618="","",IMAGE(J618,1))	FALSE	halloween treat				purple		https://www.pikminwiki.com/images/7/7c/Decor_Purple_Halloween_Treat.png
+618	=IF(J619="","",IMAGE(J619,1))	FALSE	halloween treat				white		https://www.pikminwiki.com/images/d/de/Decor_White_Halloween_Treat.png
+619	=IF(J620="","",IMAGE(J620,1))	FALSE	halloween treat				winged		https://www.pikminwiki.com/images/4/48/Decor_Winged_Halloween_Treat.png
+620	=IF(J621="","",IMAGE(J621,1))	FALSE	halloween treat				rock		https://www.pikminwiki.com/images/3/37/Decor_Rock_Halloween_Treat.png
+621	=IF(J622="","",IMAGE(J622,1))	FALSE	halloween light				red	(2024.10) = 2024 Halloween Event; (2025.10) = 2025 Halloween Event; (2026.10) = 2026 Halloween Event	https://www.pikminwiki.com/images/2/25/Decor_Red_Halloween_Light.png
+622	=IF(J623="","",IMAGE(J623,1))	FALSE	halloween light				yellow		https://www.pikminwiki.com/images/8/84/Decor_Yellow_Halloween_Light.png
+623	=IF(J624="","",IMAGE(J624,1))	FALSE	halloween light				blue		https://www.pikminwiki.com/images/d/d7/Decor_Blue_Halloween_Light.png
+624	=IF(J625="","",IMAGE(J625,1))	FALSE	halloween light				purple		https://www.pikminwiki.com/images/0/00/Decor_Purple_Halloween_Light.png
+625	=IF(J626="","",IMAGE(J626,1))	FALSE	halloween light				white		https://www.pikminwiki.com/images/2/26/Decor_White_Halloween_Light.png
+626	=IF(J627="","",IMAGE(J627,1))	FALSE	halloween light				winged		https://www.pikminwiki.com/images/b/b7/Decor_Winged_Halloween_Light.png
+627	=IF(J628="","",IMAGE(J628,1))	FALSE	halloween light				rock		https://www.pikminwiki.com/images/c/ca/Decor_Rock_Halloween_Light.png
+628	=IF(J629="","",IMAGE(J629,1))	FALSE	halloween: stained glass				red	(2026.10) = 2026 Halloween Event	https://www.pikminwiki.com/images/e/e5/Decor_Red_Halloween_Stained_Glass.png
+629	=IF(J630="","",IMAGE(J630,1))	FALSE	halloween: stained glass				yellow		https://www.pikminwiki.com/images/f/fe/Decor_Yellow_Halloween_Stained_Glass.png
+630	=IF(J631="","",IMAGE(J631,1))	FALSE	halloween: stained glass				blue		https://www.pikminwiki.com/images/d/d3/Decor_Blue_Halloween_Stained_Glass.png
+631	=IF(J632="","",IMAGE(J632,1))	FALSE	halloween: stained glass				purple		https://www.pikminwiki.com/images/c/c2/Decor_Purple_Halloween_Stained_Glass.png
+632	=IF(J633="","",IMAGE(J633,1))	FALSE	halloween: stained glass				white		https://www.pikminwiki.com/images/7/7f/Decor_White_Halloween_Stained_Glass.png
+633	=IF(J634="","",IMAGE(J634,1))	FALSE	halloween: stained glass				winged		https://www.pikminwiki.com/images/1/17/Decor_Winged_Halloween_Stained_Glass.png
+634	=IF(J635="","",IMAGE(J635,1))	FALSE	halloween: stained glass				rock		https://www.pikminwiki.com/images/2/2d/Decor_Rock_Halloween_Stained_Glass.png
+635	=IF(J636="","",IMAGE(J636,1))	FALSE	halloween: stained glass				ice		https://www.pikminwiki.com/images/5/56/Decor_Ice_Halloween_Stained_Glass.png
+636	=IF(J637="","",IMAGE(J637,1))	FALSE	first anniversary snack				red		https://www.pikminwiki.com/images/f/f5/Decor_Red_First_Anniversary_Snack.png
+637	=IF(J638="","",IMAGE(J638,1))	FALSE	first anniversary snack				yellow		https://www.pikminwiki.com/images/6/6f/Decor_Yellow_First_Anniversary_Snack.png
+638	=IF(J639="","",IMAGE(J639,1))	FALSE	first anniversary snack				blue		https://www.pikminwiki.com/images/c/c4/Decor_Blue_First_Anniversary_Snack.png
+639	=IF(J640="","",IMAGE(J640,1))	FALSE	first anniversary snack				purple		https://www.pikminwiki.com/images/4/46/Decor_Purple_First_Anniversary_Snack.png
+640	=IF(J641="","",IMAGE(J641,1))	FALSE	first anniversary snack				white		https://www.pikminwiki.com/images/1/1c/Decor_White_First_Anniversary_Snack.png
+641	=IF(J642="","",IMAGE(J642,1))	FALSE	first anniversary snack				winged		https://www.pikminwiki.com/images/1/13/Decor_Winged_First_Anniversary_Snack.png
+642	=IF(J643="","",IMAGE(J643,1))	FALSE	first anniversary snack				rock		https://www.pikminwiki.com/images/3/34/Decor_Rock_First_Anniversary_Snack.png
+643	=IF(J644="","",IMAGE(J644,1))	FALSE	koppaite space suit				red		https://www.pikminwiki.com/images/c/c3/Decor_Red_Koppaite_Space_Suit.png
+644	=IF(J645="","",IMAGE(J645,1))	FALSE	koppaite space suit				yellow		https://www.pikminwiki.com/images/c/cd/Decor_Yellow_Koppaite_Space_Suit.png
+645	=IF(J646="","",IMAGE(J646,1))	FALSE	koppaite space suit				blue		https://www.pikminwiki.com/images/2/29/Decor_Blue_Koppaite_Space_Suit.png
+646	=IF(J647="","",IMAGE(J647,1))	FALSE	mitten				red		https://www.pikminwiki.com/images/d/da/Decor_Red_Mitten.png
+647	=IF(J648="","",IMAGE(J648,1))	FALSE	mitten				yellow		https://www.pikminwiki.com/images/7/75/Decor_Yellow_Mitten.png
+648	=IF(J649="","",IMAGE(J649,1))	FALSE	mitten				blue		https://www.pikminwiki.com/images/3/3f/Decor_Blue_Mitten.png
+649	=IF(J650="","",IMAGE(J650,1))	FALSE	mitten				purple		https://www.pikminwiki.com/images/4/4c/Decor_Purple_Mitten.png
+650	=IF(J651="","",IMAGE(J651,1))	FALSE	mitten				white		https://www.pikminwiki.com/images/3/3d/Decor_White_Mitten.png
+651	=IF(J652="","",IMAGE(J652,1))	FALSE	mitten				winged		https://www.pikminwiki.com/images/1/10/Decor_Winged_Mitten.png
+652	=IF(J653="","",IMAGE(J653,1))	FALSE	mitten				rock		https://www.pikminwiki.com/images/3/3f/Decor_Rock_Mitten.png
+653	=IF(J654="","",IMAGE(J654,1))	FALSE	2023 glasses				red		https://www.pikminwiki.com/images/4/42/Decor_Red_2023_Glasses.png
+654	=IF(J655="","",IMAGE(J655,1))	FALSE	2023 glasses				yellow		https://www.pikminwiki.com/images/0/0e/Decor_Yellow_2023_Glasses.png
+655	=IF(J656="","",IMAGE(J656,1))	FALSE	2023 glasses				blue		https://www.pikminwiki.com/images/e/e2/Decor_Blue_2023_Glasses.png
+656	=IF(J657="","",IMAGE(J657,1))	FALSE	2023 glasses				purple		https://www.pikminwiki.com/images/8/8a/Decor_Purple_2023_Glasses.png
+657	=IF(J658="","",IMAGE(J658,1))	FALSE	2023 glasses				white		https://www.pikminwiki.com/images/a/a9/Decor_White_2023_Glasses.png
+658	=IF(J659="","",IMAGE(J659,1))	FALSE	2023 glasses				winged		https://www.pikminwiki.com/images/a/ad/Decor_Winged_2023_Glasses.png
+659	=IF(J660="","",IMAGE(J660,1))	FALSE	2023 glasses				rock		https://www.pikminwiki.com/images/7/72/Decor_Rock_2023_Glasses.png
+660	=IF(J661="","",IMAGE(J661,1))	FALSE	2024 glasses				red		https://www.pikminwiki.com/images/1/1e/Decor_Red_2024_Glasses.png
+661	=IF(J662="","",IMAGE(J662,1))	FALSE	2024 glasses				yellow		https://www.pikminwiki.com/images/c/cb/Decor_Yellow_2024_Glasses.png
+662	=IF(J663="","",IMAGE(J663,1))	FALSE	2024 glasses				blue		https://www.pikminwiki.com/images/d/dc/Decor_Blue_2024_Glasses.png
+663	=IF(J664="","",IMAGE(J664,1))	FALSE	2024 glasses				purple		https://www.pikminwiki.com/images/e/eb/Decor_Purple_2024_Glasses.png
+664	=IF(J665="","",IMAGE(J665,1))	FALSE	2024 glasses				white		https://www.pikminwiki.com/images/6/63/Decor_White_2024_Glasses.png
+665	=IF(J666="","",IMAGE(J666,1))	FALSE	2024 glasses				winged		https://www.pikminwiki.com/images/6/64/Decor_Winged_2024_Glasses.png
+666	=IF(J667="","",IMAGE(J667,1))	FALSE	2024 glasses				rock		https://www.pikminwiki.com/images/9/96/Decor_Rock_2024_Glasses.png
+667	=IF(J668="","",IMAGE(J668,1))	FALSE	valentine sticker				red		https://www.pikminwiki.com/images/3/38/Decor_Red_Valentine_Sticker.png
+668	=IF(J669="","",IMAGE(J669,1))	FALSE	valentine sticker				yellow		https://www.pikminwiki.com/images/8/86/Decor_Yellow_Valentine_Sticker.png
+669	=IF(J670="","",IMAGE(J670,1))	FALSE	valentine sticker				blue		https://www.pikminwiki.com/images/c/c9/Decor_Blue_Valentine_Sticker.png
+670	=IF(J671="","",IMAGE(J671,1))	FALSE	valentine sticker				purple		https://www.pikminwiki.com/images/1/1a/Decor_Purple_Valentine_Sticker.png
+671	=IF(J672="","",IMAGE(J672,1))	FALSE	valentine sticker				white		https://www.pikminwiki.com/images/a/a2/Decor_White_Valentine_Sticker.png
+672	=IF(J673="","",IMAGE(J673,1))	FALSE	valentine sticker				winged		https://www.pikminwiki.com/images/8/85/Decor_Winged_Valentine_Sticker.png
+673	=IF(J674="","",IMAGE(J674,1))	FALSE	valentine sticker				rock		https://www.pikminwiki.com/images/d/d1/Decor_Rock_Valentine_Sticker.png
+674	=IF(J675="","",IMAGE(J675,1))	FALSE	reverse valentine's day sticker				red		https://www.pikminwiki.com/images/a/a8/Decor_Red_Reverse_Valentine%27s_Day_Sticker.png
+675	=IF(J676="","",IMAGE(J676,1))	FALSE	reverse valentine's day sticker				yellow		https://www.pikminwiki.com/images/0/0b/Decor_Yellow_Reverse_Valentine%27s_Day_Sticker.png
+676	=IF(J677="","",IMAGE(J677,1))	FALSE	reverse valentine's day sticker				blue		https://www.pikminwiki.com/images/3/38/Decor_Blue_Reverse_Valentine%27s_Day_Sticker.png
+677	=IF(J678="","",IMAGE(J678,1))	FALSE	reverse valentine's day sticker				purple		https://www.pikminwiki.com/images/2/24/Decor_Purple_Reverse_Valentine%27s_Day_Sticker.png
+678	=IF(J679="","",IMAGE(J679,1))	FALSE	reverse valentine's day sticker				white		https://www.pikminwiki.com/images/9/9e/Decor_White_Reverse_Valentine%27s_Day_Sticker.png
+679	=IF(J680="","",IMAGE(J680,1))	FALSE	reverse valentine's day sticker				winged		https://www.pikminwiki.com/images/4/4a/Decor_Winged_Reverse_Valentine%27s_Day_Sticker.png
+680	=IF(J681="","",IMAGE(J681,1))	FALSE	reverse valentine's day sticker				rock		https://www.pikminwiki.com/images/b/b8/Decor_Rock_Reverse_Valentine%27s_Day_Sticker.png
+681	=IF(J682="","",IMAGE(J682,1))	FALSE	present sticker (gold)			special events	red		https://www.pikminwiki.com/images/8/85/Decor_Red_Present_Sticker_%28Gold%29.png
+682	=IF(J683="","",IMAGE(J683,1))	FALSE	present sticker (gold)			special events	yellow		https://www.pikminwiki.com/images/3/35/Decor_Yellow_Present_Sticker_%28Gold%29.png
+683	=IF(J684="","",IMAGE(J684,1))	FALSE	present sticker (gold)			special events	blue		https://www.pikminwiki.com/images/e/ee/Decor_Blue_Present_Sticker_%28Gold%29.png
+684	=IF(J685="","",IMAGE(J685,1))	FALSE	present sticker (gold)			special events	purple		https://www.pikminwiki.com/images/d/db/Decor_Purple_Present_Sticker_%28Gold%29.png
+685	=IF(J686="","",IMAGE(J686,1))	FALSE	present sticker (gold)			special events	white		https://www.pikminwiki.com/images/3/33/Decor_White_Present_Sticker_%28Gold%29.png
+686	=IF(J687="","",IMAGE(J687,1))	FALSE	present sticker (gold)			special events	winged		https://www.pikminwiki.com/images/5/54/Decor_Winged_Present_Sticker_%28Gold%29.png
+687	=IF(J688="","",IMAGE(J688,1))	FALSE	present sticker (gold)			special events	rock		https://www.pikminwiki.com/images/f/fd/Decor_Rock_Present_Sticker_%28Gold%29.png
+688	=IF(J689="","",IMAGE(J689,1))	FALSE	easter egg				red		https://www.pikminwiki.com/images/5/56/Decor_Red_Easter_Egg.png
+689	=IF(J690="","",IMAGE(J690,1))	FALSE	easter egg				yellow		https://www.pikminwiki.com/images/7/71/Decor_Yellow_Easter_Egg.png
+690	=IF(J691="","",IMAGE(J691,1))	FALSE	easter egg				blue		https://www.pikminwiki.com/images/3/3e/Decor_Blue_Easter_Egg.png
+691	=IF(J692="","",IMAGE(J692,1))	FALSE	easter egg				purple		https://www.pikminwiki.com/images/2/26/Decor_Purple_Easter_Egg.png
+692	=IF(J693="","",IMAGE(J693,1))	FALSE	easter egg				white		https://www.pikminwiki.com/images/a/a6/Decor_White_Easter_Egg.png
+693	=IF(J694="","",IMAGE(J694,1))	FALSE	easter egg				winged		https://www.pikminwiki.com/images/e/e5/Decor_Winged_Easter_Egg.png
+694	=IF(J695="","",IMAGE(J695,1))	FALSE	easter egg				rock		https://www.pikminwiki.com/images/f/f9/Decor_Rock_Easter_Egg.png
+695	=IF(J696="","",IMAGE(J696,1))	FALSE	bunny egg				red		https://www.pikminwiki.com/images/4/4a/Decor_Red_Bunny_Egg.png
+696	=IF(J697="","",IMAGE(J697,1))	FALSE	bunny egg				yellow		https://www.pikminwiki.com/images/c/c8/Decor_Yellow_Bunny_Egg.png
+697	=IF(J698="","",IMAGE(J698,1))	FALSE	bunny egg				blue		https://www.pikminwiki.com/images/2/24/Decor_Blue_Bunny_Egg.png
+698	=IF(J699="","",IMAGE(J699,1))	FALSE	bunny egg				purple		https://www.pikminwiki.com/images/8/88/Decor_Purple_Bunny_Egg.png
+699	=IF(J700="","",IMAGE(J700,1))	FALSE	bunny egg				white		https://www.pikminwiki.com/images/1/19/Decor_White_Bunny_Egg.png
+700	=IF(J701="","",IMAGE(J701,1))	FALSE	bunny egg				winged		https://www.pikminwiki.com/images/6/6a/Decor_Winged_Bunny_Egg.png
+701	=IF(J702="","",IMAGE(J702,1))	FALSE	bunny egg				rock		https://www.pikminwiki.com/images/7/7d/Decor_Rock_Bunny_Egg.png
+702	=IF(J703="","",IMAGE(J703,1))	FALSE	sneaker keychain				red		https://www.pikminwiki.com/images/1/12/Decor_Red_Sneaker_Keychain.png
+703	=IF(J704="","",IMAGE(J704,1))	FALSE	sneaker keychain				yellow		https://www.pikminwiki.com/images/d/d8/Decor_Yellow_Sneaker_Keychain.png
+704	=IF(J705="","",IMAGE(J705,1))	FALSE	sneaker keychain				blue		https://www.pikminwiki.com/images/d/d9/Decor_Blue_Sneaker_Keychain.png
+705	=IF(J706="","",IMAGE(J706,1))	FALSE	sneaker keychain				purple		https://www.pikminwiki.com/images/2/2f/Decor_Purple_Sneaker_Keychain.png
+706	=IF(J707="","",IMAGE(J707,1))	FALSE	sneaker keychain				white		https://www.pikminwiki.com/images/5/5f/Decor_White_Sneaker_Keychain.png
+707	=IF(J708="","",IMAGE(J708,1))	FALSE	sneaker keychain				winged		https://www.pikminwiki.com/images/1/1e/Decor_Winged_Sneaker_Keychain.png
+708	=IF(J709="","",IMAGE(J709,1))	FALSE	sneaker keychain				rock		https://www.pikminwiki.com/images/9/95/Decor_Rock_Sneaker_Keychain.png
+709	=IF(J710="","",IMAGE(J710,1))	FALSE	pikmin 4 spaceship				red		https://www.pikminwiki.com/images/e/e1/Decor_Red_Pikmin_4_Spaceship.png
+710	=IF(J711="","",IMAGE(J711,1))	FALSE	pikmin 4 spaceship				yellow		https://www.pikminwiki.com/images/f/f3/Decor_Yellow_Pikmin_4_Spaceship.png
+711	=IF(J712="","",IMAGE(J712,1))	FALSE	pikmin 4 spaceship				blue		https://www.pikminwiki.com/images/7/7e/Decor_Blue_Pikmin_4_Spaceship.png
+712	=IF(J713="","",IMAGE(J713,1))	FALSE	pikmin 4 spaceship				purple		https://www.pikminwiki.com/images/a/a8/Decor_Purple_Pikmin_4_Spaceship.png
+713	=IF(J714="","",IMAGE(J714,1))	FALSE	pikmin 4 spaceship				white		https://www.pikminwiki.com/images/0/00/Decor_White_Pikmin_4_Spaceship.png
+714	=IF(J715="","",IMAGE(J715,1))	FALSE	pikmin 4 spaceship				winged		https://www.pikminwiki.com/images/2/29/Decor_Winged_Pikmin_4_Spaceship.png
+715	=IF(J716="","",IMAGE(J716,1))	FALSE	pikmin 4 spaceship				rock		https://www.pikminwiki.com/images/c/c9/Decor_Rock_Pikmin_4_Spaceship.png
+716	=IF(J717="","",IMAGE(J717,1))	FALSE	pikmin 4 toy				red		https://www.pikminwiki.com/images/2/2d/Decor_Red_Pikmin_4_Toy.png
+717	=IF(J718="","",IMAGE(J718,1))	FALSE	pikmin 4 toy				yellow		https://www.pikminwiki.com/images/7/71/Decor_Yellow_Pikmin_4_Toy.png
+718	=IF(J719="","",IMAGE(J719,1))	FALSE	pikmin 4 toy				blue		https://www.pikminwiki.com/images/c/cf/Decor_Blue_Pikmin_4_Toy.png
+719	=IF(J720="","",IMAGE(J720,1))	FALSE	pikmin 4 toy				purple		https://www.pikminwiki.com/images/f/f7/Decor_Purple_Pikmin_4_Toy.png
+720	=IF(J721="","",IMAGE(J721,1))	FALSE	pikmin 4 toy				white		https://www.pikminwiki.com/images/0/01/Decor_White_Pikmin_4_Toy.png
+721	=IF(J722="","",IMAGE(J722,1))	FALSE	pikmin 4 toy				winged		https://www.pikminwiki.com/images/f/f6/Decor_Winged_Pikmin_4_Toy.png
+722	=IF(J723="","",IMAGE(J723,1))	FALSE	pikmin 4 toy				rock		https://www.pikminwiki.com/images/8/83/Decor_Rock_Pikmin_4_Toy.png
+723	=IF(J724="","",IMAGE(J724,1))	FALSE	pikmin 4 toy				ice		https://www.pikminwiki.com/images/7/70/Decor_Ice_Pikmin_4_Toy.png
+724	=IF(J725="","",IMAGE(J725,1))	FALSE	mahjong tile: set 1			games of the world	red		https://www.pikminwiki.com/images/4/4b/Decor_Red_Mahjong_Tile_1.png
+725	=IF(J726="","",IMAGE(J726,1))	FALSE	mahjong tile: set 1			games of the world	yellow		https://www.pikminwiki.com/images/9/92/Decor_Yellow_Mahjong_Tile_1.png
+726	=IF(J727="","",IMAGE(J727,1))	FALSE	mahjong tile: set 1			games of the world	blue		https://www.pikminwiki.com/images/7/7b/Decor_Blue_Mahjong_Tile_1.png
+727	=IF(J728="","",IMAGE(J728,1))	FALSE	mahjong tile: set 1			games of the world	purple		https://www.pikminwiki.com/images/c/c2/Decor_Purple_Mahjong_Tile_1.png
+728	=IF(J729="","",IMAGE(J729,1))	FALSE	mahjong tile: set 1			games of the world	white		https://www.pikminwiki.com/images/b/bd/Decor_White_Mahjong_Tile_1.png
+729	=IF(J730="","",IMAGE(J730,1))	FALSE	mahjong tile: set 1			games of the world	winged		https://www.pikminwiki.com/images/a/a4/Decor_Winged_Mahjong_Tile_1.png
+730	=IF(J731="","",IMAGE(J731,1))	FALSE	mahjong tile: set 1			games of the world	rock		https://www.pikminwiki.com/images/8/85/Decor_Rock_Mahjong_Tile_1.png
+731	=IF(J732="","",IMAGE(J732,1))	FALSE	mahjong tile: set 2			games of the world	red		https://www.pikminwiki.com/images/d/de/Decor_Red_Mahjong_Tile_2.png
+732	=IF(J733="","",IMAGE(J733,1))	FALSE	mahjong tile: set 2			games of the world	yellow		https://www.pikminwiki.com/images/6/64/Decor_Yellow_Mahjong_Tile_2.png
+733	=IF(J734="","",IMAGE(J734,1))	FALSE	mahjong tile: set 2			games of the world	blue		https://www.pikminwiki.com/images/d/df/Decor_Blue_Mahjong_Tile_2.png
+734	=IF(J735="","",IMAGE(J735,1))	FALSE	mahjong tile: set 2			games of the world	purple		https://www.pikminwiki.com/images/b/b7/Decor_Purple_Mahjong_Tile_2.png
+735	=IF(J736="","",IMAGE(J736,1))	FALSE	mahjong tile: set 2			games of the world	white		https://www.pikminwiki.com/images/d/d1/Decor_White_Mahjong_Tile_2.png
+736	=IF(J737="","",IMAGE(J737,1))	FALSE	mahjong tile: set 2			games of the world	winged		https://www.pikminwiki.com/images/d/d2/Decor_Winged_Mahjong_Tile_2.png
+737	=IF(J738="","",IMAGE(J738,1))	FALSE	mahjong tile: set 2			games of the world	rock		https://www.pikminwiki.com/images/d/dc/Decor_Rock_Mahjong_Tile_2.png
+738	=IF(J739="","",IMAGE(J739,1))	FALSE	mahjong tile: set 3			games of the world	yellow		https://www.pikminwiki.com/images/d/dc/Decor_Yellow_Mahjong_Tile_3.png
+739	=IF(J740="","",IMAGE(J740,1))	FALSE	mahjong tile: set 3			games of the world	blue		https://www.pikminwiki.com/images/e/e2/Decor_Blue_Mahjong_Tile_3.png
+740	=IF(J741="","",IMAGE(J741,1))	FALSE	mahjong tile: set 3			games of the world	purple		https://www.pikminwiki.com/images/e/ef/Decor_Purple_Mahjong_Tile_3.png
+741	=IF(J742="","",IMAGE(J742,1))	FALSE	mahjong tile: set 3			games of the world	white		https://www.pikminwiki.com/images/5/5b/Decor_White_Mahjong_Tile_3.png
+742	=IF(J743="","",IMAGE(J743,1))	FALSE	mahjong tile: set 3			games of the world	winged		https://www.pikminwiki.com/images/1/18/Decor_Winged_Mahjong_Tile_3.png
+743	=IF(J744="","",IMAGE(J744,1))	FALSE	mahjong tile: set 3			games of the world	rock		https://www.pikminwiki.com/images/f/f5/Decor_Rock_Mahjong_Tile_3.png
+744	=IF(J745="","",IMAGE(J745,1))	FALSE	mahjong tile: set 4			games of the world	yellow		https://www.pikminwiki.com/images/7/74/Decor_Yellow_Mahjong_Tile_4.png
+745	=IF(J746="","",IMAGE(J746,1))	FALSE	mahjong tile: set 4			games of the world	blue		https://www.pikminwiki.com/images/c/c4/Decor_Blue_Mahjong_Tile_4.png
+746	=IF(J747="","",IMAGE(J747,1))	FALSE	mahjong tile: set 4			games of the world	purple		https://www.pikminwiki.com/images/3/32/Decor_Purple_Mahjong_Tile_4.png
+747	=IF(J748="","",IMAGE(J748,1))	FALSE	mahjong tile: set 4			games of the world	white		https://www.pikminwiki.com/images/6/62/Decor_White_Mahjong_Tile_4.png
+748	=IF(J749="","",IMAGE(J749,1))	FALSE	mahjong tile: set 4			games of the world	winged		https://www.pikminwiki.com/images/b/b7/Decor_Winged_Mahjong_Tile_4.png
+749	=IF(J750="","",IMAGE(J750,1))	FALSE	mahjong tile: set 4			games of the world	rock		https://www.pikminwiki.com/images/d/d9/Decor_Rock_Mahjong_Tile_4.png
+750	=IF(J751="","",IMAGE(J751,1))	FALSE	mahjong tile: set 4, second tile			games of the world	white		https://www.pikminwiki.com/images/6/60/Decor_White_Mahjong_Tile_5.png
+751	=IF(J752="","",IMAGE(J752,1))	FALSE	ice cream: classic				red		https://www.pikminwiki.com/images/1/1b/Decor_Red_Ice_Cream_1.png
+752	=IF(J753="","",IMAGE(J753,1))	FALSE	ice cream: classic				yellow		https://www.pikminwiki.com/images/0/0c/Decor_Yellow_Ice_Cream_1.png
+753	=IF(J754="","",IMAGE(J754,1))	FALSE	ice cream: classic				blue		https://www.pikminwiki.com/images/e/e6/Decor_Blue_Ice_Cream_1.png
+754	=IF(J755="","",IMAGE(J755,1))	FALSE	ice cream: classic				purple		https://www.pikminwiki.com/images/8/8b/Decor_Purple_Ice_Cream_1.png
+755	=IF(J756="","",IMAGE(J756,1))	FALSE	ice cream: classic				white		https://www.pikminwiki.com/images/6/62/Decor_White_Ice_Cream_1.png
+756	=IF(J757="","",IMAGE(J757,1))	FALSE	ice cream: classic				winged		https://www.pikminwiki.com/images/d/df/Decor_Winged_Ice_Cream_1.png
+757	=IF(J758="","",IMAGE(J758,1))	FALSE	ice cream: classic				rock		https://www.pikminwiki.com/images/9/9a/Decor_Rock_Ice_Cream_1.png
+758	=IF(J759="","",IMAGE(J759,1))	FALSE	ice cream: 2024 flavor				red		https://www.pikminwiki.com/images/1/12/Decor_Red_Ice_Cream_2.png
+759	=IF(J760="","",IMAGE(J760,1))	FALSE	ice cream: 2024 flavor				yellow		https://www.pikminwiki.com/images/7/7e/Decor_Yellow_Ice_Cream_2.png
+760	=IF(J761="","",IMAGE(J761,1))	FALSE	ice cream: 2024 flavor				blue		https://www.pikminwiki.com/images/8/81/Decor_Blue_Ice_Cream_2.png
+761	=IF(J762="","",IMAGE(J762,1))	FALSE	ice cream: 2024 flavor				purple		https://www.pikminwiki.com/images/c/c4/Decor_Purple_Ice_Cream_2.png
+762	=IF(J763="","",IMAGE(J763,1))	FALSE	ice cream: 2024 flavor				white		https://www.pikminwiki.com/images/c/c5/Decor_White_Ice_Cream_2.png
+763	=IF(J764="","",IMAGE(J764,1))	FALSE	ice cream: 2024 flavor				winged		https://www.pikminwiki.com/images/4/41/Decor_Winged_Ice_Cream_2.png
+764	=IF(J765="","",IMAGE(J765,1))	FALSE	ice cream: 2024 flavor				rock		https://www.pikminwiki.com/images/8/8f/Decor_Rock_Ice_Cream_2.png
+765	=IF(J766="","",IMAGE(J766,1))	FALSE	ice cream: extra flavor				ice		https://www.pikminwiki.com/images/6/6b/Decor_Ice_Ice_Cream_1.png
+766	=IF(J767="","",IMAGE(J767,1))	FALSE	puzzle: 2021 fall memories				red		https://www.pikminwiki.com/images/c/c1/Decor_Red_Puzzle_1.png
+767	=IF(J768="","",IMAGE(J768,1))	FALSE	puzzle: 2021 fall memories				yellow		https://www.pikminwiki.com/images/b/b0/Decor_Yellow_Puzzle_1.png
+768	=IF(J769="","",IMAGE(J769,1))	FALSE	puzzle: 2021 fall memories				blue		https://www.pikminwiki.com/images/6/6b/Decor_Blue_Puzzle_1.png
+769	=IF(J770="","",IMAGE(J770,1))	FALSE	puzzle: 2021 fall memories				purple		https://www.pikminwiki.com/images/f/f9/Decor_Purple_Puzzle_1.png
+770	=IF(J771="","",IMAGE(J771,1))	FALSE	puzzle: 2021 fall memories				white		https://www.pikminwiki.com/images/6/64/Decor_White_Puzzle_1.png
+771	=IF(J772="","",IMAGE(J772,1))	FALSE	puzzle: 2021 fall memories				winged		https://www.pikminwiki.com/images/8/8d/Decor_Winged_Puzzle_1.png
+772	=IF(J773="","",IMAGE(J773,1))	FALSE	puzzle: 2021 fall memories				rock		https://www.pikminwiki.com/images/0/08/Decor_Rock_Puzzle_1.png
+773	=IF(J774="","",IMAGE(J774,1))	FALSE	puzzle: 2022 summer memories				red		https://www.pikminwiki.com/images/c/c4/Decor_Red_Puzzle_2.png
+774	=IF(J775="","",IMAGE(J775,1))	FALSE	puzzle: 2022 summer memories				yellow		https://www.pikminwiki.com/images/c/c7/Decor_Yellow_Puzzle_2.png
+775	=IF(J776="","",IMAGE(J776,1))	FALSE	puzzle: 2022 summer memories				blue		https://www.pikminwiki.com/images/1/13/Decor_Blue_Puzzle_2.png
+776	=IF(J777="","",IMAGE(J777,1))	FALSE	puzzle: 2022 summer memories				purple		https://www.pikminwiki.com/images/7/7b/Decor_Purple_Puzzle_2.png
+777	=IF(J778="","",IMAGE(J778,1))	FALSE	puzzle: 2022 summer memories				white		https://www.pikminwiki.com/images/6/66/Decor_White_Puzzle_2.png
+778	=IF(J779="","",IMAGE(J779,1))	FALSE	puzzle: 2022 summer memories				winged		https://www.pikminwiki.com/images/6/61/Decor_Winged_Puzzle_2.png
+779	=IF(J780="","",IMAGE(J780,1))	FALSE	puzzle: 2022 summer memories				rock		https://www.pikminwiki.com/images/0/04/Decor_Rock_Puzzle_2.png
+780	=IF(J781="","",IMAGE(J781,1))	FALSE	puzzle: 2023 summer memories				red		https://www.pikminwiki.com/images/0/05/Decor_Red_Puzzle_4.png
+781	=IF(J782="","",IMAGE(J782,1))	FALSE	puzzle: 2023 summer memories				yellow		https://www.pikminwiki.com/images/8/87/Decor_Yellow_Puzzle_4.png
+782	=IF(J783="","",IMAGE(J783,1))	FALSE	puzzle: 2023 summer memories				blue		https://www.pikminwiki.com/images/a/a0/Decor_Blue_Puzzle_4.png
+783	=IF(J784="","",IMAGE(J784,1))	FALSE	puzzle: 2023 summer memories				purple		https://www.pikminwiki.com/images/d/d7/Decor_Purple_Puzzle_4.png
+784	=IF(J785="","",IMAGE(J785,1))	FALSE	puzzle: 2023 summer memories				white		https://www.pikminwiki.com/images/c/c0/Decor_White_Puzzle_4.png
+785	=IF(J786="","",IMAGE(J786,1))	FALSE	puzzle: 2023 summer memories				winged		https://www.pikminwiki.com/images/d/d9/Decor_Winged_Puzzle_4.png
+786	=IF(J787="","",IMAGE(J787,1))	FALSE	puzzle: 2023 summer memories				rock		https://www.pikminwiki.com/images/9/90/Decor_Rock_Puzzle_4.png
+787	=IF(J788="","",IMAGE(J788,1))	FALSE	puzzle: 2024 fall memories				red		https://www.pikminwiki.com/images/0/06/Decor_Red_Puzzle_3.png
+788	=IF(J789="","",IMAGE(J789,1))	FALSE	puzzle: 2024 fall memories				yellow		https://www.pikminwiki.com/images/9/9b/Decor_Yellow_Puzzle_3.png
+789	=IF(J790="","",IMAGE(J790,1))	FALSE	puzzle: 2024 fall memories				blue		https://www.pikminwiki.com/images/9/99/Decor_Blue_Puzzle_3.png
+790	=IF(J791="","",IMAGE(J791,1))	FALSE	puzzle: 2024 fall memories				purple		https://www.pikminwiki.com/images/1/18/Decor_Purple_Puzzle_3.png
+791	=IF(J792="","",IMAGE(J792,1))	FALSE	puzzle: 2024 fall memories				white		https://www.pikminwiki.com/images/a/ad/Decor_White_Puzzle_3.png
+792	=IF(J793="","",IMAGE(J793,1))	FALSE	puzzle: 2024 fall memories				winged		https://www.pikminwiki.com/images/9/9a/Decor_Winged_Puzzle_3.png
+793	=IF(J794="","",IMAGE(J794,1))	FALSE	puzzle: 2024 fall memories				rock		https://www.pikminwiki.com/images/6/65/Decor_Rock_Puzzle_3.png
+794	=IF(J795="","",IMAGE(J795,1))	FALSE	spring sticker				red		https://www.pikminwiki.com/images/e/e8/Decor_Red_Spring_Sticker.png
+795	=IF(J796="","",IMAGE(J796,1))	FALSE	spring sticker				yellow		https://www.pikminwiki.com/images/2/2f/Decor_Yellow_Spring_Sticker.png
+796	=IF(J797="","",IMAGE(J797,1))	FALSE	spring sticker				blue		https://www.pikminwiki.com/images/e/eb/Decor_Blue_Spring_Sticker.png
+797	=IF(J798="","",IMAGE(J798,1))	FALSE	spring sticker				purple		https://www.pikminwiki.com/images/4/43/Decor_Purple_Spring_Sticker.png
+798	=IF(J799="","",IMAGE(J799,1))	FALSE	spring sticker				white		https://www.pikminwiki.com/images/7/78/Decor_White_Spring_Sticker.png
+799	=IF(J800="","",IMAGE(J800,1))	FALSE	spring sticker				winged		https://www.pikminwiki.com/images/c/cd/Decor_Winged_Spring_Sticker.png
+800	=IF(J801="","",IMAGE(J801,1))	FALSE	spring sticker				rock		https://www.pikminwiki.com/images/4/43/Decor_Rock_Spring_Sticker.png
+801	=IF(J802="","",IMAGE(J802,1))	FALSE	summer sticker				red		https://www.pikminwiki.com/images/f/f7/Decor_Red_Summer_Sticker.png
+802	=IF(J803="","",IMAGE(J803,1))	FALSE	summer sticker				yellow		https://www.pikminwiki.com/images/9/95/Decor_Yellow_Summer_Sticker.png
+803	=IF(J804="","",IMAGE(J804,1))	FALSE	summer sticker				blue		https://www.pikminwiki.com/images/6/67/Decor_Blue_Summer_Sticker.png
+804	=IF(J805="","",IMAGE(J805,1))	FALSE	summer sticker				purple		https://www.pikminwiki.com/images/6/64/Decor_Purple_Summer_Sticker.png
+805	=IF(J806="","",IMAGE(J806,1))	FALSE	summer sticker				white		https://www.pikminwiki.com/images/a/ae/Decor_White_Summer_Sticker.png
+806	=IF(J807="","",IMAGE(J807,1))	FALSE	summer sticker				winged		https://www.pikminwiki.com/images/d/d4/Decor_Winged_Summer_Sticker.png
+807	=IF(J808="","",IMAGE(J808,1))	FALSE	summer sticker				rock		https://www.pikminwiki.com/images/b/bc/Decor_Rock_Summer_Sticker.png
+808	=IF(J809="","",IMAGE(J809,1))	FALSE	fall sticker				red		https://www.pikminwiki.com/images/3/3e/Decor_Red_Fall_Sticker.png
+809	=IF(J810="","",IMAGE(J810,1))	FALSE	fall sticker				yellow		https://www.pikminwiki.com/images/8/83/Decor_Yellow_Fall_Sticker.png
+810	=IF(J811="","",IMAGE(J811,1))	FALSE	fall sticker				blue		https://www.pikminwiki.com/images/2/28/Decor_Blue_Fall_Sticker.png
+811	=IF(J812="","",IMAGE(J812,1))	FALSE	fall sticker				purple		https://www.pikminwiki.com/images/c/cb/Decor_Purple_Fall_Sticker.png
+812	=IF(J813="","",IMAGE(J813,1))	FALSE	fall sticker				white		https://www.pikminwiki.com/images/c/ca/Decor_White_Fall_Sticker.png
+813	=IF(J814="","",IMAGE(J814,1))	FALSE	fall sticker				winged		https://www.pikminwiki.com/images/8/87/Decor_Winged_Fall_Sticker.png
+814	=IF(J815="","",IMAGE(J815,1))	FALSE	fall sticker				rock		https://www.pikminwiki.com/images/0/0a/Decor_Rock_Fall_Sticker.png
+815	=IF(J816="","",IMAGE(J816,1))	FALSE	winter sticker				red		https://www.pikminwiki.com/images/3/3f/Decor_Red_Winter_Sticker.png
+816	=IF(J817="","",IMAGE(J817,1))	FALSE	winter sticker				yellow		https://www.pikminwiki.com/images/5/59/Decor_Yellow_Winter_Sticker.png
+817	=IF(J818="","",IMAGE(J818,1))	FALSE	winter sticker				blue		https://www.pikminwiki.com/images/0/05/Decor_Blue_Winter_Sticker.png
+818	=IF(J819="","",IMAGE(J819,1))	FALSE	winter sticker				purple		https://www.pikminwiki.com/images/6/67/Decor_Purple_Winter_Sticker.png
+819	=IF(J820="","",IMAGE(J820,1))	FALSE	winter sticker				white		https://www.pikminwiki.com/images/8/81/Decor_White_Winter_Sticker.png
+820	=IF(J821="","",IMAGE(J821,1))	FALSE	winter sticker				winged		https://www.pikminwiki.com/images/d/d2/Decor_Winged_Winter_Sticker.png
+821	=IF(J822="","",IMAGE(J822,1))	FALSE	winter sticker				rock		https://www.pikminwiki.com/images/8/85/Decor_Rock_Winter_Sticker.png
+822	=IF(J823="","",IMAGE(J823,1))	FALSE	playing card: club suit 1			games of the world	red		https://www.pikminwiki.com/images/c/cf/Decor_Red_Playing_Card_3.png
+823	=IF(J824="","",IMAGE(J824,1))	FALSE	playing card: club suit 1			games of the world	yellow		https://www.pikminwiki.com/images/2/2a/Decor_Yellow_Playing_Card_3.png
+824	=IF(J825="","",IMAGE(J825,1))	FALSE	playing card: club suit 1			games of the world	blue		https://www.pikminwiki.com/images/d/d7/Decor_Blue_Playing_Card_3.png
+825	=IF(J826="","",IMAGE(J826,1))	FALSE	playing card: club suit 1			games of the world	purple		https://www.pikminwiki.com/images/d/dd/Decor_Purple_Playing_Card_3.png
+826	=IF(J827="","",IMAGE(J827,1))	FALSE	playing card: club suit 1			games of the world	white		https://www.pikminwiki.com/images/2/2f/Decor_White_Playing_Card_3.png
+827	=IF(J828="","",IMAGE(J828,1))	FALSE	playing card: club suit 1			games of the world	winged		https://www.pikminwiki.com/images/9/92/Decor_Winged_Playing_Card_3.png
+828	=IF(J829="","",IMAGE(J829,1))	FALSE	playing card: club suit 1			games of the world	rock		https://www.pikminwiki.com/images/9/94/Decor_Rock_Playing_Card_3.png
+829	=IF(J830="","",IMAGE(J830,1))	FALSE	playing card: club suit 2			games of the world	red		https://www.pikminwiki.com/images/5/5c/Decor_Red_Playing_Card_4.png
+830	=IF(J831="","",IMAGE(J831,1))	FALSE	playing card: club suit 2			games of the world	yellow		https://www.pikminwiki.com/images/4/45/Decor_Yellow_Playing_Card_4.png
+831	=IF(J832="","",IMAGE(J832,1))	FALSE	playing card: club suit 2			games of the world	blue		https://www.pikminwiki.com/images/5/52/Decor_Blue_Playing_Card_4.png
+832	=IF(J833="","",IMAGE(J833,1))	FALSE	playing card: club suit 2			games of the world	purple		https://www.pikminwiki.com/images/e/e8/Decor_Purple_Playing_Card_4.png
+833	=IF(J834="","",IMAGE(J834,1))	FALSE	playing card: club suit 2			games of the world	winged		https://www.pikminwiki.com/images/2/2c/Decor_Winged_Playing_Card_4.png
+834	=IF(J835="","",IMAGE(J835,1))	FALSE	playing card: club suit 2			games of the world	rock		https://www.pikminwiki.com/images/3/38/Decor_Rock_Playing_Card_4.png
+835	=IF(J836="","",IMAGE(J836,1))	FALSE	playing card: diamond suit 1			games of the world	red		https://www.pikminwiki.com/images/4/45/Decor_Red_Playing_Card_1.png
+836	=IF(J837="","",IMAGE(J837,1))	FALSE	playing card: diamond suit 1			games of the world	yellow		https://www.pikminwiki.com/images/2/27/Decor_Yellow_Playing_Card_1.png
+837	=IF(J838="","",IMAGE(J838,1))	FALSE	playing card: diamond suit 1			games of the world	blue		https://www.pikminwiki.com/images/0/06/Decor_Blue_Playing_Card_1.png
+838	=IF(J839="","",IMAGE(J839,1))	FALSE	playing card: diamond suit 1			games of the world	purple		https://www.pikminwiki.com/images/1/18/Decor_Purple_Playing_Card_1.png
+839	=IF(J840="","",IMAGE(J840,1))	FALSE	playing card: diamond suit 1			games of the world	white		https://www.pikminwiki.com/images/9/9a/Decor_White_Playing_Card_1.png
+840	=IF(J841="","",IMAGE(J841,1))	FALSE	playing card: diamond suit 1			games of the world	winged		https://www.pikminwiki.com/images/c/ce/Decor_Winged_Playing_Card_1.png
+841	=IF(J842="","",IMAGE(J842,1))	FALSE	playing card: diamond suit 1			games of the world	rock		https://www.pikminwiki.com/images/4/48/Decor_Rock_Playing_Card_1.png
+842	=IF(J843="","",IMAGE(J843,1))	FALSE	playing card: diamond suit 2			games of the world	red		https://www.pikminwiki.com/images/e/e3/Decor_Red_Playing_Card_2.png
+843	=IF(J844="","",IMAGE(J844,1))	FALSE	playing card: diamond suit 2			games of the world	yellow		https://www.pikminwiki.com/images/f/f0/Decor_Yellow_Playing_Card_2.png
+844	=IF(J845="","",IMAGE(J845,1))	FALSE	playing card: diamond suit 2			games of the world	blue		https://www.pikminwiki.com/images/5/53/Decor_Blue_Playing_Card_2.png
+845	=IF(J846="","",IMAGE(J846,1))	FALSE	playing card: diamond suit 2			games of the world	white		https://www.pikminwiki.com/images/f/f9/Decor_White_Playing_Card_2.png
+846	=IF(J847="","",IMAGE(J847,1))	FALSE	playing card: diamond suit 2			games of the world	winged		https://www.pikminwiki.com/images/b/bf/Decor_Winged_Playing_Card_2.png
+847	=IF(J848="","",IMAGE(J848,1))	FALSE	playing card: diamond suit 2			games of the world	rock		https://www.pikminwiki.com/images/6/6d/Decor_Rock_Playing_Card_2.png
+848	=IF(J849="","",IMAGE(J849,1))	FALSE	playing card: joker			games of the world	purple		https://www.pikminwiki.com/images/b/bc/Decor_Purple_Playing_Card_2.png
+849	=IF(J850="","",IMAGE(J850,1))	FALSE	cheese			cuisines of the world	red		https://www.pikminwiki.com/images/e/e2/Decor_Red_Cheese.png
+850	=IF(J851="","",IMAGE(J851,1))	FALSE	cheese			cuisines of the world	yellow		https://www.pikminwiki.com/images/c/c2/Decor_Yellow_Cheese.png
+851	=IF(J852="","",IMAGE(J852,1))	FALSE	cheese			cuisines of the world	blue		https://www.pikminwiki.com/images/7/7d/Decor_Blue_Cheese.png
+852	=IF(J853="","",IMAGE(J853,1))	FALSE	cheese			cuisines of the world	purple		https://www.pikminwiki.com/images/9/9c/Decor_Purple_Cheese.png
+853	=IF(J854="","",IMAGE(J854,1))	FALSE	cheese			cuisines of the world	white		https://www.pikminwiki.com/images/a/a7/Decor_White_Cheese.png
+854	=IF(J855="","",IMAGE(J855,1))	FALSE	cheese			cuisines of the world	winged		https://www.pikminwiki.com/images/b/b1/Decor_Winged_Cheese.png
+855	=IF(J856="","",IMAGE(J856,1))	FALSE	cheese			cuisines of the world	rock		https://www.pikminwiki.com/images/f/fb/Decor_Rock_Cheese.png
+856	=IF(J857="","",IMAGE(J857,1))	FALSE	coral				red		https://www.pikminwiki.com/images/c/cc/Decor_Red_Coral.png
+857	=IF(J858="","",IMAGE(J858,1))	FALSE	coral				yellow		https://www.pikminwiki.com/images/6/64/Decor_Yellow_Coral.png
+858	=IF(J859="","",IMAGE(J859,1))	FALSE	coral				blue		https://www.pikminwiki.com/images/4/4a/Decor_Blue_Coral.png
+859	=IF(J860="","",IMAGE(J860,1))	FALSE	coral				purple		https://www.pikminwiki.com/images/7/72/Decor_Purple_Coral.png
+860	=IF(J861="","",IMAGE(J861,1))	FALSE	coral				white		https://www.pikminwiki.com/images/0/0e/Decor_White_Coral.png
+861	=IF(J862="","",IMAGE(J862,1))	FALSE	coral				winged		https://www.pikminwiki.com/images/a/a7/Decor_Winged_Coral.png
+862	=IF(J863="","",IMAGE(J863,1))	FALSE	coral				rock		https://www.pikminwiki.com/images/b/b1/Decor_Rock_Coral.png
+863	=IF(J864="","",IMAGE(J864,1))	FALSE	paint				red		https://www.pikminwiki.com/images/d/da/Decor_Red_Paint.png
+864	=IF(J865="","",IMAGE(J865,1))	FALSE	paint				yellow		https://www.pikminwiki.com/images/a/ae/Decor_Yellow_Paint.png
+865	=IF(J866="","",IMAGE(J866,1))	FALSE	paint				blue		https://www.pikminwiki.com/images/7/7f/Decor_Blue_Paint.png
+866	=IF(J867="","",IMAGE(J867,1))	FALSE	paint				purple		https://www.pikminwiki.com/images/b/b9/Decor_Purple_Paint.png
+867	=IF(J868="","",IMAGE(J868,1))	FALSE	paint				white		https://www.pikminwiki.com/images/8/8f/Decor_White_Paint.png
+868	=IF(J869="","",IMAGE(J869,1))	FALSE	paint				winged		https://www.pikminwiki.com/images/e/ec/Decor_Winged_Paint.png
+869	=IF(J870="","",IMAGE(J870,1))	FALSE	paint				rock		https://www.pikminwiki.com/images/6/6a/Decor_Rock_Paint.png
+870	=IF(J871="","",IMAGE(J871,1))	FALSE	rosette			special events	red		https://www.pikminwiki.com/images/c/c3/Decor_Red_Rosette.png
+871	=IF(J872="","",IMAGE(J872,1))	FALSE	rosette			special events	yellow		https://www.pikminwiki.com/images/f/f9/Decor_Yellow_Rosette.png
+872	=IF(J873="","",IMAGE(J873,1))	FALSE	rosette			special events	blue		https://www.pikminwiki.com/images/8/89/Decor_Blue_Rosette.png
+873	=IF(J874="","",IMAGE(J874,1))	FALSE	rosette			special events	purple		https://www.pikminwiki.com/images/c/c4/Decor_Purple_Rosette.png
+874	=IF(J875="","",IMAGE(J875,1))	FALSE	3rd anniversary cupcake				red		https://www.pikminwiki.com/images/2/2b/Decor_Red_3rd_Anniversary_Cupcake.png
+875	=IF(J876="","",IMAGE(J876,1))	FALSE	3rd anniversary cupcake				yellow		https://www.pikminwiki.com/images/1/1b/Decor_Yellow_3rd_Anniversary_Cupcake.png
+876	=IF(J877="","",IMAGE(J877,1))	FALSE	3rd anniversary cupcake				blue		https://www.pikminwiki.com/images/0/03/Decor_Blue_3rd_Anniversary_Cupcake.png
+877	=IF(J878="","",IMAGE(J878,1))	FALSE	3rd anniversary cupcake				purple		https://www.pikminwiki.com/images/c/c7/Decor_Purple_3rd_Anniversary_Cupcake.png
+878	=IF(J879="","",IMAGE(J879,1))	FALSE	3rd anniversary cupcake				white		https://www.pikminwiki.com/images/5/57/Decor_White_3rd_Anniversary_Cupcake.png
+879	=IF(J880="","",IMAGE(J880,1))	FALSE	3rd anniversary cupcake				winged		https://www.pikminwiki.com/images/f/f8/Decor_Winged_3rd_Anniversary_Cupcake.png
+880	=IF(J881="","",IMAGE(J881,1))	FALSE	3rd anniversary cupcake				rock		https://www.pikminwiki.com/images/0/05/Decor_Rock_3rd_Anniversary_Cupcake.png
+881	=IF(J882="","",IMAGE(J882,1))	FALSE	ball ornament				red		https://www.pikminwiki.com/images/0/0d/Decor_Red_Ball_Ornament.png
+882	=IF(J883="","",IMAGE(J883,1))	FALSE	ball ornament				yellow		https://www.pikminwiki.com/images/d/d6/Decor_Yellow_Ball_Ornament.png
+883	=IF(J884="","",IMAGE(J884,1))	FALSE	ball ornament				blue		https://www.pikminwiki.com/images/7/72/Decor_Blue_Ball_Ornament.png
+884	=IF(J885="","",IMAGE(J885,1))	FALSE	ball ornament				purple		https://www.pikminwiki.com/images/3/38/Decor_Purple_Ball_Ornament.png
+885	=IF(J886="","",IMAGE(J886,1))	FALSE	ball ornament				white		https://www.pikminwiki.com/images/f/f0/Decor_White_Ball_Ornament.png
+886	=IF(J887="","",IMAGE(J887,1))	FALSE	ball ornament				winged		https://www.pikminwiki.com/images/f/f4/Decor_Winged_Ball_Ornament.png
+887	=IF(J888="","",IMAGE(J888,1))	FALSE	ball ornament				rock		https://www.pikminwiki.com/images/3/32/Decor_Rock_Ball_Ornament.png
+888	=IF(J889="","",IMAGE(J889,1))	FALSE	party popper 2025				red		https://www.pikminwiki.com/images/2/20/Decor_Red_Party_Popper_2025.png
+889	=IF(J890="","",IMAGE(J890,1))	FALSE	party popper 2025				yellow		https://www.pikminwiki.com/images/b/b9/Decor_Yellow_Party_Popper_2025.png
+890	=IF(J891="","",IMAGE(J891,1))	FALSE	party popper 2025				blue		https://www.pikminwiki.com/images/c/c1/Decor_Blue_Party_Popper_2025.png
+891	=IF(J892="","",IMAGE(J892,1))	FALSE	party popper 2025				purple		https://www.pikminwiki.com/images/f/f8/Decor_Purple_Party_Popper_2025.png
+892	=IF(J893="","",IMAGE(J893,1))	FALSE	party popper 2025				white		https://www.pikminwiki.com/images/1/19/Decor_White_Party_Popper_2025.png
+893	=IF(J894="","",IMAGE(J894,1))	FALSE	party popper 2025				winged		https://www.pikminwiki.com/images/b/bc/Decor_Winged_Party_Popper_2025.png
+894	=IF(J895="","",IMAGE(J895,1))	FALSE	party popper 2025				rock		https://www.pikminwiki.com/images/1/1e/Decor_Rock_Party_Popper_2025.png
+895	=IF(J896="","",IMAGE(J896,1))	FALSE	chocolate				red		https://www.pikminwiki.com/images/c/c3/Decor_Red_Chocolate.png
+896	=IF(J897="","",IMAGE(J897,1))	FALSE	chocolate				yellow		https://www.pikminwiki.com/images/b/bb/Decor_Yellow_Chocolate.png
+897	=IF(J898="","",IMAGE(J898,1))	FALSE	chocolate				blue		https://www.pikminwiki.com/images/7/75/Decor_Blue_Chocolate.png
+898	=IF(J899="","",IMAGE(J899,1))	FALSE	chocolate				purple		https://www.pikminwiki.com/images/e/e5/Decor_Purple_Chocolate.png
+899	=IF(J900="","",IMAGE(J900,1))	FALSE	chocolate				white		https://www.pikminwiki.com/images/f/f9/Decor_White_Chocolate.png
+900	=IF(J901="","",IMAGE(J901,1))	FALSE	chocolate				winged		https://www.pikminwiki.com/images/4/4f/Decor_Winged_Chocolate.png
+901	=IF(J902="","",IMAGE(J902,1))	FALSE	chocolate				rock		https://www.pikminwiki.com/images/a/ae/Decor_Rock_Chocolate.png
+902	=IF(J903="","",IMAGE(J903,1))	FALSE	rio carnival			festivals of the world	red		https://www.pikminwiki.com/images/0/07/Decor_Red_Rio_Carnival.png
+903	=IF(J904="","",IMAGE(J904,1))	FALSE	rio carnival			festivals of the world	yellow		https://www.pikminwiki.com/images/9/94/Decor_Yellow_Rio_Carnival.png
+904	=IF(J905="","",IMAGE(J905,1))	FALSE	rio carnival			festivals of the world	blue		https://www.pikminwiki.com/images/5/50/Decor_Blue_Rio_Carnival.png
+905	=IF(J906="","",IMAGE(J906,1))	FALSE	rio carnival			festivals of the world	purple		https://www.pikminwiki.com/images/4/45/Decor_Purple_Rio_Carnival.png
+906	=IF(J907="","",IMAGE(J907,1))	FALSE	rio carnival			festivals of the world	white		https://www.pikminwiki.com/images/f/f4/Decor_White_Rio_Carnival.png
+907	=IF(J908="","",IMAGE(J908,1))	FALSE	rio carnival			festivals of the world	winged		https://www.pikminwiki.com/images/9/93/Decor_Winged_Rio_Carnival.png
+908	=IF(J909="","",IMAGE(J909,1))	FALSE	rio carnival			festivals of the world	rock		https://www.pikminwiki.com/images/0/0d/Decor_Rock_Rio_Carnival.png
+909	=IF(J910="","",IMAGE(J910,1))	FALSE	afternoon tea			cuisines of the world	red		https://www.pikminwiki.com/images/d/d6/Decor_Red_Afternoon_Tea.png
+910	=IF(J911="","",IMAGE(J911,1))	FALSE	afternoon tea			cuisines of the world	yellow		https://www.pikminwiki.com/images/e/e0/Decor_Yellow_Afternoon_Tea.png
+911	=IF(J912="","",IMAGE(J912,1))	FALSE	afternoon tea			cuisines of the world	blue		https://www.pikminwiki.com/images/8/84/Decor_Blue_Afternoon_Tea.png
+912	=IF(J913="","",IMAGE(J913,1))	FALSE	afternoon tea			cuisines of the world	purple		https://www.pikminwiki.com/images/3/3b/Decor_Purple_Afternoon_Tea.png
+913	=IF(J914="","",IMAGE(J914,1))	FALSE	afternoon tea			cuisines of the world	white		https://www.pikminwiki.com/images/3/32/Decor_White_Afternoon_Tea.png
+914	=IF(J915="","",IMAGE(J915,1))	FALSE	afternoon tea			cuisines of the world	winged		https://www.pikminwiki.com/images/0/0d/Decor_Winged_Afternoon_Tea.png
+915	=IF(J916="","",IMAGE(J916,1))	FALSE	afternoon tea			cuisines of the world	rock		https://www.pikminwiki.com/images/7/7d/Decor_Rock_Afternoon_Tea.png
+916	=IF(J917="","",IMAGE(J917,1))	FALSE	nintendo consoles '80-'95			games of the world	red		https://www.pikminwiki.com/images/b/b9/Decor_Red_Nintendo_Consoles_1.png
+917	=IF(J918="","",IMAGE(J918,1))	FALSE	nintendo consoles '80-'95			games of the world	yellow		https://www.pikminwiki.com/images/7/7f/Decor_Yellow_Nintendo_Consoles_1.png
+918	=IF(J919="","",IMAGE(J919,1))	FALSE	nintendo consoles '80-'95			games of the world	blue		https://www.pikminwiki.com/images/5/5c/Decor_Blue_Nintendo_Consoles_1.png
+919	=IF(J920="","",IMAGE(J920,1))	FALSE	nintendo consoles '80-'95			games of the world	purple		https://www.pikminwiki.com/images/3/3a/Decor_Purple_Nintendo_Consoles_1.png
+920	=IF(J921="","",IMAGE(J921,1))	FALSE	nintendo consoles '80-'95			games of the world	white		https://www.pikminwiki.com/images/1/1f/Decor_White_Nintendo_Consoles_1.png
+921	=IF(J922="","",IMAGE(J922,1))	FALSE	nintendo consoles '80-'95			games of the world	winged		https://www.pikminwiki.com/images/7/71/Decor_Winged_Nintendo_Consoles_1.png
+922	=IF(J923="","",IMAGE(J923,1))	FALSE	nintendo consoles '80-'95			games of the world	rock		https://www.pikminwiki.com/images/e/e3/Decor_Rock_Nintendo_Consoles_1.png
+923	=IF(J924="","",IMAGE(J924,1))	FALSE	tiny instrument: brass band				red		https://www.pikminwiki.com/images/8/8c/Decor_Red_Tiny_Instrument_Brass_Band.png
+924	=IF(J925="","",IMAGE(J925,1))	FALSE	tiny instrument: brass band				yellow		https://www.pikminwiki.com/images/b/b5/Decor_Yellow_Tiny_Instrument_Brass_Band.png
+925	=IF(J926="","",IMAGE(J926,1))	FALSE	tiny instrument: brass band				blue		https://www.pikminwiki.com/images/f/fa/Decor_Blue_Tiny_Instrument_Brass_Band.png
+926	=IF(J927="","",IMAGE(J927,1))	FALSE	tiny instrument: brass band				purple		https://www.pikminwiki.com/images/a/a3/Decor_Purple_Tiny_Instrument_Brass_Band.png
+927	=IF(J928="","",IMAGE(J928,1))	FALSE	tiny instrument: brass band				white		https://www.pikminwiki.com/images/d/d8/Decor_White_Tiny_Instrument_Brass_Band.png
+928	=IF(J929="","",IMAGE(J929,1))	FALSE	tiny instrument: brass band				winged		https://www.pikminwiki.com/images/e/e0/Decor_Winged_Tiny_Instrument_Brass_Band.png
+929	=IF(J930="","",IMAGE(J930,1))	FALSE	tiny instrument: brass band				rock		https://www.pikminwiki.com/images/0/01/Decor_Rock_Tiny_Instrument_Brass_Band.png
+930	=IF(J931="","",IMAGE(J931,1))	FALSE	surfboard keychain				red		https://www.pikminwiki.com/images/2/22/Decor_Red_Surfboard_Keychain.png
+931	=IF(J932="","",IMAGE(J932,1))	FALSE	surfboard keychain				yellow		https://www.pikminwiki.com/images/d/dc/Decor_Yellow_Surfboard_Keychain.png
+932	=IF(J933="","",IMAGE(J933,1))	FALSE	surfboard keychain				blue		https://www.pikminwiki.com/images/a/ae/Decor_Blue_Surfboard_Keychain.png
+933	=IF(J934="","",IMAGE(J934,1))	FALSE	surfboard keychain				purple		https://www.pikminwiki.com/images/4/4c/Decor_Purple_Surfboard_Keychain.png
+934	=IF(J935="","",IMAGE(J935,1))	FALSE	surfboard keychain				white		https://www.pikminwiki.com/images/8/89/Decor_White_Surfboard_Keychain.png
+935	=IF(J936="","",IMAGE(J936,1))	FALSE	surfboard keychain				winged		https://www.pikminwiki.com/images/d/d2/Decor_Winged_Surfboard_Keychain.png
+936	=IF(J937="","",IMAGE(J937,1))	FALSE	surfboard keychain				rock		https://www.pikminwiki.com/images/0/0e/Decor_Rock_Surfboard_Keychain.png
+937	=IF(J938="","",IMAGE(J938,1))	FALSE	shaved ice				red		https://www.pikminwiki.com/images/7/7f/Decor_Red_Shaved_Ice.png
+938	=IF(J939="","",IMAGE(J939,1))	FALSE	shaved ice				yellow		https://www.pikminwiki.com/images/6/6b/Decor_Yellow_Shaved_Ice.png
+939	=IF(J940="","",IMAGE(J940,1))	FALSE	shaved ice				blue		https://www.pikminwiki.com/images/a/ab/Decor_Blue_Shaved_Ice.png
+940	=IF(J941="","",IMAGE(J941,1))	FALSE	shaved ice				purple		https://www.pikminwiki.com/images/8/8e/Decor_Purple_Shaved_Ice.png
+941	=IF(J942="","",IMAGE(J942,1))	FALSE	shaved ice				white		https://www.pikminwiki.com/images/a/aa/Decor_White_Shaved_Ice.png
+942	=IF(J943="","",IMAGE(J943,1))	FALSE	shaved ice				winged		https://www.pikminwiki.com/images/1/1f/Decor_Winged_Shaved_Ice.png
+943	=IF(J944="","",IMAGE(J944,1))	FALSE	shaved ice				rock		https://www.pikminwiki.com/images/0/01/Decor_Rock_Shaved_Ice.png
+944	=IF(J945="","",IMAGE(J945,1))	FALSE	shaved ice				ice		https://www.pikminwiki.com/images/5/55/Decor_Ice_Shaved_Ice.png
+945	=IF(J946="","",IMAGE(J946,1))	FALSE	mooncake			cuisines of the world	red		https://www.pikminwiki.com/images/5/5d/Decor_Red_Mooncake.png
+946	=IF(J947="","",IMAGE(J947,1))	FALSE	mooncake			cuisines of the world	yellow		https://www.pikminwiki.com/images/0/03/Decor_Yellow_Mooncake.png
+947	=IF(J948="","",IMAGE(J948,1))	FALSE	mooncake			cuisines of the world	blue		https://www.pikminwiki.com/images/e/ef/Decor_Blue_Mooncake.png
+948	=IF(J949="","",IMAGE(J949,1))	FALSE	mooncake			cuisines of the world	purple		https://www.pikminwiki.com/images/3/3f/Decor_Purple_Mooncake.png
+949	=IF(J950="","",IMAGE(J950,1))	FALSE	mooncake			cuisines of the world	white		https://www.pikminwiki.com/images/7/78/Decor_White_Mooncake.png
+950	=IF(J951="","",IMAGE(J951,1))	FALSE	mooncake			cuisines of the world	winged		https://www.pikminwiki.com/images/1/19/Decor_Winged_Mooncake.png
+951	=IF(J952="","",IMAGE(J952,1))	FALSE	mooncake			cuisines of the world	rock		https://www.pikminwiki.com/images/f/f7/Decor_Rock_Mooncake.png
+952	=IF(J953="","",IMAGE(J953,1))	FALSE	mooncake			cuisines of the world	ice		https://www.pikminwiki.com/images/f/f4/Decor_Ice_Mooncake.png
+953	=IF(J954="","",IMAGE(J954,1))	FALSE	photo button badge			special events	red		https://www.pikminwiki.com/images/1/1f/Decor_Red_Photo_Button_Badge.png
+954	=IF(J955="","",IMAGE(J955,1))	FALSE	calavera			festivals of the world	red		https://www.pikminwiki.com/images/c/c0/Decor_Red_Calavera.png
+955	=IF(J956="","",IMAGE(J956,1))	FALSE	calavera			festivals of the world	yellow		https://www.pikminwiki.com/images/a/a3/Decor_Yellow_Calavera.png
+956	=IF(J957="","",IMAGE(J957,1))	FALSE	calavera			festivals of the world	blue		https://www.pikminwiki.com/images/f/fe/Decor_Blue_Calavera.png
+957	=IF(J958="","",IMAGE(J958,1))	FALSE	calavera			festivals of the world	purple		https://www.pikminwiki.com/images/9/9d/Decor_Purple_Calavera.png
+958	=IF(J959="","",IMAGE(J959,1))	FALSE	calavera			festivals of the world	white		https://www.pikminwiki.com/images/2/2d/Decor_White_Calavera.png
+959	=IF(J960="","",IMAGE(J960,1))	FALSE	calavera			festivals of the world	winged		https://www.pikminwiki.com/images/3/31/Decor_Winged_Calavera.png
+960	=IF(J961="","",IMAGE(J961,1))	FALSE	calavera			festivals of the world	rock		https://www.pikminwiki.com/images/e/ef/Decor_Rock_Calavera.png
+961	=IF(J962="","",IMAGE(J962,1))	FALSE	4th anniversary flower box				red		https://www.pikminwiki.com/images/e/ee/Decor_Red_4th_Anniversary_Flower_Box.png
+962	=IF(J963="","",IMAGE(J963,1))	FALSE	4th anniversary flower box				yellow		https://www.pikminwiki.com/images/6/66/Decor_Yellow_4th_Anniversary_Flower_Box.png
+963	=IF(J964="","",IMAGE(J964,1))	FALSE	4th anniversary flower box				blue		https://www.pikminwiki.com/images/e/e9/Decor_Blue_4th_Anniversary_Flower_Box.png
+964	=IF(J965="","",IMAGE(J965,1))	FALSE	4th anniversary flower box				purple		https://www.pikminwiki.com/images/8/86/Decor_Purple_4th_Anniversary_Flower_Box.png
+965	=IF(J966="","",IMAGE(J966,1))	FALSE	4th anniversary flower box				white		https://www.pikminwiki.com/images/a/a9/Decor_White_4th_Anniversary_Flower_Box.png
+966	=IF(J967="","",IMAGE(J967,1))	FALSE	4th anniversary flower box				winged		https://www.pikminwiki.com/images/2/24/Decor_Winged_4th_Anniversary_Flower_Box.png
+967	=IF(J968="","",IMAGE(J968,1))	FALSE	4th anniversary flower box				rock		https://www.pikminwiki.com/images/f/f7/Decor_Rock_4th_Anniversary_Flower_Box.png
+968	=IF(J969="","",IMAGE(J969,1))	FALSE	4th anniversary flower box				ice		https://www.pikminwiki.com/images/8/88/Decor_Ice_4th_Anniversary_Flower_Box.png
+969	=IF(J970="","",IMAGE(J970,1))	FALSE	4th anniversary snack				red		https://www.pikminwiki.com/images/7/71/Decor_Red_4th_Anniversary_Snack.png
+970	=IF(J971="","",IMAGE(J971,1))	FALSE	4th anniversary snack				yellow		https://www.pikminwiki.com/images/8/88/Decor_Yellow_4th_Anniversary_Snack.png
+971	=IF(J972="","",IMAGE(J972,1))	FALSE	4th anniversary snack				blue		https://www.pikminwiki.com/images/9/98/Decor_Blue_4th_Anniversary_Snack.png
+972	=IF(J973="","",IMAGE(J973,1))	FALSE	4th anniversary snack				purple		https://www.pikminwiki.com/images/9/94/Decor_Purple_4th_Anniversary_Snack.png
+973	=IF(J974="","",IMAGE(J974,1))	FALSE	4th anniversary snack				white		https://www.pikminwiki.com/images/2/2c/Decor_White_4th_Anniversary_Snack.png
+974	=IF(J975="","",IMAGE(J975,1))	FALSE	4th anniversary snack				winged		https://www.pikminwiki.com/images/2/22/Decor_Winged_4th_Anniversary_Snack.png
+975	=IF(J976="","",IMAGE(J976,1))	FALSE	4th anniversary snack				rock		https://www.pikminwiki.com/images/a/af/Decor_Rock_4th_Anniversary_Snack.png
+976	=IF(J977="","",IMAGE(J977,1))	FALSE	4th anniversary snack				ice		
+977	=IF(J978="","",IMAGE(J978,1))	FALSE	2025 ornament				red		https://www.pikminwiki.com/images/7/73/Decor_Red_2025_Ornament.png
+978	=IF(J979="","",IMAGE(J979,1))	FALSE	2025 ornament				yellow		https://www.pikminwiki.com/images/3/30/Decor_Yellow_2025_Ornament.png
+979	=IF(J980="","",IMAGE(J980,1))	FALSE	2025 ornament				blue		https://www.pikminwiki.com/images/9/96/Decor_Blue_2025_Ornament.png
+980	=IF(J981="","",IMAGE(J981,1))	FALSE	2025 ornament				purple		https://www.pikminwiki.com/images/5/51/Decor_Purple_2025_Ornament.png
+981	=IF(J982="","",IMAGE(J982,1))	FALSE	2025 ornament				white		https://www.pikminwiki.com/images/f/ff/Decor_White_2025_Ornament.png
+982	=IF(J983="","",IMAGE(J983,1))	FALSE	2025 ornament				winged		https://www.pikminwiki.com/images/4/44/Decor_Winged_2025_Ornament.png
+983	=IF(J984="","",IMAGE(J984,1))	FALSE	2025 ornament				rock		https://www.pikminwiki.com/images/f/f4/Decor_Rock_2025_Ornament.png
+984	=IF(J985="","",IMAGE(J985,1))	FALSE	2025 ornament				ice		https://www.pikminwiki.com/images/8/85/Decor_Ice_2025_Ornament.png
+985	=IF(J986="","",IMAGE(J986,1))	FALSE	pacifier				red		https://www.pikminwiki.com/images/a/a0/Decor_Red_Pacifier.png
+986	=IF(J987="","",IMAGE(J987,1))	FALSE	osechi			cuisines of the world	red		https://www.pikminwiki.com/images/5/53/Decor_Red_Osechi.png
+987	=IF(J988="","",IMAGE(J988,1))	FALSE	osechi			cuisines of the world	yellow		https://www.pikminwiki.com/images/7/7c/Decor_Yellow_Osechi.png
+988	=IF(J989="","",IMAGE(J989,1))	FALSE	osechi			cuisines of the world	blue		https://www.pikminwiki.com/images/5/58/Decor_Blue_Osechi.png
+989	=IF(J990="","",IMAGE(J990,1))	FALSE	osechi			cuisines of the world	purple		https://www.pikminwiki.com/images/c/c3/Decor_Purple_Osechi.png
+990	=IF(J991="","",IMAGE(J991,1))	FALSE	osechi			cuisines of the world	white		https://www.pikminwiki.com/images/c/c8/Decor_White_Osechi.png
+991	=IF(J992="","",IMAGE(J992,1))	FALSE	osechi			cuisines of the world	winged		https://www.pikminwiki.com/images/4/4a/Decor_Winged_Osechi.png
+992	=IF(J993="","",IMAGE(J993,1))	FALSE	osechi			cuisines of the world	rock		https://www.pikminwiki.com/images/1/18/Decor_Rock_Osechi.png
+993	=IF(J994="","",IMAGE(J994,1))	FALSE	osechi			cuisines of the world	ice		https://www.pikminwiki.com/images/7/76/Decor_Ice_Osechi.png
+994	=IF(J995="","",IMAGE(J995,1))	FALSE	2026 chocolate				red		https://www.pikminwiki.com/images/c/ca/Decor_Red_2026_Chocolate.png
+995	=IF(J996="","",IMAGE(J996,1))	FALSE	2026 chocolate				yellow		https://www.pikminwiki.com/images/d/db/Decor_Yellow_2026_Chocolate.png
+996	=IF(J997="","",IMAGE(J997,1))	FALSE	2026 chocolate				blue		https://www.pikminwiki.com/images/6/64/Decor_Blue_2026_Chocolate.png
+997	=IF(J998="","",IMAGE(J998,1))	FALSE	2026 chocolate				purple		https://www.pikminwiki.com/images/4/4d/Decor_Purple_2026_Chocolate.png
+998	=IF(J999="","",IMAGE(J999,1))	FALSE	2026 chocolate				white		https://www.pikminwiki.com/images/4/44/Decor_White_2026_Chocolate.png
+999	=IF(J1000="","",IMAGE(J1000,1))	FALSE	2026 chocolate				winged		https://www.pikminwiki.com/images/6/6c/Decor_Winged_2026_Chocolate.png
+1000	=IF(J1001="","",IMAGE(J1001,1))	FALSE	2026 chocolate				rock		https://www.pikminwiki.com/images/7/71/Decor_Rock_2026_Chocolate.png
+1001	=IF(J1002="","",IMAGE(J1002,1))	FALSE	2026 chocolate				ice		https://www.pikminwiki.com/images/3/34/Decor_Ice_2026_Chocolate.png
+1002	=IF(J1003="","",IMAGE(J1003,1))	FALSE	color powder			festivals of the world	red		https://www.pikminwiki.com/images/0/09/Decor_Red_Color_Powder.png
+1003	=IF(J1004="","",IMAGE(J1004,1))	FALSE	color powder			festivals of the world	yellow		https://www.pikminwiki.com/images/3/36/Decor_Yellow_Color_Powder.png
+1004	=IF(J1005="","",IMAGE(J1005,1))	FALSE	color powder			festivals of the world	blue		https://www.pikminwiki.com/images/a/a0/Decor_Blue_Color_Powder.png
+1005	=IF(J1006="","",IMAGE(J1006,1))	FALSE	color powder			festivals of the world	purple		https://www.pikminwiki.com/images/3/39/Decor_Purple_Color_Powder.png
+1006	=IF(J1007="","",IMAGE(J1007,1))	FALSE	color powder			festivals of the world	white		https://www.pikminwiki.com/images/e/e4/Decor_White_Color_Powder.png
+1007	=IF(J1008="","",IMAGE(J1008,1))	FALSE	color powder			festivals of the world	winged		https://www.pikminwiki.com/images/1/17/Decor_Winged_Color_Powder.png
+1008	=IF(J1009="","",IMAGE(J1009,1))	FALSE	color powder			festivals of the world	rock		https://www.pikminwiki.com/images/6/62/Decor_Rock_Color_Powder.png
+1009	=IF(J1010="","",IMAGE(J1010,1))	FALSE	color powder			festivals of the world	ice		https://www.pikminwiki.com/images/3/30/Decor_Ice_Color_Powder.png
+1010	=IF(J1011="","",IMAGE(J1011,1))	FALSE	klompen keychain				red		https://www.pikminwiki.com/images/8/82/Decor_Red_Klompen_Keychain.png
+1011	=IF(J1012="","",IMAGE(J1012,1))	FALSE	klompen keychain				yellow		https://www.pikminwiki.com/images/6/66/Decor_Yellow_Klompen_Keychain.png
+1012	=IF(J1013="","",IMAGE(J1013,1))	FALSE	klompen keychain				blue		https://www.pikminwiki.com/images/b/b3/Decor_Blue_Klompen_Keychain.png
+1013	=IF(J1014="","",IMAGE(J1014,1))	FALSE	klompen keychain				purple		https://www.pikminwiki.com/images/c/c7/Decor_Purple_Klompen_Keychain.png
+1014	=IF(J1015="","",IMAGE(J1015,1))	FALSE	klompen keychain				white		https://www.pikminwiki.com/images/a/a1/Decor_White_Klompen_Keychain.png
+1015	=IF(J1016="","",IMAGE(J1016,1))	FALSE	klompen keychain				winged		https://www.pikminwiki.com/images/4/4a/Decor_Winged_Klompen_Keychain.png
+1016	=IF(J1017="","",IMAGE(J1017,1))	FALSE	klompen keychain				rock		https://www.pikminwiki.com/images/9/9f/Decor_Rock_Klompen_Keychain.png
+1017	=IF(J1018="","",IMAGE(J1018,1))	FALSE	klompen keychain				ice		https://www.pikminwiki.com/images/5/51/Decor_Ice_Klompen_Keychain.png
+1018	=IF(J1019="","",IMAGE(J1019,1))	FALSE	game pak			games of the world	red	(2026.05) = 2026 Game Pak Event	https://www.pikminwiki.com/images/a/af/Decor_Red_Game_Pak.png
+1019	=IF(J1020="","",IMAGE(J1020,1))	FALSE	game pak			games of the world	yellow		https://www.pikminwiki.com/images/e/e6/Decor_Yellow_Game_Pak.png
+1020	=IF(J1021="","",IMAGE(J1021,1))	FALSE	game pak			games of the world	blue		https://www.pikminwiki.com/images/6/68/Decor_Blue_Game_Pak.png
+1021	=IF(J1022="","",IMAGE(J1022,1))	FALSE	game pak			games of the world	purple		https://www.pikminwiki.com/images/8/82/Decor_Purple_Game_Pak.png
+1022	=IF(J1023="","",IMAGE(J1023,1))	FALSE	game pak			games of the world	white		https://www.pikminwiki.com/images/3/32/Decor_White_Game_Pak.png
+1023	=IF(J1024="","",IMAGE(J1024,1))	FALSE	game pak			games of the world	winged		https://www.pikminwiki.com/images/8/87/Decor_Winged_Game_Pak.png
+1024	=IF(J1025="","",IMAGE(J1025,1))	FALSE	game pak			games of the world	rock		https://www.pikminwiki.com/images/4/40/Decor_Rock_Game_Pak.png
+1025	=IF(J1026="","",IMAGE(J1026,1))	FALSE	game pak			games of the world	ice		https://www.pikminwiki.com/images/2/22/Decor_Ice_Game_Pak.png
+1026	=IF(J1027="","",IMAGE(J1027,1))	FALSE	flower crown				red	(2026.06) = 2026 Midsommar Festival Event	https://www.pikminwiki.com/images/d/d0/Decor_Red_Flower_Crown.png
+1027	=IF(J1028="","",IMAGE(J1028,1))	FALSE	flower crown				yellow		https://www.pikminwiki.com/images/3/31/Decor_Yellow_Flower_Crown.png
+1028	=IF(J1029="","",IMAGE(J1029,1))	FALSE	flower crown				blue		https://www.pikminwiki.com/images/a/a4/Decor_Blue_Flower_Crown.png
+1029	=IF(J1030="","",IMAGE(J1030,1))	FALSE	flower crown				purple		https://www.pikminwiki.com/images/1/1a/Decor_Purple_Flower_Crown.png
+1030	=IF(J1031="","",IMAGE(J1031,1))	FALSE	flower crown				white		https://www.pikminwiki.com/images/c/c5/Decor_White_Flower_Crown.png
+1031	=IF(J1032="","",IMAGE(J1032,1))	FALSE	flower crown				winged		https://www.pikminwiki.com/images/d/d5/Decor_Winged_Flower_Crown.png
+1032	=IF(J1033="","",IMAGE(J1033,1))	FALSE	flower crown				rock		https://www.pikminwiki.com/images/f/f1/Decor_Rock_Flower_Crown.png
+1033	=IF(J1034="","",IMAGE(J1034,1))	FALSE	flower crown				ice		https://www.pikminwiki.com/images/e/e2/Decor_Ice_Flower_Crown.png
+1034	=IF(J1035="","",IMAGE(J1035,1))	FALSE	tiny instrument: orchestra				red	(2026.07) = 2026 Classical Music Event	https://www.pikminwiki.com/images/9/9f/Decor_Red_Tiny_Instrument_Orchestra.png
+1035	=IF(J1036="","",IMAGE(J1036,1))	FALSE	tiny instrument: orchestra				yellow		https://www.pikminwiki.com/images/8/8f/Decor_Yellow_Tiny_Instrument_Orchestra.png
+1036	=IF(J1037="","",IMAGE(J1037,1))	FALSE	tiny instrument: orchestra				blue		https://www.pikminwiki.com/images/a/a1/Decor_Blue_Tiny_Instrument_Orchestra.png
+1037	=IF(J1038="","",IMAGE(J1038,1))	FALSE	tiny instrument: orchestra				purple		https://www.pikminwiki.com/images/8/85/Decor_Purple_Tiny_Instrument_Orchestra.png
+1038	=IF(J1039="","",IMAGE(J1039,1))	FALSE	tiny instrument: orchestra				white		https://www.pikminwiki.com/images/5/57/Decor_White_Tiny_Instrument_Orchestra.png
+1039	=IF(J1040="","",IMAGE(J1040,1))	FALSE	tiny instrument: orchestra				winged		https://www.pikminwiki.com/images/1/13/Decor_Winged_Tiny_Instrument_Orchestra.png
+1040	=IF(J1041="","",IMAGE(J1041,1))	FALSE	tiny instrument: orchestra				rock		https://www.pikminwiki.com/images/2/20/Decor_Rock_Tiny_Instrument_Orchestra.png
+1041	=IF(J1042="","",IMAGE(J1042,1))	FALSE	tiny instrument: orchestra				ice		https://www.pikminwiki.com/images/c/cf/Decor_Ice_Tiny_Instrument_Orchestra.png
+1042	=IF(J1043="","",IMAGE(J1043,1))	FALSE	balinese carving				red	(2026.08) = 2026 Summer Vacation Event	https://www.pikminwiki.com/images/b/b2/Decor_Red_Balinese_Carving.png
+1043	=IF(J1044="","",IMAGE(J1044,1))	FALSE	balinese carving				yellow		https://www.pikminwiki.com/images/b/b8/Decor_Yellow_Balinese_Carving.png
+1044	=IF(J1045="","",IMAGE(J1045,1))	FALSE	balinese carving				blue		https://www.pikminwiki.com/images/5/55/Decor_Blue_Balinese_Carving.png
+1045	=IF(J1046="","",IMAGE(J1046,1))	FALSE	balinese carving				purple		https://www.pikminwiki.com/images/f/f5/Decor_Purple_Balinese_Carving.png
+1046	=IF(J1047="","",IMAGE(J1047,1))	FALSE	balinese carving				white		https://www.pikminwiki.com/images/c/c3/Decor_White_Balinese_Carving.png
+1047	=IF(J1048="","",IMAGE(J1048,1))	FALSE	balinese carving				winged		https://www.pikminwiki.com/images/1/18/Decor_Winged_Balinese_Carving.png
+1048	=IF(J1049="","",IMAGE(J1049,1))	FALSE	balinese carving				rock		https://www.pikminwiki.com/images/2/2e/Decor_Rock_Balinese_Carving.png
+1049	=IF(J1050="","",IMAGE(J1050,1))	FALSE	balinese carving				ice		https://www.pikminwiki.com/images/f/fc/Decor_Ice_Balinese_Carving.png
+1050	=IF(J1051="","",IMAGE(J1051,1))	FALSE	wurst			cuisines of the world	red	(2026.09) = 2026 Autumn Festival Event	https://www.pikminwiki.com/images/7/70/Decor_Red_Wurst.png
+1051	=IF(J1052="","",IMAGE(J1052,1))	FALSE	wurst			cuisines of the world	yellow		https://www.pikminwiki.com/images/1/1a/Decor_Yellow_Wurst.png
+1052	=IF(J1053="","",IMAGE(J1053,1))	FALSE	wurst			cuisines of the world	blue		https://www.pikminwiki.com/images/1/13/Decor_Blue_Wurst.png
+1053	=IF(J1054="","",IMAGE(J1054,1))	FALSE	wurst			cuisines of the world	purple		https://www.pikminwiki.com/images/7/7b/Decor_Purple_Wurst.png
+1054	=IF(J1055="","",IMAGE(J1055,1))	FALSE	wurst			cuisines of the world	white		https://www.pikminwiki.com/images/5/5d/Decor_White_Wurst.png
+1055	=IF(J1056="","",IMAGE(J1056,1))	FALSE	wurst			cuisines of the world	winged		https://www.pikminwiki.com/images/9/98/Decor_Winged_Wurst.png
+1056	=IF(J1057="","",IMAGE(J1057,1))	FALSE	wurst			cuisines of the world	rock		https://www.pikminwiki.com/images/f/fc/Decor_Rock_Wurst.png
+1057	=IF(J1058="","",IMAGE(J1058,1))	FALSE	wurst			cuisines of the world	ice		https://www.pikminwiki.com/images/b/b5/Decor_Ice_Wurst.png
+1058	=IF(J1059="","",IMAGE(J1059,1))	FALSE	5th anniversary toy jewelry				red	(2026.11) = 5th Anniversary Event	https://www.pikminwiki.com/images/0/02/Decor_Red_5th_Anniversary_Toy_Jewelry.png
+1059	=IF(J1060="","",IMAGE(J1060,1))	FALSE	5th anniversary toy jewelry				yellow		https://www.pikminwiki.com/images/7/77/Decor_Yellow_5th_Anniversary_Toy_Jewelry.png
+1060	=IF(J1061="","",IMAGE(J1061,1))	FALSE	5th anniversary toy jewelry				blue		https://www.pikminwiki.com/images/1/14/Decor_Blue_5th_Anniversary_Toy_Jewelry.png
+1061	=IF(J1062="","",IMAGE(J1062,1))	FALSE	5th anniversary toy jewelry				purple		https://www.pikminwiki.com/images/5/59/Decor_Purple_5th_Anniversary_Toy_Jewelry.png
+1062	=IF(J1063="","",IMAGE(J1063,1))	FALSE	5th anniversary toy jewelry				white		https://www.pikminwiki.com/images/1/1b/Decor_White_5th_Anniversary_Toy_Jewelry.png
+1063	=IF(J1064="","",IMAGE(J1064,1))	FALSE	5th anniversary toy jewelry				winged		https://www.pikminwiki.com/images/0/06/Decor_Winged_5th_Anniversary_Toy_Jewelry.png
+1064	=IF(J1065="","",IMAGE(J1065,1))	FALSE	5th anniversary toy jewelry				rock		https://www.pikminwiki.com/images/f/fd/Decor_Rock_5th_Anniversary_Toy_Jewelry.png
+1065	=IF(J1066="","",IMAGE(J1066,1))	FALSE	5th anniversary toy jewelry				ice		https://www.pikminwiki.com/images/5/50/Decor_Ice_5th_Anniversary_Toy_Jewelry.png
+1066	=IF(J1067="","",IMAGE(J1067,1))	FALSE	5th anniversary snack				red	(2026.11.10 - 2026.12.07) = 5th Anniversary Snack Event	https://www.pikminwiki.com/images/3/39/Decor_Red_5th_Anniversary_Snack.png
+1067	=IF(J1068="","",IMAGE(J1068,1))	FALSE	5th anniversary snack				yellow		https://www.pikminwiki.com/images/9/9b/Decor_Yellow_5th_Anniversary_Snack.png
+1068	=IF(J1069="","",IMAGE(J1069,1))	FALSE	5th anniversary snack				blue		https://www.pikminwiki.com/images/c/cd/Decor_Blue_5th_Anniversary_Snack.png
+1069	=IF(J1070="","",IMAGE(J1070,1))	FALSE	5th anniversary snack				purple		https://www.pikminwiki.com/images/4/4f/Decor_Purple_5th_Anniversary_Snack.png
+1070	=IF(J1071="","",IMAGE(J1071,1))	FALSE	5th anniversary snack				white		https://www.pikminwiki.com/images/d/d9/Decor_White_5th_Anniversary_Snack.png
+1071	=IF(J1072="","",IMAGE(J1072,1))	FALSE	5th anniversary snack				winged		https://www.pikminwiki.com/images/1/18/Decor_Winged_5th_Anniversary_Snack.png
+1072	=IF(J1073="","",IMAGE(J1073,1))	FALSE	5th anniversary snack				rock		https://www.pikminwiki.com/images/3/32/Decor_Rock_5th_Anniversary_Snack.png
+1073	=IF(J1074="","",IMAGE(J1074,1))	FALSE	handbell				red	(2026.12) = 2026 Holiday Event	https://www.pikminwiki.com/images/7/70/Decor_Red_Handbell.png
+1074	=IF(J1075="","",IMAGE(J1075,1))	FALSE	handbell				yellow		https://www.pikminwiki.com/images/e/e5/Decor_Yellow_Handbell.png
+1075	=IF(J1076="","",IMAGE(J1076,1))	FALSE	handbell				blue		https://www.pikminwiki.com/images/c/c3/Decor_Blue_Handbell.png
+1076	=IF(J1077="","",IMAGE(J1077,1))	FALSE	handbell				purple		https://www.pikminwiki.com/images/3/3c/Decor_Purple_Handbell.png
+1077	=IF(J1078="","",IMAGE(J1078,1))	FALSE	handbell				white		https://www.pikminwiki.com/images/4/48/Decor_White_Handbell.png
+1078	=IF(J1079="","",IMAGE(J1079,1))	FALSE	handbell				winged		https://www.pikminwiki.com/images/a/ac/Decor_Winged_Handbell.png
+1079	=IF(J1080="","",IMAGE(J1080,1))	FALSE	handbell				rock		https://www.pikminwiki.com/images/3/39/Decor_Rock_Handbell.png
+1080	=IF(J1081="","",IMAGE(J1081,1))	FALSE	handbell				ice		https://www.pikminwiki.com/images/2/28/Decor_Ice_Handbell.png
+1081	=IF(J1082="","",IMAGE(J1082,1))	FALSE	golden toy airplane			special events	yellow	(2025.11.17 - 2025.12.31)	https://www.pikminwiki.com/images/5/5b/Decor_Yellow_Golden_Toy_Airplane.png

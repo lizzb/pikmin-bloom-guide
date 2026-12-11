@@ -69,6 +69,14 @@ progress::-moz-progress-bar{background:var(--accent)}
 .tile.plain{justify-content:center;gap:4px;min-height:60px}
 .tile.plain .tick{position:static;order:-1}
 .tile.any{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:10px;min-height:48px;padding:8px 12px}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.share>#copy,.share>#loadBtn{flex:1;padding:0 8px}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:600}
+.btn.main{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;display:grid;gap:10px}
+.panel[hidden]{display:none}
+.panel input{width:100%;min-width:0;min-height:44px;padding:0 10px;font-size:16px;background:var(--sunken);border:1px solid var(--line);border-radius:10px}
+.panel .share{margin:0}
 .empty{padding:32px 0;text-align:center;color:var(--muted)}
 footer{font-size:13px;color:var(--muted);margin-top:20px}
 footer a{color:inherit}
@@ -79,6 +87,8 @@ footer a{color:inherit}
     <h1>Decor Pikmin checklist</h1>
     <p class="sub">Tap each Pikmin you have. <span id="saveNote" role="status"></span></p>
     <div class="totals" id="totals"></div>
+    <div class="share"><button type="button" class="btn" id="copy">Copy my checklist</button><button type="button" class="btn" id="loadBtn" aria-expanded="false" aria-controls="panel">Load from a link</button></div>
+    <div class="panel" id="panel" role="region" aria-label="Checklist link" hidden></div>
   </div>
   <div class="bar"><div class="wrap">
     <div class="seg" id="show" role="group" aria-label="Show">
@@ -115,8 +125,9 @@ let have=load();
 function toggle(id){
   if(canSave)have=load();  // another tab may have saved since this one loaded
   have.has(id)?have.delete(id):have.add(id);
-  try{localStorage.setItem(LS,JSON.stringify({v:1,have:[...have]}));canSave=true;}catch(e){canSave=false;}
+  store();
 }
+function store(){try{localStorage.setItem(LS,JSON.stringify({v:1,have:[...have]}));canSave=true;}catch(e){canSave=false;}}
 function probe(){try{localStorage.setItem(LS+'.probe','1');localStorage.removeItem(LS+'.probe');}catch(e){canSave=false;}}
 
 const view={show:'all',q:'',kind:'',colour:''};
@@ -138,7 +149,7 @@ const tallyHtml=(t,id)=>`<span class="n${t.n===t.of?' full':''}" data-tally="${i
 
 function tile(it,s){
   const on=have.has(it.id);
-  const label=it.colour||(s.count?`Any of ${s.count} colours`:'Any colour');
+  const label=it.colour||'Any colour';
   const cls=it.colour?(it.img?'tile':'tile plain'):'tile plain any';
   const img=it.img?`<img src="${esc(DATA.img+it.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
   return `<button type="button" class="${cls}" data-id="${esc(it.id)}" aria-pressed="${on}" aria-label="${esc(s.name+(s.rare?' (rare)':'')+', '+label)}">${img}<span class="cap">${esc(label)}</span><span class="tick" aria-hidden="true">✓</span></button>`;
@@ -168,9 +179,54 @@ function counts(){
     const t=tally(si===undefined?g.sets.flatMap(s=>s.items):g.sets[si].items);
     el.textContent=`${t.n}/${t.of}`;el.classList.toggle('full',t.n===t.of);
   }
-  $('saveNote').textContent=canSave?'Your ticks are saved in this browser, on this device only.':'This browser is blocking saving, so your ticks will be lost when you close the page.';
+  $('saveNote').textContent=canSave?'Your ticks are saved in this browser, on this device only. To move or back them up, copy your checklist link.':'This browser is blocking saving, so your ticks will be lost when you close the page.';
   $('saveNote').className=canSave?'':'warn';
   label();
+}
+/* Checklist link: #have=<base64url bitmap>, bit n = the Pikmin with permanent number n.
+   The # part never leaves the browser, so ticks are not sent to the web server. */
+const pack=set=>{
+  const bytes=new Uint8Array(Math.ceil(DATA.next/8));
+  for(const {it} of ITEMS)if(set.has(it.id))bytes[it.n>>3]|=1<<(it.n&7);
+  let end=bytes.length;while(end&&!bytes[end-1])end--;
+  return btoa(String.fromCharCode(...bytes.subarray(0,end))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+};
+const unpack=text=>{
+  const m=/#have=([\w-]*)\s*$/.exec(text);if(!m)return null;
+  try{
+    const bytes=atob(m[1].replace(/-/g,'+').replace(/_/g,'/'));
+    return new Set(ITEMS.filter(({it})=>bytes.charCodeAt(it.n>>3)>>(it.n&7)&1).map(x=>x.it.id));
+  }catch(e){return null;}
+};
+const ticks=n=>`${n} tick${n===1?'':'s'}`;
+function panel(html){$('panel').innerHTML=html;$('panel').hidden=!html;$('loadBtn').setAttribute('aria-expanded',String(!!html));}
+async function copyLink(){
+  const n=ITEMS.filter(x=>have.has(x.it.id)).length;
+  if(!n){panel('<p>Nothing to copy yet. Tick some Pikmin first.</p>');return;}
+  const url=location.href.split('#')[0]+'#have='+pack(have);
+  const note='Open it on another device, or keep it as a backup. It does not update itself, so copy a new link after more ticks.';
+  let ok=true;try{await navigator.clipboard.writeText(url);}catch(e){ok=false;}
+  panel(`<p><b>${ok?`Link copied with ${ticks(n)}.`:`Copy this link. It holds ${ticks(n)}.`}</b> ${note}</p><input readonly aria-label="Your checklist link" value="${esc(url)}">`);
+  if(!ok)$('panel').querySelector('input').select();
+}
+function askLoad(){
+  panel('<label for="linkIn">Paste a checklist link</label><input id="linkIn" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="share"><button type="button" class="btn main" data-act="read">Open it</button><button type="button" class="btn" data-act="close">Cancel</button></div><p id="linkErr" class="warn" role="alert"></p>');
+  $('linkIn').focus();
+}
+let incoming=null;
+/* Never changes saved ticks by itself: the visitor picks what happens to the ones already here. */
+function offer(set){
+  incoming=set;
+  const here=ITEMS.filter(x=>have.has(x.it.id)).length,extra=[...set].filter(id=>!have.has(id)).length;
+  panel(`<p><b>This link has ${ticks(set.size)}.</b> ${here?`You have ${ticks(here)} in this browser; the link would add ${extra}.`:'You have none in this browser yet.'}</p><div class="share">`+
+    (here?'<button type="button" class="btn main" data-act="add">Add to mine</button><button type="button" class="btn" data-act="replace">Replace mine</button>':'<button type="button" class="btn main" data-act="add">Load them</button>')+
+    '<button type="button" class="btn" data-act="close">Cancel</button></div>');
+  $('panel').scrollIntoView({block:'nearest'});
+}
+function fromAddress(){
+  if(!location.hash.startsWith('#have='))return;
+  const set=unpack(location.hash);
+  if(set&&set.size)offer(set);else panel('<p class="warn">This checklist link is incomplete. Copy it again from the other device.</p>');
 }
 const groups=()=>[...document.querySelectorAll('.group')];
 function label(){$('toggle').textContent=groups().some(d=>d.open)?'Close all':'Open all';}
@@ -189,7 +245,26 @@ $('show').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 $('q').addEventListener('input',e=>{view.q=norm(e.target.value.trim());render();});
 $('kind').addEventListener('change',e=>{view.kind=e.target.value;render();});
 $('colour').addEventListener('change',e=>{view.colour=e.target.value;render();});
+$('copy').addEventListener('click',copyLink);
+$('loadBtn').addEventListener('click',()=>$('panel').querySelector('#linkIn')?panel(''):askLoad());
+$('panel').addEventListener('click',e=>{
+  const act=e.target.dataset.act;if(!act)return;
+  if(act==='read'){
+    const set=unpack($('linkIn').value);
+    if(set&&set.size)offer(set);else $('linkErr').textContent='That is not a complete checklist link. It should contain "#have=".';
+    return;
+  }
+  if(act!=='close'&&incoming){
+    if(canSave)have=load();
+    have=act==='replace'?new Set(incoming):new Set([...have,...incoming]);
+    store();render();
+  }
+  incoming=null;
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  panel(act==='close'?'':`<p><b>Done.</b> You now have ${ticks(ITEMS.filter(x=>have.has(x.it.id)).length)}.</p>`);
+});
+addEventListener('hashchange',fromAddress);
 addEventListener('storage',e=>{if(e.key===LS||e.key===null){have=load();render();}});
 $('colour').insertAdjacentHTML('beforeend',[...new Set(ITEMS.map(x=>x.it.colour).filter(Boolean))].map(c=>`<option>${esc(c)}</option>`).join(''));
-probe();render();
+probe();render();fromAddress();
 </script>

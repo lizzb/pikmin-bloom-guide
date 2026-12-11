@@ -8,6 +8,10 @@ Export the tab with File > Download > CSV. Only the list of Pikmin is read: the
 Ids come from the names (location/set/colour), not the row order, so rows can be
 added or moved without losing anyone's saved ticks. Renaming a location, set or
 colour does change its id, and ticks saved under the old name stop showing.
+
+Each Pikmin also has a permanent number "n", used by the "copy my checklist" link.
+Numbers already in the data file are kept, new Pikmin get the next ones, and a
+removed Pikmin's number is never reused, so old links keep working.
 """
 import csv
 import json
@@ -18,6 +22,7 @@ import unicodedata
 
 OUT = pathlib.Path(__file__).resolve().parent / 'decor-checklist-data.json'
 IMG = 'https://www.pikminwiki.com/images/'
+COLOURS = ['red', 'yellow', 'blue', 'purple', 'white', 'winged', 'rock', 'ice']
 
 
 def slug(s):
@@ -27,13 +32,16 @@ def slug(s):
 
 def note_text(source):
     """'(2026.05) = 2026 Game Pak Event' -> '2026 Game Pak Event', one per line."""
-    lines = [ln.strip() for ln in source.splitlines() if ln.strip()]
+    lines = [ln.strip() for ln in re.split(r'[\n;]', source) if ln.strip()]
     return ', '.join(ln.split(' = ', 1)[1] if ' = ' in ln else ln.strip('()') for ln in lines)
 
 
 def main(path):
     with open(path, encoding='utf-8-sig', newline='') as f:
         rows = list(csv.DictReader(f))
+    old = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'next': 0, 'groups': []}
+    numbers = {i['id']: i['n'] for g in old['groups'] for s in g['sets'] for i in s['items'] if 'n' in i}
+    next_n = old.get('next', 0)
     groups, ids = {}, set()
     for row in rows:
         loc, rare, name, special, colour, source, image = (
@@ -53,22 +61,27 @@ def main(path):
             s.setdefault('special', special)
         if source and not s['items']:
             s['note'] = note_text(source)
-        # Some event rows have no colour, or only how many colours exist: one tick for the set.
-        if colour.isdigit():
-            s['count'] = int(colour)
-            colour = ''
-        item = {'id': f'{key}/{slug(name)}/{slug(colour) or "any"}', 'colour': colour}
-        if image:
-            if not image.startswith(IMG):
-                sys.exit(f'unexpected image host: {image}')
-            item['img'] = image[len(IMG):]
-        if item['id'] in ids:
-            sys.exit(f'duplicate row: {item["id"]}')
-        ids.add(item['id'])
-        s['items'].append(item)
-    data = {'img': IMG, 'groups': [{**g, 'sets': list(g['sets'].values())} for g in groups.values()]}
+        # "7" or "8" means that many Pikmin, one of each colour, not listed row by row yet.
+        # No colour at all: one tick for the whole set.
+        for c in COLOURS[:int(colour)] if colour.isdigit() else [colour]:
+            item = {'id': f'{key}/{slug(name)}/{slug(c) or "any"}', 'colour': c}
+            if item['id'] in ids:
+                sys.exit(f'duplicate row: {item["id"]}')
+            ids.add(item['id'])
+            if item['id'] not in numbers:
+                numbers[item['id']] = next_n
+                next_n += 1
+            item['n'] = numbers[item['id']]
+            if image:
+                if not image.startswith(IMG):
+                    sys.exit(f'unexpected image host: {image}')
+                item['img'] = image[len(IMG):]
+            s['items'].append(item)
+    for gone in sorted(set(numbers) - ids):
+        print('no longer in the list:', gone)
+    data = {'img': IMG, 'next': next_n, 'groups': [{**g, 'sets': list(g['sets'].values())} for g in groups.values()]}
     # One set per line keeps diffs readable.
-    out = ['{"img": ' + json.dumps(IMG) + ', "groups": [']
+    out = ['{"img": ' + json.dumps(IMG) + f', "next": {next_n}, "groups": [']
     for gi, g in enumerate(data['groups']):
         out.append(f' {{"id": {json.dumps(g["id"])}, "name": {json.dumps(g["name"], ensure_ascii=False)}, "sets": [')
         out += ['  ' + json.dumps(s, ensure_ascii=False) + (',' if i < len(g['sets']) - 1 else '')
