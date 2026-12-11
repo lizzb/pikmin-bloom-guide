@@ -36,14 +36,14 @@ Planned 2026-12-11 from the owner's list; not built yet (owner: "PLAN all of the
 | 2.2 | PB-4 | VERIFY | 2.1 | skipped: builder-verified (plans/PB-4-checklist-names-and-wording.md, Built) |
 | 2.3 | PB-6 | BUILD | 2.2 | 224ca0d: VERIFIED by builder (runner re-checked id→n and Wurst live); theme note repeats per design row, left to PB-5 |
 | 2.4 | PB-6 | VERIFY | 2.3 | skipped: builder-verified (plans/PB-6-event-categories-and-availability.md, Built) |
-| 2.5 | PB-5 | BUILD | 2.4 | running main 2026-12-11 14:04 |
-| 2.6 | PB-5 | VERIFY | 2.5 |  |
+| 2.5 | PB-5 | BUILD | 2.4 | 127e38d: VERIFIED by builder (runner re-checked id→n and the live divider) |
+| 2.6 | PB-5 | VERIFY | 2.5 | skipped: builder-verified (plans/PB-5-checklist-layout.md, Built) |
 
 ### Phase 3: helper pages
 
 | # | Pass | Action | Waits on | Done |
 |---|---|---|---|---|
-| 3.1 | PB-7 | BUILD |  |  |
+| 3.1 | PB-7 | BUILD | | running main 2026-12-11 14:09 |
 | 3.2 | PB-7 | VERIFY | 3.1 |  |
 | 3.3 | PB-8 | BUILD | 3.2 |  |
 | 3.4 | PB-8 | VERIFY | 3.3 |  |
