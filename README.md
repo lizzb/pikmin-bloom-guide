@@ -15,7 +15,11 @@ Personal notes and guides for Pikmin Bloom, kept as plain Markdown.
 
 ## Decor checklist
 
-[tools/decor-checklist.html](tools/decor-checklist.html) is a tap-to-tick list of every decor Pikmin, grouped by place, with filters for missing, colour, rare and event decor. Ticks are saved in each visitor's own browser; none are stored in this repo. The list itself is [tools/decor-checklist-data.json](tools/decor-checklist-data.json), made from the spreadsheet's "wiki gallery" tab: download the tab as CSV and run `python3 tools/import_decor_checklist.py <file.csv>`. Event rows with no colour in the spreadsheet get one tick for the whole set. Pictures are linked from the Pikmin wiki's image host.
+[tools/decor-checklist.html](tools/decor-checklist.html) is a tap-to-tick list of every decor Pikmin, grouped by place, with filters for missing, colour, rare and event decor. Ticks are saved in each visitor's own browser; none are stored in this repo. "Copy my checklist" makes a link holding all ticks, for another device or as a backup; opening it asks before changing anything. The list itself is [tools/decor-checklist-data.json](tools/decor-checklist-data.json), made from the spreadsheet's "wiki gallery" tab: download the tab as CSV and run `python3 tools/import_decor_checklist.py <file.csv>`. Each Pikmin keeps a permanent number in that file, so old links still work after the list changes; run the script on top of the existing file, never from an empty one. A colour of "7" or "8" becomes that many Pikmin, one of each colour. Event sets and pictures come from the wiki's [Special Decor Pikmin](https://www.pikminwiki.com/Special_Decor_Pikmin) page; [raw/wiki-gallery-event-rows.tsv](raw/wiki-gallery-event-rows.tsv) holds those rows in the spreadsheet's layout. Pictures are linked from the Pikmin wiki's image host.
+
+## Run queue
+
+Work items, open questions and owner actions live in [plans/PB-1-run-queue.md](plans/PB-1-run-queue.md), with one block per pass in [roadmap.md](roadmap.md). `python3 scripts/run_queue.py PB-1` prints where it stands. Open questions about the game itself stay in the handbook.
 
 ## Publishing
 
