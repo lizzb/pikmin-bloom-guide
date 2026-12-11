@@ -42,3 +42,22 @@ Queue: [PB-1](PB-1-run-queue.md), phase 3. Filed 2026-12-11.
 ## Size
 
 M. Min agent: high Opus (shared code across two pages).
+
+## Built
+
+2026-12-11, Claude Opus 5.5.
+
+- `tools/bloom-engine.js`: the engine, moved unchanged out of `tools/bloom-planner.html` (the `/*ENGINE-START*/` and `/*ENGINE-END*/` markers are gone), plus `fmt` (moved from the helper's page script) and `plantingCalc(n, squad, speedKmh, eff, fppOv, ppn)`: petals = `ceil(n / plantingModel(...).fpp)`, time = petals × the squad's seconds per petal, distance = speed × time, nectar = `ceil(petals / ppn)`, and `fewer` = the `pickTier` row when a smaller squad needs fewer petals.
+- `tools/planting-setup.js`: step 2 "Your setup" as one component, `PlantingSetup.mount(element, state, onChange, {n, viz})`, holding the markup, the render (`renderSetup`, `renderViz`), the handlers, the unit helpers, the calibration and the saved setup fields (`KEY`, `FIELDS`, `defaults`, `clean`, `pick`, `loadSetup`, `saveSetup`). Its CSS is the shared look (colors, type, cards, controls, ground picture) moved out of the helper's style element; it is added to the head when the script runs, before the page's own style, so the cascade order is the same as before.
+- `tools/bloom-planner.html`: loads both files with `<script src>` in the head and mounts the component in step 2 (`{n: 2, viz: true}`); the setup handlers, unit helpers, `renderSetup`, `renderViz` and the setup CSS were removed from the page. "Clear saved data" now resets the saved state in place. If the saved entry has setup fields but no species key (only the calculator has saved), the helper keeps that setup and starts the rest fresh; any entry with a species loads exactly as before.
+- `tools/planting-calculator.html` (`/planting-calculator/`): card 1 "Flowers to plant" (prefilled from `?flowers=N`, else 1000; not saved) with the result under it: petals, walking time, distance (km or mi from 1 km / 0.1 mi), nectar at the chosen petals per nectar, the flowers those petals plant, the smaller-squad line, a too-fast warning, and the caveat linking to `../handbook/#s8` (section 8 "Planting flowers and Big Flowers") and `../big-flower-helper/#h-notes` ("Before you go"). Card 2 is the component without the ground picture. A pill at the bottom shows petals and time while the result is scrolled away.
+- `tools/build_site.py`: `inline_scripts()` replaces each `<script src="x.js"></script>` with the file from `tools/` (the build stops if a file contains `</script` or `</style`), so both built pages stay single files; the calculator has a card and is in every page's link row. `tools/test_bloom_engine.js` reads `tools/bloom-engine.js`; `.github/workflows/pages.yml` is unchanged and still runs it. README updated.
+- Raw files: `tools/bloom-planner.html` and `tools/planting-calculator.html` still work opened from `tools/` (served with `python3 -m http.server --directory tools`, checked), because the two scripts sit next to them.
+
+Example (40 Pikmin, 5 km/h, 85%, 1000 flowers, no calibration): 6 cells × 1.389 m/s ÷ 5 m × 10 s = 16.67 cells per petal (under the squad's 30), × 0.85 = 14.17 flowers per petal; 1000 ÷ 14.17 = 70.6, so **71 petals**; 71 × 10 s = **11 min 50 s**; 710 s × 1.389 m/s = **986 m** (0.61 mi); **71 nectar** for leaf or flower Pikmin, **36** for budded ones; 71 petals plant about 1,006 flowers. The page and the tests give the same numbers.
+
+Default chosen: the flowers box starts at 1000 when there is no `?flowers=`, and is not saved; alternative: remember the last count.
+Default chosen: the result sits in card 1 above the setup, with a bottom pill while it is off screen; alternative: the result after the setup card.
+Default chosen: the calculator keeps the setup readout, including "flowers per 80 m pass" (the Big Flower circle's width), unchanged, so the component stays one copy; only the ground picture is left out, as the Design says.
+Note: with the current model a smaller squad never needs fewer petals (every squad size plants 12 × speed in m/s per petal until it fills its rectangle, and bigger rectangles fill later), so the smaller-squad line is built but does not show today; it will if the model changes.
+Regression test: none, because this is a new feature, not a fix; 13 new engine tests cover `plantingCalc` (the example, nectar for buds, calibration, squad intervals, zero and exact multiples).

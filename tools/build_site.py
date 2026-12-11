@@ -4,18 +4,25 @@
 
 Pages (all relative links, so the site works under /pikmin-bloom-guide/):
     /                     index.html          written below
-    /big-flower-helper/   tools/bloom-planner.html, copied as is
+    /big-flower-helper/   tools/bloom-planner.html
+    /planting-calculator/ tools/planting-calculator.html
     /decor-checklist/     tools/decor-checklist.html + tools/decor-checklist-data.json
     /handbook/            guide/handbook-skeleton.md via raw/build_handbook_html.py
 
 To add a page: write its HTML or build step in main(), add a card to CARDS. Every
 page gets a link row to the index and the other cards at the top.
+
+The Big Flower helper and the planting calculator share tools/bloom-engine.js and
+tools/planting-setup.js through <script src="..."></script> tags (so the raw files
+work when opened from tools/); inline_scripts() copies those files into each built
+page, which stays a single file.
 The .github/workflows/pages.yml workflow runs this on every push to main.
 """
 import datetime
 import html
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -27,6 +34,8 @@ REPO_URL = 'https://github.com/lizzb/pikmin-bloom-guide'
 CARDS = [
     ('big-flower-helper/', 'Big Flower helper',
      'Pick a flower and color, enter your petals and nectar, and get a visit-by-visit planting guide.'),
+    ('planting-calculator/', 'Planting calculator',
+     'How many petals and how long a walk it takes to plant a number of flowers, for your squad, speed and efficiency.'),
     ('decor-checklist/', 'Decor checklist',
      'Tick off every decor Pikmin you have, by place, color and rarity. Your ticks stay in your own browser.'),
     ('handbook/', 'Handbook (work in progress)',
@@ -110,6 +119,19 @@ def as_document(fragment, current):
             + site_links(current) + body + '\n</body>\n</html>\n')
 
 
+def inline_scripts(page, name):
+    """Replace each <script src="x.js"></script> (a file in tools/) with the file's contents."""
+    def put(m):
+        src = (ROOT / 'tools' / m.group(1)).read_text(encoding='utf-8')
+        if re.search(r'</script|</style', src, re.I):
+            sys.exit(f'{m.group(1)} contains </script or </style; it cannot be inlined into {name}')
+        return '<script>\n' + src + '</script>'
+    page, n = re.subn(r'<script src="([\w-]+\.js)"></script>', put, page)
+    if n == 0:
+        sys.exit(f'{name}: no <script src> to inline')
+    return page
+
+
 def write(rel, text):
     path = OUT / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -127,9 +149,10 @@ def main():
     write('index.html', INDEX % {'cards': cards, 'repo': REPO_URL,
                                   'date': datetime.date.today().isoformat()})
 
-    write('big-flower-helper/index.html',
-          as_document((ROOT / 'tools/bloom-planner.html').read_text(encoding='utf-8'),
-                      'big-flower-helper/'))
+    for src, href in [('bloom-planner.html', 'big-flower-helper/'),
+                      ('planting-calculator.html', 'planting-calculator/')]:
+        page = inline_scripts((ROOT / 'tools' / src).read_text(encoding='utf-8'), src)
+        write(href + 'index.html', as_document(page, href))
 
     # Parsed and re-dumped so bad JSON fails the build; "<" escaped so data cannot end the script.
     data = json.loads((ROOT / 'tools/decor-checklist-data.json').read_text(encoding='utf-8'))

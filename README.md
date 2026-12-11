@@ -2,7 +2,7 @@
 
 Personal notes and guides for Pikmin Bloom, kept as plain Markdown.
 
-**Live site:** https://lizzb.github.io/pikmin-bloom-guide/ (index, [Big Flower helper](https://lizzb.github.io/pikmin-bloom-guide/big-flower-helper/), [decor checklist](https://lizzb.github.io/pikmin-bloom-guide/decor-checklist/), [handbook](https://lizzb.github.io/pikmin-bloom-guide/handbook/)). Unofficial; not affiliated with Niantic or Nintendo.
+**Live site:** https://lizzb.github.io/pikmin-bloom-guide/ (index, [Big Flower helper](https://lizzb.github.io/pikmin-bloom-guide/big-flower-helper/), [planting calculator](https://lizzb.github.io/pikmin-bloom-guide/planting-calculator/), [decor checklist](https://lizzb.github.io/pikmin-bloom-guide/decor-checklist/), [handbook](https://lizzb.github.io/pikmin-bloom-guide/handbook/)). Unofficial; not affiliated with Niantic or Nintendo.
 
 ## Contents
 
@@ -11,7 +11,11 @@ Personal notes and guides for Pikmin Bloom, kept as plain Markdown.
 
 ## Big Flower bloom planner
 
-[tools/bloom-planner.html](tools/bloom-planner.html) is a single-file, phone-friendly page. Pick a flower and color, enter your petals and nectar, and it writes a short planting guide from the Pikipedia blooming flowchart, with sliders to fine-tune the mix. The guide includes a schedule of visits: which squad size to use, which petals to select, how long to stay, and when to wait 5 minutes because the circle has run out of fresh ground. An optional picture shows the ground your squad covers. Units switch between metric and imperial, entries are saved in the browser between visits, and nectar and petal pictures are linked from the Pikmin wiki's image host. Open it in a browser, or serve it with `python3 -m http.server --directory tools`. Logic tests: `node tools/test_bloom_engine.js`.
+[tools/bloom-planner.html](tools/bloom-planner.html) is a phone-friendly page. Pick a flower and color, enter your petals and nectar, and it writes a short planting guide from the Pikipedia blooming flowchart, with sliders to fine-tune the mix. The guide includes a schedule of visits: which squad size to use, which petals to select, how long to stay, and when to wait 5 minutes because the circle has run out of fresh ground. An optional picture shows the ground your squad covers. Units switch between metric and imperial, entries are saved in the browser between visits, and nectar and petal pictures are linked from the Pikmin wiki's image host. Open it in a browser, or serve it with `python3 -m http.server --directory tools`. Logic tests: `node tools/test_bloom_engine.js`.
+
+[tools/planting-calculator.html](tools/planting-calculator.html) is a small page for any number of flowers: enter the count (or link to it with `?flowers=N`) and it gives the petals, walking time, distance and nectar for your squad, speed and efficiency, assuming fresh ground.
+
+Both pages share one copy of the logic and of step 2, "Your setup": [tools/bloom-engine.js](tools/bloom-engine.js) (the planting model and plans, which the tests read) and [tools/planting-setup.js](tools/planting-setup.js) (the setup card's markup, look, controls, units and calibration). Change those files once and both pages follow. The pages load them with `<script src>`; `tools/build_site.py` copies them into each built page, so the site pages stay single files. Both pages keep the setup in the same saved entry, so a change on one shows on the other.
 
 ## Decor checklist
 
@@ -28,7 +32,8 @@ Everything on the site is built from this repo by `tools/build_site.py` and depl
 | Site page | Source |
 | --- | --- |
 | `/` (index) | written in `tools/build_site.py` (add a card to `CARDS` for a new page) |
-| `/big-flower-helper/` | `tools/bloom-planner.html` |
+| `/big-flower-helper/` | `tools/bloom-planner.html`, with `tools/bloom-engine.js` and `tools/planting-setup.js` inlined |
+| `/planting-calculator/` | `tools/planting-calculator.html`, with the same two files inlined |
 | `/decor-checklist/` | `tools/decor-checklist.html` and `tools/decor-checklist-data.json` |
 | `/handbook/` | `guide/handbook-skeleton.md`, rendered by `raw/build_handbook_html.py` |
 

@@ -60,7 +60,9 @@ Filed: 2026-12-11
 
 #### PB-7 — Flower planting calculator, sharing the Big Flower helper's setup — M / Conf:H
 
-Status: BACKLOG
+Status: IMPLEMENTED / NOT VERIFIED (not checked: live Pages deploy and the two live pages)
+Approval: PENDING
+Built by: Claude Opus 5.5, 2026-12-11. The engine is now `tools/bloom-engine.js` and step 2 "Your setup" is one component, `tools/planting-setup.js` (markup, look, controls, units, calibration, saved setup fields), used by the Big Flower helper and the new `/planting-calculator/`; the build inlines both into each page. The calculator turns a flower count (or `?flowers=N`) into petals, walking time, distance and nectar, with the fresh-ground caveat linking to the handbook's section 8 and the helper's notes. Both pages share the setup in `bloomPlanner.v1`. The helper matched the live site step for step at 375 px and 1024 px. See the plan's Built section.
 Dependencies: none
 Min agent: high Opus
 Plan: plans/PB-7-planting-calculator.md

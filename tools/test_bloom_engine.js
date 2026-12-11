@@ -1,9 +1,8 @@
 // Tests for the planner's logic. Run: node tools/test_bloom_engine.js
-// Pulls the engine out of bloom-planner.html (between the ENGINE markers) so there is one copy of the logic.
+// Reads tools/bloom-engine.js, the one copy of the logic used by the Big Flower helper and the planting calculator.
 const fs = require('fs'), path = require('path');
-const html = fs.readFileSync(path.join(__dirname, 'bloom-planner.html'), 'utf8');
-const src = html.split('/*ENGINE-START*/')[1].split('/*ENGINE-END*/')[0];
-const E = new Function(src + '; return {SPECIES,speciesByName,colorsOf,plantingModel,buildCtx,makePlans,evalPlan,findInit,ranges,tally,tipOf,check,whiteTries,SLOTS,COLORS,tierRows,pickTier,fmtSecs,tierRange,iconUrl,CIRCLE_CELLS,KMH_PER_MPH,FT_PER_M,scheduleVisits,laneInfo,COOLDOWN_S,CIRCLE_R};')();
+const src = fs.readFileSync(path.join(__dirname, 'bloom-engine.js'), 'utf8');
+const E = new Function(src + '; return {plantingCalc,fmt,SPECIES,speciesByName,colorsOf,plantingModel,buildCtx,makePlans,evalPlan,findInit,ranges,tally,tipOf,check,whiteTries,SLOTS,COLORS,tierRows,pickTier,fmtSecs,tierRange,iconUrl,CIRCLE_CELLS,KMH_PER_MPH,FT_PER_M,scheduleVisits,laneInfo,COOLDOWN_S,CIRCLE_R};')();
 
 let pass = 0, fail = 0;
 const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAIL', name, extra ?? ''); } };
@@ -169,6 +168,27 @@ for (let i = 0; i < 5; i++) {
   const L = E.laneInfo(i, 5);
   t(`lanes cover the circle (tier ${i})`, L.n * L.w >= 2 * E.CIRCLE_R && (L.n - 1) * L.w < 2 * E.CIRCLE_R);
   t(`sweep is at least the blanket time (tier ${i})`, L.secs >= L.blanketSecs - 1e-6, [L.secs, L.blanketSecs]);
+}
+
+// --- Planting calculator: petals, walking time, distance and nectar for n flowers on fresh ground
+{
+  // The plan's example: 40 Pikmin, 5 km/h, 85%, 1000 flowers. 6 x 1.389 m/s / 5 m x 10 s = 16.67 cells per petal (below 30), x 0.85.
+  const c = E.plantingCalc(1000, 40, 5, .85, 0, 1);
+  t('calc: example flowers per petal 14.17', Math.abs(c.M.fpp - 14.1667) < 1e-3, c.M.fpp);
+  t('calc: example 71 petals', c.petals === 71, c.petals);
+  t('calc: example 710 s walking', c.secs === 710 && E.fmtSecs(c.secs) === '11 min 50 s', c.secs);
+  t('calc: example about 986 m', Math.round(c.meters) === 986, c.meters);
+  t('calc: example 71 nectar at 1 petal each', c.nectar === 71, c.nectar);
+  t('calc: example 36 nectar for budded Pikmin', E.plantingCalc(1000, 40, 5, .85, 0, 2).nectar === 36);
+  t('calc: petals match plantingModel', c.petals === Math.ceil(1000 / E.plantingModel(40, 5, .85, 0).fpp));
+  t('calc: no smaller squad uses fewer petals', c.fewer === null, c.fewer);
+  t('calc: 0 or blank flowers need nothing', E.plantingCalc(0, 40, 5, .85, 0, 1).petals === 0 && E.plantingCalc('', 40, 5, .85, 0, 1).secs === 0);
+  t('calc: exact multiple does not round up', E.plantingCalc(30, 40, 18, 1, 0, 1).petals === 1);
+  const cal = E.plantingCalc(100, 40, 5, .85, 10, 1);
+  t('calc: calibration sets flowers per petal', cal.petals === 10 && cal.secs === 100, cal);
+  const slow = E.plantingCalc(100, 12, 3, 1, 0, 1);
+  t('calc: interval follows the squad (12 Pikmin: 20 s)', slow.secs === slow.petals * 20, slow);
+  t('calc: distance is speed x time', Math.abs(slow.meters - slow.secs * 3 / 3.6) < 1e-9);
 }
 
 console.log(`${pass} passed, ${fail} failed`);
