@@ -5,13 +5,16 @@
 Pages (all relative links, so the site works under /pikmin-bloom-guide/):
     /                     index.html          written below
     /big-flower-helper/   tools/bloom-planner.html, copied as is
+    /decor-checklist/     tools/decor-checklist.html + tools/decor-checklist-data.json
     /handbook/            guide/handbook-skeleton.md via raw/build_handbook_html.py
 
-To add a page: write its HTML or build step in main(), add a card to CARDS.
+To add a page: write its HTML or build step in main(), add a card to CARDS. Every
+page gets a link row to the index and the other cards at the top.
 The .github/workflows/pages.yml workflow runs this on every push to main.
 """
 import datetime
 import html
+import json
 import pathlib
 import subprocess
 import sys
@@ -20,14 +23,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / '_site'
 REPO_URL = 'https://github.com/lizzb/pikmin-bloom-guide'
 
-BACK_LINK = ('<p style="margin:0;padding:10px max(16px,env(safe-area-inset-left));'
-             'font:500 14px/1.2 system-ui,sans-serif"><a href="../" '
-             'style="color:inherit;opacity:.75">&larr; Pikmin Bloom guide</a></p>\n')
-
 # (href, title, description)
 CARDS = [
     ('big-flower-helper/', 'Big Flower helper',
      'Pick a flower and colour, enter your petals and nectar, and get a visit-by-visit planting guide.'),
+    ('decor-checklist/', 'Decor checklist',
+     'Tick off every decor Pikmin you have, by place, colour and rarity. Your ticks stay in your own browser.'),
     ('handbook/', 'Handbook (work in progress)',
      'Searchable free-to-play notes. Every claim is tagged confirmed, probable, unconfirmed or possibly outdated.'),
 ]
@@ -76,8 +77,22 @@ footer a { color:inherit; }
 """
 
 
-def as_document(fragment, back_link=True):
+def site_links(current):
+    """Link row for the top of a page: the index, then every other card."""
+    links = [('../', '&larr; Guide')]
+    links += [(f'../{href}', html.escape(title.partition(' (')[0]))
+              for href, title, _ in CARDS if href != current]
+    return ('<nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:0 18px;'
+            'padding:0 max(16px,env(safe-area-inset-left));font:500 14px/1.2 system-ui,sans-serif">'
+            + ''.join(f'<a href="{href}" style="color:inherit;opacity:.8;padding:12px 0">{text}</a>'
+                      for href, text in links)
+            + '</nav>\n')
+
+
+def as_document(fragment, current):
     """Wrap a head-and-body fragment (no doctype) in a full document.
+
+    current is the page's own href in CARDS, left out of its link row.
 
     Everything up to the first </style> is the head; the rest is the body.
     """
@@ -92,7 +107,7 @@ def as_document(fragment, back_link=True):
     if 'name="viewport"' not in head:
         meta += '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
     return ('<!doctype html>\n<html lang="en">\n<head>\n' + meta + head + sep + '\n</head>\n<body>\n'
-            + (BACK_LINK if back_link else '') + body + '\n</body>\n</html>\n')
+            + site_links(current) + body + '\n</body>\n</html>\n')
 
 
 def write(rel, text):
@@ -113,12 +128,22 @@ def main():
                                   'date': datetime.date.today().isoformat()})
 
     write('big-flower-helper/index.html',
-          as_document((ROOT / 'tools/bloom-planner.html').read_text(encoding='utf-8')))
+          as_document((ROOT / 'tools/bloom-planner.html').read_text(encoding='utf-8'),
+                      'big-flower-helper/'))
+
+    # Parsed and re-dumped so bad JSON fails the build; "<" escaped so data cannot end the script.
+    data = json.loads((ROOT / 'tools/decor-checklist-data.json').read_text(encoding='utf-8'))
+    page = (ROOT / 'tools/decor-checklist.html').read_text(encoding='utf-8')
+    if page.count('/*DATA*/null') != 1:
+        sys.exit('decor-checklist.html needs exactly one /*DATA*/null')
+    write('decor-checklist/index.html', as_document(
+        page.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')),
+        'decor-checklist/'))
 
     handbook = OUT / '.handbook-fragment.html'
     subprocess.run([sys.executable, str(ROOT / 'raw/build_handbook_html.py'),
                     str(ROOT / 'guide/handbook-skeleton.md'), str(handbook)], check=True)
-    write('handbook/index.html', as_document(handbook.read_text(encoding='utf-8')))
+    write('handbook/index.html', as_document(handbook.read_text(encoding='utf-8'), 'handbook/'))
     handbook.unlink()
 
     write('.nojekyll', '')

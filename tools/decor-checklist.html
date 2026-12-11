@@ -1,0 +1,195 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Decor checklist">
+<title>Decor Pikmin Checklist</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Same palette and type as the Big Flower planner. tools/build_site.py fills in the data. */
+:root{
+  --bg:#F1F5F2; --surface:#FFFFFF; --sunken:#E8EEEA; --ink:#15211B; --muted:#586861; --line:#D3DCD6;
+  --accent:#1D7A53; --accent-ink:#FFFFFF; --warn:#A5500A;
+  --font-head:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0E1512; --surface:#17221D; --sunken:#0B110F; --ink:#E6EFE9; --muted:#9BADA3; --line:#2A3A33;
+  --accent:#58D19A; --accent-ink:#052217; --warn:#F2A55E; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.45;
+  padding-bottom:64px;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2}
+h1{font-size:26px;letter-spacing:-.01em;padding-top:10px}
+.sub{color:var(--muted);margin-top:6px}
+.warn{color:var(--warn);font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.totals div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.totals b{display:block;font-family:var(--font-head);font-size:20px;font-variant-numeric:tabular-nums}
+.totals span{font-size:13px;color:var(--muted)}
+progress{display:block;width:100%;height:6px;margin-top:6px;appearance:none;-webkit-appearance:none;border:0;border-radius:3px;overflow:hidden;background:var(--sunken)}
+progress::-webkit-progress-bar{background:var(--sunken)}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .wrap{display:grid;gap:8px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--surface);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.row input,.row select{width:100%;min-width:0;min-height:44px;padding:0 10px;font-size:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;color:var(--muted);font-size:14px}
+.link{border:0;background:none;color:var(--accent);font-weight:600;min-height:44px;padding:0}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.group>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;cursor:pointer;list-style:none}
+.group>summary::-webkit-details-marker{display:none}
+.group>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);flex:none}
+.group[open]>summary::before{transform:rotate(45deg)}
+.group h2{font-size:17px;flex:1;min-width:0}
+.n{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
+.n.full{color:var(--accent)}
+.set{padding:10px 14px 14px;border-top:1px solid var(--line)}
+.set-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.set-h h3{font-size:15px;flex:1;min-width:0}
+.cap::first-letter,option{text-transform:capitalize}
+.pill{display:inline-block;padding:0 8px;border-radius:999px;font:600 12px/1.6 var(--font-body);border:1px solid var(--line);color:var(--muted);vertical-align:middle}
+.note{font-size:13px;color:var(--muted);margin:-4px 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (min-width:640px){.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:48px;padding:6px 2px;
+  background:var(--sunken);border:2px solid transparent;border-radius:12px;font-size:13px;font-weight:500}
+.tile img{width:100%;height:64px;object-fit:contain;opacity:.55}
+.tile[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.tile[aria-pressed=true] img{opacity:1}
+.tile .tick{position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted);background:var(--surface);display:grid;place-items:center;font-size:13px;line-height:1;color:transparent}
+.tile[aria-pressed=true] .tick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tile.plain{justify-content:center;gap:4px;min-height:60px}
+.tile.plain .tick{position:static;order:-1}
+.tile.any{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:10px;min-height:48px;padding:8px 12px}
+.empty{padding:32px 0;text-align:center;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);margin-top:20px}
+footer a{color:inherit}
+</style>
+
+<main>
+  <div class="wrap">
+    <h1>Decor Pikmin checklist</h1>
+    <p class="sub">Tap each Pikmin you have. <span id="saveNote" role="status"></span></p>
+    <div class="totals" id="totals"></div>
+  </div>
+  <div class="bar"><div class="wrap">
+    <div class="seg" id="show" role="group" aria-label="Show">
+      <button type="button" data-v="all">All</button><button type="button" data-v="missing">Missing</button><button type="button" data-v="have">Have</button>
+    </div>
+    <div class="row">
+      <input id="q" type="search" placeholder="Search" aria-label="Search places and decor" autocomplete="off">
+      <select id="kind" aria-label="Type"><option value="">Type</option><option value="regular">Regular</option><option value="rare">Rare</option><option value="event">Events</option></select>
+      <select id="colour" aria-label="Colour"><option value="">Colour</option></select>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <div class="meta"><span id="count" role="status"></span><button type="button" class="link" id="toggle"></button></div>
+    <div id="list"></div>
+    <footer>Pictures from <a href="https://www.pikminwiki.com/Decor_Pikmin">Pikipedia</a>. Unofficial; not affiliated with Niantic or Nintendo.</footer>
+  </div>
+</main>
+
+<script>
+const DATA=/*DATA*/null;
+const LS='decorChecklist.v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const kindOf=(g,s)=>g.id==='events'?'event':s.rare?'rare':'regular';
+const ITEMS=DATA.groups.flatMap(g=>g.sets.flatMap(s=>s.items.map(it=>({it,g,s,kind:kindOf(g,s)}))));
+
+/* Saved as {v:1, have:[ids]}. Ids not in the current list are kept, so a list update never drops ticks. */
+let canSave=true;
+function load(){
+  try{const j=JSON.parse(localStorage.getItem(LS));return new Set(j&&Array.isArray(j.have)?j.have:[]);}
+  catch(e){return new Set();}
+}
+let have=load();
+function toggle(id){
+  if(canSave)have=load();  // another tab may have saved since this one loaded
+  have.has(id)?have.delete(id):have.add(id);
+  try{localStorage.setItem(LS,JSON.stringify({v:1,have:[...have]}));canSave=true;}catch(e){canSave=false;}
+}
+function probe(){try{localStorage.setItem(LS+'.probe','1');localStorage.removeItem(LS+'.probe');}catch(e){canSave=false;}}
+
+const view={show:'all',q:'',kind:'',colour:''};
+const open=new Set();
+const matches=({it,g,s,kind})=>{
+  if(view.kind&&kind!==view.kind)return false;
+  if(view.colour&&it.colour!==view.colour)return false;
+  if(view.show==='missing'&&have.has(it.id))return false;
+  if(view.show==='have'&&!have.has(it.id))return false;
+  if(view.q){
+    const hay=norm([g.name,s.name,s.special||'',s.note||'',s.rare?'rare':''].join(' '));
+    if(!view.q.split(/\s+/).every(w=>hay.includes(w)))return false;
+  }
+  return true;
+};
+const norm=s=>s.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const tally=items=>({n:items.filter(x=>have.has(x.id)).length,of:items.length});
+const tallyHtml=(t,id)=>`<span class="n${t.n===t.of?' full':''}" data-tally="${id}">${t.n}/${t.of}</span>`;
+
+function tile(it,s){
+  const on=have.has(it.id);
+  const label=it.colour||(s.count?`Any of ${s.count} colours`:'Any colour');
+  const cls=it.colour?(it.img?'tile':'tile plain'):'tile plain any';
+  const img=it.img?`<img src="${esc(DATA.img+it.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
+  return `<button type="button" class="${cls}" data-id="${esc(it.id)}" aria-pressed="${on}" aria-label="${esc(s.name+(s.rare?' (rare)':'')+', '+label)}">${img}<span class="cap">${esc(label)}</span><span class="tick" aria-hidden="true">✓</span></button>`;
+}
+function render(){
+  const shown=new Set(ITEMS.filter(matches).map(x=>x.it.id));
+  $('list').innerHTML=DATA.groups.map(g=>{
+    const sets=g.sets.map(s=>[s,s.items.filter(it=>shown.has(it.id))]).filter(([,items])=>items.length);
+    if(!sets.length)return '';
+    return `<details class="group" data-g="${g.id}"${open.has(g.id)||view.q?' open':''}><summary><h2 class="cap">${esc(g.name)}</h2>${tallyHtml(tally(g.sets.flatMap(s=>s.items)),g.id)}</summary>`+
+      sets.map(([s,items])=>`<section class="set"><div class="set-h"><h3 class="cap">${esc(s.name)}${s.rare?' <span class="pill">Rare</span>':''}</h3>${tallyHtml(tally(s.items),g.id+'/'+g.sets.indexOf(s))}</div>`+
+        (s.special||s.note?`<p class="note cap">${esc([s.special,s.note].filter(Boolean).join(' · '))}</p>`:'')+
+        `<div class="tiles">${items.map(it=>tile(it,s)).join('')}</div></section>`).join('')+'</details>';
+  }).join('')||'<p class="empty">Nothing matches these filters.</p>';
+  $('count').textContent=`${shown.size} shown`;
+  for(const b of $('show').children)b.setAttribute('aria-pressed',b.dataset.v===view.show);
+  counts();
+}
+/* Numbers only, so a tick never re-draws the list or makes a tile jump away under the thumb. */
+function counts(){
+  $('totals').innerHTML=[['regular','Regular'],['rare','Rare'],['event','Events']].map(([k,label])=>{
+    const t=tally(ITEMS.filter(x=>x.kind===k).map(x=>x.it));
+    return `<div><b>${t.n}/${t.of}</b><span>${label}</span><progress max="${t.of}" value="${t.n}" aria-label="${label}"></progress></div>`;
+  }).join('');
+  for(const el of document.querySelectorAll('[data-tally]')){
+    const [gid,si]=el.dataset.tally.split('/'),g=DATA.groups.find(g=>g.id===gid);
+    const t=tally(si===undefined?g.sets.flatMap(s=>s.items):g.sets[si].items);
+    el.textContent=`${t.n}/${t.of}`;el.classList.toggle('full',t.n===t.of);
+  }
+  $('saveNote').textContent=canSave?'Your ticks are saved in this browser, on this device only.':'This browser is blocking saving, so your ticks will be lost when you close the page.';
+  $('saveNote').className=canSave?'':'warn';
+  label();
+}
+const groups=()=>[...document.querySelectorAll('.group')];
+function label(){$('toggle').textContent=groups().some(d=>d.open)?'Close all':'Open all';}
+
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('.tile');if(!b)return;
+  toggle(b.dataset.id);b.setAttribute('aria-pressed',have.has(b.dataset.id));counts();
+});
+$('list').addEventListener('toggle',e=>{
+  const d=e.target;if(!d.dataset.g||!d.isConnected)return;
+  if(!view.q)d.open?open.add(d.dataset.g):open.delete(d.dataset.g);
+  label();
+},true);
+$('toggle').addEventListener('click',()=>{const to=!groups().some(d=>d.open);groups().forEach(d=>d.open=to);});
+$('show').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view.show=b.dataset.v;render();}});
+$('q').addEventListener('input',e=>{view.q=norm(e.target.value.trim());render();});
+$('kind').addEventListener('change',e=>{view.kind=e.target.value;render();});
+$('colour').addEventListener('change',e=>{view.colour=e.target.value;render();});
+addEventListener('storage',e=>{if(e.key===LS||e.key===null){have=load();render();}});
+$('colour').insertAdjacentHTML('beforeend',[...new Set(ITEMS.map(x=>x.it.colour).filter(Boolean))].map(c=>`<option>${esc(c)}</option>`).join(''));
+probe();render();
+</script>
