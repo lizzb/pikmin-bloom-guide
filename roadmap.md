@@ -30,7 +30,7 @@ Filed: 2026-12-11
 
 #### PB-4 — Decor checklist: in-game names and wording — S / Conf:H
 
-Status: IMPLEMENTED / NOT VERIFIED (live site check pending until the push deploys; everything else checked locally 2026-12-11)
+Status: VERIFIED 2026-12-11 (375 px local, builder; live Pages deploy succeeded and the live checklist shows Sweet Shop, Expand all and the Pikipedia link)
 Approval: PENDING
 Built by: Claude Sonnet 5.5, 2026-12-11. Added an `id` column to the CSV (ids unchanged, id-to-n map proved identical), renamed places, decor and themes to in-game Title Case, "Expand all"/"Collapse all", "color" in all visible text, Pikipedia link in the intro. See the plan's Built section.
 Dependencies: none
