@@ -8,7 +8,7 @@ The one run queue for this project (owner, 2026-12-11). A sequencing pass, never
 
 | ID | Pass | Step | Status |
 |---|------|------|--------|
-| C1 | PB-2 | On your phone, open the decor checklist, tap **Copy my checklist**, then paste into Notes. You should get a link ending in a long code after `#have=`. | |
+| C1 | PB-2 | On your phone, open the decor checklist, tap **Copy my checklist**, then paste into Notes. You should get a link ending in a long code after `#have=`. | done 2026-12-11 (owner: "that link worked, i was able to open it in my laptop browser ... and import the progress") |
 
 ### Open questions
 
@@ -25,6 +25,28 @@ The one run queue for this project (owner, 2026-12-11). A sequencing pass, never
 | 1.3 | PB-3 | BUILD |  | 6f6ea35: VERIFIED by builder; Q2, A1 |
 | 1.4 | PB-3 | BUILD (as Q2 answers) | Q2 | a76b91e: VERIFIED by builder (Q2: Ice kept, 5th anniversary Ice added) |
 | 1.5 | PB-3 | VERIFY (spreadsheet rows match the app) | A1 | skipped: owner abandoned the spreadsheet |
+
+### Phase 2: decor checklist look and names
+
+Planned 2026-12-11 from the owner's list; not built yet (owner: "PLAN all of the following and add to a run queue, do not build yet").
+
+| # | Pass | Action | Waits on | Done |
+|---|---|---|---|---|
+| 2.1 | PB-4 | BUILD |  |  |
+| 2.2 | PB-4 | VERIFY | 2.1 |  |
+| 2.3 | PB-6 | BUILD | 2.2 |  |
+| 2.4 | PB-6 | VERIFY | 2.3 |  |
+| 2.5 | PB-5 | BUILD | 2.4 |  |
+| 2.6 | PB-5 | VERIFY | 2.5 |  |
+
+### Phase 3: helper pages
+
+| # | Pass | Action | Waits on | Done |
+|---|---|---|---|---|
+| 3.1 | PB-7 | BUILD |  |  |
+| 3.2 | PB-7 | VERIFY | 3.1 |  |
+| 3.3 | PB-8 | BUILD | 3.2 |  |
+| 3.4 | PB-8 | VERIFY | 3.3 |  |
 
 ## Pass notes
 

@@ -6,7 +6,7 @@ new work gets the next PB number here and a row there.
 
 #### PB-1 — Run queue: everything in this repo — S / Conf:H
 
-Status: QUEUE WAITING ON OWNER
+Status: QUEUE OPEN
 Approval: APPROVED 2026-12-11 (owner: "i think only 1 run queue is probably sufficient for this project")
 Min agent: n/a (each row runs at its pass's Min agent)
 Plan: plans/PB-1-run-queue.md
@@ -26,4 +26,44 @@ Filed: 2026-12-11
 Status: VERIFIED
 Min agent: medium Opus
 Plan: plans/PB-1-run-queue.md, "Pass notes"
+Filed: 2026-12-11
+
+#### PB-4 — Decor checklist: in-game names and wording — S / Conf:H
+
+Status: BACKLOG
+Dependencies: none
+Min agent: medium Sonnet
+Plan: plans/PB-4-checklist-names-and-wording.md
+Filed: 2026-12-11
+
+#### PB-6 — Decor checklist: event categories as in the game, with how and when each was available — M / Conf:H
+
+Status: BACKLOG
+Dependencies: PB-4
+Min agent: medium Opus
+Plan: plans/PB-6-event-categories-and-availability.md
+Filed: 2026-12-11
+
+#### PB-5 — Decor checklist: complete badges, category icons, event sections and sub-labels — M / Conf:H
+
+Status: BACKLOG
+Dependencies: PB-6
+Min agent: medium Opus
+Plan: plans/PB-5-checklist-layout.md
+Filed: 2026-12-11
+
+#### PB-7 — Flower planting calculator, sharing the Big Flower helper's setup — M / Conf:H
+
+Status: BACKLOG
+Dependencies: none
+Min agent: high Opus
+Plan: plans/PB-7-planting-calculator.md
+Filed: 2026-12-11
+
+#### PB-8 — Event challenge helper: this month's stages, your stage saved, fewest days left — M / Conf:H
+
+Status: BACKLOG
+Dependencies: PB-7
+Min agent: medium Opus
+Plan: plans/PB-8-event-challenge-helper.md
 Filed: 2026-12-11
