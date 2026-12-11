@@ -50,7 +50,7 @@ Filed: 2026-12-11
 
 #### PB-5 — Decor checklist: complete badges, category icons, event sections and sub-labels — M / Conf:H
 
-Status: IMPLEMENTED / NOT VERIFIED (not checked: live Pages deploy)
+Status: VERIFIED 2026-12-11 (375 px and 1280 px, light and dark, local, builder; Pages deploy of 127e38d succeeded and the live checklist shows the "Event decor" divider, 74 event sections and 118 icons)
 Approval: PENDING
 Built by: Claude Opus 5.5, 2026-12-11. Complete counts are a filled green "✓ n/n" badge; every category title has its Pikipedia icon (CSS mask, yellow when complete; shown only once loaded, so a missing file leaves no gap); the "Events" group is now an "Event decor" divider with each of the 74 event categories its own collapsible section, theme label once under the title and availability lines one per line. Icon addresses live in the importer and the data file. Ids and permanent numbers unchanged (1082 ids, next 1082, identical to 848c05a). See the plan's Built section.
 Dependencies: PB-6
