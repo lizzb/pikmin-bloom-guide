@@ -57,6 +57,11 @@ progress::-moz-progress-bar{background:var(--accent)}
 .cap::first-letter,option{text-transform:capitalize}
 .pill{display:inline-block;padding:0 8px;border-radius:999px;font:600 12px/1.6 var(--font-body);border:1px solid var(--line);color:var(--muted);vertical-align:middle}
 .note{font-size:13px;color:var(--muted);margin:-4px 0 8px}
+.cat{padding:10px 14px 0;border-top:1px solid var(--line)}
+.cat .set-h{margin-bottom:4px}
+.avail{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.set.in-cat{border-top:0;padding-top:8px}
+.set-h h4{font-size:14px;font-weight:600;margin:0;flex:1;min-width:0}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (min-width:640px){.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:48px;padding:6px 2px;
@@ -112,6 +117,8 @@ const DATA=/*DATA*/null;
 const LS='decorChecklist.v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const avail=(g,s)=>(g.avail&&g.avail[s.cat])||[];
+const fullName=s=>(s.cat&&s.cat!==s.name?s.cat+' ':'')+s.name;
 const kindOf=(g,s)=>g.id==='events'?'event':s.rare?'rare':'regular';
 const ITEMS=DATA.groups.flatMap(g=>g.sets.flatMap(s=>s.items.map(it=>({it,g,s,kind:kindOf(g,s)}))));
 
@@ -138,7 +145,7 @@ const matches=({it,g,s,kind})=>{
   if(view.show==='missing'&&have.has(it.id))return false;
   if(view.show==='have'&&!have.has(it.id))return false;
   if(view.q){
-    const hay=norm([g.name,s.name,s.special||'',s.note||'',s.rare?'rare':''].join(' '));
+    const hay=norm([g.name,s.cat||'',s.name,s.special||'',s.note||'',s.rare?'rare':'',...avail(g,s)].join(' '));
     if(!view.q.split(/\s+/).every(w=>hay.includes(w)))return false;
   }
   return true;
@@ -152,7 +159,15 @@ function tile(it,s){
   const label=it.colour||'Any color';
   const cls=it.colour?(it.img?'tile':'tile plain'):'tile plain any';
   const img=it.img?`<img src="${esc(DATA.img+it.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
-  return `<button type="button" class="${cls}" data-id="${esc(it.id)}" aria-pressed="${on}" aria-label="${esc(s.name+(s.rare?' (rare)':'')+', '+label)}">${img}<span class="cap">${esc(label)}</span><span class="tick" aria-hidden="true">✓</span></button>`;
+  return `<button type="button" class="${cls}" data-id="${esc(it.id)}" aria-pressed="${on}" aria-label="${esc(fullName(s)+(s.rare?' (rare)':'')+', '+label)}">${img}<span class="cap">${esc(label)}</span><span class="tick" aria-hidden="true">✓</span></button>`;
+}
+/* Event categories as in the game: name, how and when it was offered, then its design rows. */
+const catItems=(g,cat)=>g.sets.filter(x=>x.cat===cat).flatMap(x=>x.items);
+function catHead(g,s,prev){
+  if(!s.cat||(prev&&prev.cat===s.cat))return '';
+  const lines=avail(g,s);
+  return `<div class="cat"><div class="set-h"><h3>${esc(s.cat)}</h3>${tallyHtml(tally(catItems(g,s.cat)),g.id+'/c'+g.sets.indexOf(s))}</div>`+
+    (lines.length?`<ul class="avail" aria-label="When it was available">${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'')+'</div>';
 }
 function render(){
   const shown=new Set(ITEMS.filter(matches).map(x=>x.it.id));
@@ -160,7 +175,8 @@ function render(){
     const sets=g.sets.map(s=>[s,s.items.filter(it=>shown.has(it.id))]).filter(([,items])=>items.length);
     if(!sets.length)return '';
     return `<details class="group" data-g="${g.id}"${open.has(g.id)||view.q?' open':''}><summary><h2>${esc(g.name)}</h2>${tallyHtml(tally(g.sets.flatMap(s=>s.items)),g.id)}</summary>`+
-      sets.map(([s,items])=>`<section class="set"><div class="set-h"><h3>${esc(s.name)}${s.rare?' <span class="pill">Rare</span>':''}</h3>${tallyHtml(tally(s.items),g.id+'/'+g.sets.indexOf(s))}</div>`+
+      sets.map(([s,items],k)=>catHead(g,s,k&&sets[k-1][0])+(s.cat?`<section class="set in-cat">`+(s.name!==s.cat?`<div class="set-h"><h4>${esc(s.name)}</h4>${tallyHtml(tally(s.items),g.id+'/'+g.sets.indexOf(s))}</div>`:''):
+        `<section class="set"><div class="set-h"><h3>${esc(s.name)}${s.rare?' <span class="pill">Rare</span>':''}</h3>${tallyHtml(tally(s.items),g.id+'/'+g.sets.indexOf(s))}</div>`)+
         (s.special||s.note?`<p class="note cap">${esc([s.special,s.note].filter(Boolean).join(' · '))}</p>`:'')+
         `<div class="tiles">${items.map(it=>tile(it,s)).join('')}</div></section>`).join('')+'</details>';
   }).join('')||'<p class="empty">Nothing matches these filters.</p>';
@@ -176,7 +192,7 @@ function counts(){
   }).join('');
   for(const el of document.querySelectorAll('[data-tally]')){
     const [gid,si]=el.dataset.tally.split('/'),g=DATA.groups.find(g=>g.id===gid);
-    const t=tally(si===undefined?g.sets.flatMap(s=>s.items):g.sets[si].items);
+    const t=tally(si===undefined?g.sets.flatMap(s=>s.items):si[0]==='c'?catItems(g,g.sets[+si.slice(1)].cat):g.sets[si].items);
     el.textContent=`${t.n}/${t.of}`;el.classList.toggle('full',t.n===t.of);
   }
   $('saveNote').textContent=canSave?'Your ticks are saved in this browser, on this device only. To move or back them up, copy your checklist link.':'This browser is blocking saving, so your ticks will be lost when you close the page.';

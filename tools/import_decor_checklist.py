@@ -2,8 +2,11 @@
 
     python3 tools/import_decor_checklist.py
 
-The CSV is the list itself (one row per Pikmin); edit it, then run this. Event decor
-has its name in "place" and an empty "decor" column. It never holds anyone's ticks.
+The CSV is the list itself (one row per Pikmin); edit it, then run this. It never holds
+anyone's ticks. Event decor rows have an id starting "events/", their in-game category in
+"place" (named as Pikipedia's Special Decor Pikmin page heads it) and the design's label in
+"decor" when the category has more than one design (Chess Piece: "White", "Black"). A
+category's "available" lines (from tools/import_special_decor.py) sit on its first row.
 
 Each row's "id" column (location/set/colour, lower case) is what saved ticks and checklist
 links use, so names can be changed freely without losing anyone's ticks. Leave "id" empty
@@ -46,23 +49,29 @@ def main():
     next_n = old.get('next', 0)
     groups, ids = {}, set()
     for row in rows:
-        loc, rare, name, special, colour, source, image, fixed_id = (
+        loc, rare, name, special, colour, source, image, fixed_id, available = (
             (row.get(k) or '').strip()
-            for k in ('place', 'rare', 'decor', 'theme', 'colour', 'dates', 'image', 'id'))
+            for k in ('place', 'rare', 'decor', 'theme', 'colour', 'dates', 'image', 'id', 'available'))
         if not loc:
             continue
-        # Place decor has a set name; event decor has only its own name in the place column.
-        event = not name
+        # Event decor: category in "place", design label (if any) in "decor".
+        event = fixed_id.startswith('events/') or not name
         key = 'events' if event else slug(loc)
-        name = loc if event else name
-        set_key = slug(name)
+        set_key = slug(loc + ' ' + name) if event else slug(name)
         if fixed_id:
             parts = fixed_id.split('/')
             if len(parts) != 3:
                 sys.exit(f'bad id: {fixed_id}')
-            key, set_key = parts[0], parts[1]
+            key = parts[0]
+            if not event:
+                set_key = parts[1]
         group = groups.setdefault(key, {'id': key, 'name': 'Events' if event else loc, 'sets': {}})
-        s = group['sets'].setdefault(set_key, {'name': re.sub(r' \(rare\)$', '', name, flags=re.I), 'items': []})
+        if event:
+            s = group['sets'].setdefault(set_key, {'name': name or loc, 'cat': loc, 'items': []})
+            if available:
+                group.setdefault('avail', {}).setdefault(loc, available.split(' / '))
+        else:
+            s = group['sets'].setdefault(set_key, {'name': re.sub(r' \(rare\)$', '', name, flags=re.I), 'items': []})
         if rare:
             s['rare'] = True
         if special:
@@ -93,7 +102,8 @@ def main():
     # One set per line keeps diffs readable.
     out = ['{"img": ' + json.dumps(IMG) + f', "next": {next_n}, "groups": [']
     for gi, g in enumerate(data['groups']):
-        out.append(f' {{"id": {json.dumps(g["id"])}, "name": {json.dumps(g["name"], ensure_ascii=False)}, "sets": [')
+        avail = f', "avail": {json.dumps(g["avail"], ensure_ascii=False)}' if 'avail' in g else ''
+        out.append(f' {{"id": {json.dumps(g["id"])}, "name": {json.dumps(g["name"], ensure_ascii=False)}{avail}, "sets": [')
         out += ['  ' + json.dumps(s, ensure_ascii=False) + (',' if i < len(g['sets']) - 1 else '')
                 for i, s in enumerate(g['sets'])]
         out.append(' ]}' + (',' if gi < len(data['groups']) - 1 else ''))
