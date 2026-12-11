@@ -1,9 +1,9 @@
-"""Turn the spreadsheet's "wiki gallery" tab into tools/decor-checklist-data.json.
+"""Turn tools/decor-checklist.csv into tools/decor-checklist-data.json.
 
-    python3 tools/import_decor_checklist.py path/to/wiki-gallery.csv
+    python3 tools/import_decor_checklist.py
 
-Export the tab with File > Download > CSV. Only the list of Pikmin is read: the
-"checklist" column is one person's progress, so it never goes into the data file.
+The CSV is the list itself (one row per Pikmin); edit it, then run this. Event decor
+has its name in "place" and an empty "decor" column. It never holds anyone's ticks.
 
 Ids come from the names (location/set/colour), not the row order, so rows can be
 added or moved without losing anyone's saved ticks. Renaming a location, set or
@@ -20,6 +20,7 @@ import re
 import sys
 import unicodedata
 
+SRC = pathlib.Path(__file__).resolve().parent / 'decor-checklist.csv'
 OUT = pathlib.Path(__file__).resolve().parent / 'decor-checklist-data.json'
 IMG = 'https://www.pikminwiki.com/images/'
 COLOURS = ['red', 'yellow', 'blue', 'purple', 'white', 'winged', 'rock', 'ice']
@@ -36,8 +37,8 @@ def note_text(source):
     return ', '.join(ln.split(' = ', 1)[1] if ' = ' in ln else ln.strip('()') for ln in lines)
 
 
-def main(path):
-    with open(path, encoding='utf-8-sig', newline='') as f:
+def main():
+    with open(SRC, encoding='utf-8-sig', newline='') as f:
         rows = list(csv.DictReader(f))
     old = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'next': 0, 'groups': []}
     numbers = {i['id']: i['n'] for g in old['groups'] for s in g['sets'] for i in s['items'] if 'n' in i}
@@ -46,10 +47,10 @@ def main(path):
     for row in rows:
         loc, rare, name, special, colour, source, image = (
             (row[k] or '').strip()
-            for k in ('location/icon', 'rare', 'set', 'special', 'color', 'source', 'image'))
+            for k in ('place', 'rare', 'decor', 'theme', 'colour', 'dates', 'image'))
         if not loc:
             continue
-        # Place decor has a set name; event decor has only its own name in the location column.
+        # Place decor has a set name; event decor has only its own name in the place column.
         event = not name
         key = 'events' if event else slug(loc)
         group = groups.setdefault(key, {'id': key, 'name': 'events' if event else loc, 'sets': {}})
@@ -96,6 +97,4 @@ def main(path):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    main(sys.argv[1])
+    main()

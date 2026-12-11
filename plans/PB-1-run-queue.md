@@ -12,34 +12,7 @@ The one run queue for this project (owner, 2026-12-11). A sequencing pass, never
 
 ### Open questions
 
-### Q2 — PB-3: Is there an Ice Pikmin for the 4th Anniversary Snack? (open)
-
-Your spreadsheet lists 8 colours for this set, Ice included. The wiki shows 7 and no Ice. Until you answer, the app keeps the Ice tick, without a picture.
-
-- a) Remove Ice from the app and the spreadsheet rows
-  - **Pros:** matches the wiki; the Events total can reach 100%.
-  - **Cons:** if the wiki is missing it, you would have nowhere to tick it.
-- b) Keep Ice, without a picture
-  - **Pros:** right if you have seen it in the game.
-  - **Cons:** if it does not exist, one Events tick can never be filled.
-
-Recommendation: a, because the 5th Anniversary Snack also has no Ice on the wiki.
-
-Answer:
-
-Facts checked: raw/wiki-gallery-event-rows.tsv:449 (the 4th anniversary snack Ice row, the only one with no picture); https://www.pikminwiki.com/Special_Decor_Pikmin, sections "4th Anniversary Snack" and "5th Anniversary Snack" (7 pictures each, read 2026-12-11)
-
 ### Open owner actions
-
-### A1 — PB-3: paste the finished event rows into the "wiki gallery" tab (open)
-
-Claude's Google connection can view the spreadsheet but not edit it. The app is already complete without this; it only brings the spreadsheet up to date.
-
-1. Open [the rows file](https://raw.githubusercontent.com/lizzb/pikmin-bloom-guide/main/raw/wiki-gallery-event-rows.tsv), select all, copy.
-2. In the "wiki gallery" tab, click cell A529 (order 528, the first super mario keychain row) and paste. It fills rows 529 to 1082 and replaces the event rows there now.
-3. Select C529:C1082 and choose Insert > Checkbox.
-
-It sets every event checkbox to unticked; none were ticked on 2026-12-11. If anything looks wrong, undo, or use File > Version history.
 
 ## Queue
 
@@ -51,7 +24,7 @@ It sets every event checkbox to unticked; none were ticked on 2026-12-11. If any
 | 1.2 | PB-2 | BUILD (Q1 b) | Q1 | 6f6ea35: VERIFIED by builder; C1 |
 | 1.3 | PB-3 | BUILD |  | 6f6ea35: VERIFIED by builder; Q2, A1 |
 | 1.4 | PB-3 | BUILD (as Q2 answers) | Q2 |  |
-| 1.5 | PB-3 | VERIFY (spreadsheet rows match the app) | A1 |  |
+| 1.5 | PB-3 | VERIFY (spreadsheet rows match the app) | A1 | skipped: owner abandoned the spreadsheet |
 
 ## Pass notes
 
@@ -64,6 +37,8 @@ It sets every event checkbox to unticked; none were ticked on 2026-12-11. If any
 
 ### PB-3
 
+- Since 2026-12-11 the list lives in `tools/decor-checklist.csv`; the spreadsheet is abandoned (owner). Its paste rows are in `archive/wiki-gallery-event-rows.tsv`.
+- Q2: Ice exists for both the 4th and the 5th Anniversary Snack (owner). The wiki has no picture of either (checked 2026-12-11), so both show without one. Events total: 555.
 - Source: https://www.pikminwiki.com/Special_Decor_Pikmin, read 2026-12-11. 554 event Pikmin in 87 sets; 553 have a picture, and all 553 addresses answer.
 - Colour "7" or "8" in the spreadsheet means that many Pikmin, one of each colour (owner, 2026-12-11). Every such row matched the wiki's count.
 - Added from the wiki, not in the spreadsheet: Blue Rosette, 5th Anniversary Toy Jewelry, 5th Anniversary Snack, Handbell.
@@ -75,8 +50,10 @@ It sets every event checkbox to unticked; none were ticked on 2026-12-11. If any
 | Q | Pass | Question and options offered | Answer | Date |
 |---|---|---|---|---|
 | Q1 | PB-2 | How should ticks be saved without an account? a. this browser only; b. this browser, plus a "copy my checklist" link (recommended); c. automatic sync with a secret link | b. This browser, plus a "copy my checklist" link | 2026-12-11 |
+| Q2 | PB-3 | Is there an Ice Pikmin for the 4th Anniversary Snack? Offered: Your spreadsheet lists 8 colours for this set, Ice included. The wiki shows 7 and no Ice. Until you answer, the app keeps the Ice tick, without a picture. a) Remove Ice from the app and the spreadsheet rows **Pros:** matches the wiki; the Events total can reach 100%. **Cons:** if the wiki is missing it, you would have nowhere to tick it. b) Keep Ice, without a picture **Pros:** right if you have seen it in the game. **Cons:** if it does not exist, one Events tick can never be filled. Recommendation: a, because the 5th Anniversary Snack also has no Ice on the wiki. Answer: Facts checked: raw/wiki-gallery-event-rows.tsv:449 (the 4th anniversary snack Ice row, the only one with no picture); https://www.pikminwiki.com/Special_Decor_Pikmin, sections "4th Anniversary Snack" and "5th Anniversary Snack" (7 pictures each, read 2026-12-11) | b, and more: yes, there is an ice 4th anniversary, and an ice 5th anniversary | 2026-12-11 |
 
 ## History: owner actions done
 
-| A | Pass | Action | Evidence | Date |
-|---|---|---|---|---|
+| A | Pass | Action | Done |
+|---|---|---|---|
+| A1 | PB-3 | paste the finished event rows into the "wiki gallery" tab | dropped, not done: the owner is abandoning the spreadsheet ("don't bother updating the sheet") (2026-12-11) |
