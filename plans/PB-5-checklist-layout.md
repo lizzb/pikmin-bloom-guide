@@ -33,6 +33,20 @@ Pikipedia has a black-on-transparent 64 x 64 icon per place category, named `<na
 
 `https://www.pikminwiki.com/Decor_Pikmin?action=raw` ("Decor types" table: `{{icon|<name>|...}}` per category, read 2026-12-11); MediaWiki API imageinfo for `File:Special icon.png`, `File:Mini-mart icon.png` and others (exist), and for `File:Cuisines of the World icon.png` (missing); `curl -I` of `Restaurant_icon.png` (`access-control-allow-origin: *`); `tools/decor-checklist.html:53` (`.n.full`, the green text today); `tools/decor-checklist.html:115` (one `events` group today).
 
+## Built
+
+2026-12-11, Claude Opus 5.5.
+
+- `tools/import_decor_checklist.py`: `ICON_HOST` and `ICONS` (category name to Pikipedia file path, read from the MediaWiki API imageinfo on 2026-12-11; all 44 files exist) and `SPECIAL_ICON`. Each group in `tools/decor-checklist-data.json` gets `"icon"`, the file gets `"icons"` (the host). An unknown place category stops the import.
+- `tools/decor-checklist.html`: complete counts get a filled accent badge with a check (`.n.full`); summaries of a complete section get `.done`, which paints the icon in `--pY` (#EDB100 light, #F5C233 dark, the planner's values, `tools/bloom-planner.html:12` and `:19`). Icons are drawn with `mask-image` + `background-color: currentColor`; each file is probed once with a CORS `Image`, icons stay `hidden` until it loads and are removed if it fails. Events render as an `<h2 class="divider">` "Event decor" (Special icon) then one `<details class="group">` per category (`data-g` = the existing category tally key `events/c<i>`); theme label once in the summary under the title (small capitals, accent colour), availability lines as a list at the top of the section.
+- Ids and permanent numbers: 1082 ids, `next` 1082, id to n map identical to 848c05a's data file.
+
+Default chosen: every event category uses the events group's one `icon` (the Special icon) instead of repeating the same address 74 times; alternative: an `icon` per event category in the data.
+Default chosen: theme label in the summary (visible while collapsed), availability lines at the top of the opened section; alternative: both inside the opened section.
+Regression test: none, because the repo has no browser test setup for the checklist page; the checks were done in the Browser pane (below).
+
+Checks (local, `_site` served on 127.0.0.1:8771): `node tools/test_bloom_engine.js` 2568 passed; build wrote `decor-checklist/index.html`; 375 px light and dark, 1280 px light and dark: 117 sections + divider, 118 icons all loaded, no console messages, no horizontal overflow at 1280.
+
 ## Size
 
 M. Min agent: medium Opus.

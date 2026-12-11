@@ -7,13 +7,13 @@
 /* Same palette and type as the Big Flower planner. tools/build_site.py fills in the data. */
 :root{
   --bg:#F1F5F2; --surface:#FFFFFF; --sunken:#E8EEEA; --ink:#15211B; --muted:#586861; --line:#D3DCD6;
-  --accent:#1D7A53; --accent-ink:#FFFFFF; --warn:#A5500A;
+  --accent:#1D7A53; --accent-ink:#FFFFFF; --warn:#A5500A; --pY:#EDB100;
   --font-head:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#0E1512; --surface:#17221D; --sunken:#0B110F; --ink:#E6EFE9; --muted:#9BADA3; --line:#2A3A33;
-  --accent:#58D19A; --accent-ink:#052217; --warn:#F2A55E; color-scheme:dark}}
+  --accent:#58D19A; --accent-ink:#052217; --warn:#F2A55E; --pY:#F5C233; color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.45;
   padding-bottom:64px;-webkit-text-size-adjust:100%}
@@ -48,9 +48,19 @@ progress::-moz-progress-bar{background:var(--accent)}
 .group>summary::-webkit-details-marker{display:none}
 .group>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);flex:none}
 .group[open]>summary::before{transform:rotate(45deg)}
-.group h2{font-size:17px;flex:1;min-width:0}
+.group h2{font-size:17px}
+.title{flex:1;min-width:0}
+.theme{display:block;margin-top:2px;font:600 11.5px/1.3 var(--font-body);letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
 .n{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
-.n.full{color:var(--accent)}
+/* Complete: a filled badge with a check, not just a colour change. */
+.n.full{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 9px}
+.n.full::before{content:"\2713\00a0"}
+/* Category icons: Pikipedia's black-on-transparent PNGs used as a mask, so they take the text colour,
+   and the planner's yellow when the category is complete. Shown only once the file has loaded. */
+.ico{flex:none;width:24px;height:24px;background-color:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.ico[hidden]{display:none}
+.done>.ico{background-color:var(--pY)}
+.divider{display:flex;align-items:center;gap:10px;font-size:20px;margin:22px 0 10px;padding:0 0 8px 4px;border-bottom:2px solid var(--line)}
 .set{padding:10px 14px 14px;border-top:1px solid var(--line)}
 .set-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
 .set-h h3{font-size:15px;flex:1;min-width:0}
@@ -60,8 +70,9 @@ progress::-moz-progress-bar{background:var(--accent)}
 .cat{padding:10px 14px 0;border-top:1px solid var(--line)}
 .cat .set-h{margin-bottom:4px}
 .avail{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.avail li+li{margin-top:2px}
 .set.in-cat{border-top:0;padding-top:8px}
-.set-h h4{font-size:14px;font-weight:600;margin:0;flex:1;min-width:0}
+.group>summary+.set.in-cat{border-top:1px solid var(--line);padding-top:10px}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media (min-width:640px){.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:48px;padding:6px 2px;
@@ -161,24 +172,55 @@ function tile(it,s){
   const img=it.img?`<img src="${esc(DATA.img+it.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
   return `<button type="button" class="${cls}" data-id="${esc(it.id)}" aria-pressed="${on}" aria-label="${esc(fullName(s)+(s.rare?' (rare)':'')+', '+label)}">${img}<span class="cap">${esc(label)}</span><span class="tick" aria-hidden="true">✓</span></button>`;
 }
-/* Event categories as in the game: name, how and when it was offered, then its design rows. */
+/* Icons: an icon appears only after its file has loaded, so a missing one leaves no gap. */
+const iconOk=new Set(),iconBad=new Set();
+function ico(path){
+  const u=DATA.icons+path;
+  return iconBad.has(u)?'':`<span class="ico" data-ico="${esc(u)}" style="--ico:url('${esc(u)}')" aria-hidden="true"${iconOk.has(u)?'':' hidden'}></span>`;
+}
+function loadIcons(){
+  const each=(u,f)=>document.querySelectorAll('.ico').forEach(el=>{if(el.dataset.ico===u)f(el);});
+  for(const u of new Set(DATA.groups.map(g=>DATA.icons+g.icon))){
+    const im=new Image();im.crossOrigin='anonymous';  // the mask is fetched with CORS too
+    im.onload=()=>{iconOk.add(u);each(u,el=>el.hidden=false);};
+    im.onerror=()=>{iconBad.add(u);each(u,el=>el.remove());};
+    im.src=u;
+  }
+}
+/* A collapsible section: icon, title, theme label on its own line, count. */
+const isOpen=id=>open.has(id)||!!view.q;
+function section(id,icon,name,theme,t,tid,body){
+  return `<details class="group" data-g="${esc(id)}"${isOpen(id)?' open':''}><summary${t.n===t.of?' class="done"':''}>${ico(icon)}`+
+    `<span class="title"><h2>${esc(name)}</h2>${theme?`<span class="theme">${esc(theme)}</span>`:''}</span>${tallyHtml(t,tid)}</summary>${body}</details>`;
+}
+const tiles=(items,s)=>`<div class="tiles">${items.map(it=>tile(it,s)).join('')}</div>`;
+const noteHtml=text=>text?`<p class="note cap">${esc(text)}</p>`:'';
+/* Event categories as in the game, each its own section: name, theme label, how and when it was
+   offered (one line each), then its design rows. */
 const catItems=(g,cat)=>g.sets.filter(x=>x.cat===cat).flatMap(x=>x.items);
-function catHead(g,s,prev){
-  if(!s.cat||(prev&&prev.cat===s.cat))return '';
-  const lines=avail(g,s);
-  return `<div class="cat"><div class="set-h"><h3>${esc(s.cat)}</h3>${tallyHtml(tally(catItems(g,s.cat)),g.id+'/c'+g.sets.indexOf(s))}</div>`+
-    (lines.length?`<ul class="avail" aria-label="When it was available">${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'')+'</div>';
+function eventSections(g,sets){
+  const cats=new Map();
+  for(const pair of sets)(cats.get(pair[0].cat)||cats.set(pair[0].cat,[]).get(pair[0].cat)).push(pair);
+  return [...cats].map(([cat,pairs])=>{
+    const all=g.sets.filter(x=>x.cat===cat),tid=g.id+'/c'+g.sets.indexOf(all[0]);
+    const theme=(all.find(x=>x.special)||{}).special,lines=avail(g,all[0]);
+    const body=(lines.length?`<div class="cat"><ul class="avail" aria-label="When it was available">${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:'')+
+      pairs.map(([s,items])=>`<section class="set in-cat">`+
+        (s.name!==s.cat?`<div class="set-h"><h3>${esc(s.name)}</h3>${tallyHtml(tally(s.items),g.id+'/'+g.sets.indexOf(s))}</div>`:'')+
+        noteHtml(s.note)+tiles(items,s)+'</section>').join('');
+    return section(tid,g.icon,cat,theme,tally(catItems(g,cat)),tid,body);
+  }).join('');
 }
 function render(){
   const shown=new Set(ITEMS.filter(matches).map(x=>x.it.id));
   $('list').innerHTML=DATA.groups.map(g=>{
     const sets=g.sets.map(s=>[s,s.items.filter(it=>shown.has(it.id))]).filter(([,items])=>items.length);
     if(!sets.length)return '';
-    return `<details class="group" data-g="${g.id}"${open.has(g.id)||view.q?' open':''}><summary><h2>${esc(g.name)}</h2>${tallyHtml(tally(g.sets.flatMap(s=>s.items)),g.id)}</summary>`+
-      sets.map(([s,items],k)=>catHead(g,s,k&&sets[k-1][0])+(s.cat?`<section class="set in-cat">`+(s.name!==s.cat?`<div class="set-h"><h4>${esc(s.name)}</h4>${tallyHtml(tally(s.items),g.id+'/'+g.sets.indexOf(s))}</div>`:''):
-        `<section class="set"><div class="set-h"><h3>${esc(s.name)}${s.rare?' <span class="pill">Rare</span>':''}</h3>${tallyHtml(tally(s.items),g.id+'/'+g.sets.indexOf(s))}</div>`)+
-        (s.special||s.note?`<p class="note cap">${esc([s.special,s.note].filter(Boolean).join(' · '))}</p>`:'')+
-        `<div class="tiles">${items.map(it=>tile(it,s)).join('')}</div></section>`).join('')+'</details>';
+    /* Events: a divider heading, not a section of its own. */
+    if(g.id==='events')return `<h2 class="divider">${ico(g.icon)}Event decor</h2>`+eventSections(g,sets);
+    return section(g.id,g.icon,g.name,'',tally(g.sets.flatMap(s=>s.items)),g.id,
+      sets.map(([s,items])=>`<section class="set"><div class="set-h"><h3>${esc(s.name)}${s.rare?' <span class="pill">Rare</span>':''}</h3>${tallyHtml(tally(s.items),g.id+'/'+g.sets.indexOf(s))}</div>`+
+        noteHtml([s.special,s.note].filter(Boolean).join(' · '))+tiles(items,s)+'</section>').join(''));
   }).join('')||'<p class="empty">Nothing matches these filters.</p>';
   $('count').textContent=`${shown.size} shown`;
   for(const b of $('show').children)b.setAttribute('aria-pressed',b.dataset.v===view.show);
@@ -194,6 +236,7 @@ function counts(){
     const [gid,si]=el.dataset.tally.split('/'),g=DATA.groups.find(g=>g.id===gid);
     const t=tally(si===undefined?g.sets.flatMap(s=>s.items):si[0]==='c'?catItems(g,g.sets[+si.slice(1)].cat):g.sets[si].items);
     el.textContent=`${t.n}/${t.of}`;el.classList.toggle('full',t.n===t.of);
+    const sum=el.parentElement.closest('summary');if(sum)sum.classList.toggle('done',t.n===t.of);
   }
   $('saveNote').textContent=canSave?'Your ticks are saved in this browser, on this device only. To move or back them up, copy your checklist link.':'This browser is blocking saving, so your ticks will be lost when you close the page.';
   $('saveNote').className=canSave?'':'warn';
@@ -282,5 +325,5 @@ $('panel').addEventListener('click',e=>{
 addEventListener('hashchange',fromAddress);
 addEventListener('storage',e=>{if(e.key===LS||e.key===null){have=load();render();}});
 $('colour').insertAdjacentHTML('beforeend',[...new Set(ITEMS.map(x=>x.it.colour).filter(Boolean))].map(c=>`<option>${esc(c)}</option>`).join(''));
-probe();render();fromAddress();
+probe();render();loadIcons();fromAddress();
 </script>
