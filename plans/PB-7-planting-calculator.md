@@ -61,3 +61,13 @@ Default chosen: the result sits in card 1 above the setup, with a bottom pill wh
 Default chosen: the calculator keeps the setup readout, including "flowers per 80 m pass" (the Big Flower circle's width), unchanged, so the component stays one copy; only the ground picture is left out, as the Design says.
 Note: with the current model a smaller squad never needs fewer petals (every squad size plants 12 × speed in m/s per petal until it fills its rectangle, and bigger rectangles fill later), so the smaller-squad line is built but does not show today; it will if the model changes.
 Regression test: none, because this is a new feature, not a fix; 13 new engine tests cover `plantingCalc` (the example, nectar for buds, calibration, squad intervals, zero and exact multiples).
+
+Checks (local, `_site` served on 127.0.0.1:8791, Browser pane at 375 px and 1024 px, the pane's widest):
+1. `grep` in `tools/`: `function renderSetup` and `function renderViz` only in `planting-setup.js`, `function plantingModel` only in `bloom-engine.js`; both built pages contain both. Checked.
+2. `node tools/test_bloom_engine.js`: 2581 passed (2568 before + 13). The deploy of b33857e ran it ("2581 passed, 0 failed") and succeeded. Checked.
+3. Helper against the live site (before this change), same empty saved data, at 375 px: page text, guide, ground picture and saved data were identical after each of 17 steps (squad buttons and slider, units both ways, speed buttons and slider, efficiency, bud, calibration use and clear, too fast, species, color, fine-tune slider, stock button), and 27 elements' computed styles matched; at 1024 px the default page, 18 elements' styles and sizes and the picture matched. Only change: the link row gains "Planting calculator" (two lines at 375 px). Saved data with a calibration, imperial units and a chosen plan loaded unchanged; "Clear saved data" still resets everything. Checked.
+4. Calculator: each of squad (slider and buttons), speed (metric and imperial, slider and buttons), efficiency, petals per nectar, calibration and flowers changed the result at once; the example gave 71 petals, 11 min 50 s, 986 m, 71 nectar (36 for buds). Checked.
+5. Squad changed on the calculator showed on the helper after reload, and the reverse; the helper's species, stock and plan were kept; a setup saved only by the calculator loads in the helper. Checked.
+6. The caveat and both links show under the result; the handbook link lands on section 8, the helper link on "Before you go". Checked.
+No console messages and no sideways scrolling on either page. After the push both live pages load with the files inlined, and the index has the card.
+
