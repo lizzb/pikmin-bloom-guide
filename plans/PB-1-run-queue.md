@@ -32,9 +32,9 @@ Planned 2026-12-11 from the owner's list; not built yet (owner: "PLAN all of the
 
 | # | Pass | Action | Waits on | Done |
 |---|---|---|---|---|
-| 2.1 | PB-4 | BUILD | | running main 2026-12-11 12:46 |
-| 2.2 | PB-4 | VERIFY | 2.1 |  |
-| 2.3 | PB-6 | BUILD | 2.2 |  |
+| 2.1 | PB-4 | BUILD | | bd5fcf6: VERIFIED by builder (runner re-checked id→n: 1082 same) |
+| 2.2 | PB-4 | VERIFY | 2.1 | skipped: builder-verified (plans/PB-4-checklist-names-and-wording.md, Built) |
+| 2.3 | PB-6 | BUILD | 2.2 | running main 2026-12-11 12:50 |
 | 2.4 | PB-6 | VERIFY | 2.3 |  |
 | 2.5 | PB-5 | BUILD | 2.4 |  |
 | 2.6 | PB-5 | VERIFY | 2.5 |  |
