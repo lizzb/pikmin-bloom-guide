@@ -85,7 +85,7 @@ footer a{color:inherit}
 <main>
   <div class="wrap">
     <h1>Decor Pikmin checklist</h1>
-    <p class="sub">Tap each Pikmin you have. <span id="saveNote" role="status"></span></p>
+    <p class="sub">Tap each Pikmin you have. Pictures and event dates: <a href="https://www.pikminwiki.com/Special_Decor_Pikmin">Pikipedia's Special Decor Pikmin page</a>. <span id="saveNote" role="status"></span></p>
     <div class="totals" id="totals"></div>
     <div class="share"><button type="button" class="btn" id="copy">Copy my checklist</button><button type="button" class="btn" id="loadBtn" aria-expanded="false" aria-controls="panel">Load from a link</button></div>
     <div class="panel" id="panel" role="region" aria-label="Checklist link" hidden></div>
@@ -97,7 +97,7 @@ footer a{color:inherit}
     <div class="row">
       <input id="q" type="search" placeholder="Search" aria-label="Search places and decor" autocomplete="off">
       <select id="kind" aria-label="Type"><option value="">Type</option><option value="regular">Regular</option><option value="rare">Rare</option><option value="event">Events</option></select>
-      <select id="colour" aria-label="Colour"><option value="">Colour</option></select>
+      <select id="colour" aria-label="Color"><option value="">Color</option></select>
     </div>
   </div></div>
   <div class="wrap">
@@ -149,7 +149,7 @@ const tallyHtml=(t,id)=>`<span class="n${t.n===t.of?' full':''}" data-tally="${i
 
 function tile(it,s){
   const on=have.has(it.id);
-  const label=it.colour||'Any colour';
+  const label=it.colour||'Any color';
   const cls=it.colour?(it.img?'tile':'tile plain'):'tile plain any';
   const img=it.img?`<img src="${esc(DATA.img+it.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:'';
   return `<button type="button" class="${cls}" data-id="${esc(it.id)}" aria-pressed="${on}" aria-label="${esc(s.name+(s.rare?' (rare)':'')+', '+label)}">${img}<span class="cap">${esc(label)}</span><span class="tick" aria-hidden="true">✓</span></button>`;
@@ -159,8 +159,8 @@ function render(){
   $('list').innerHTML=DATA.groups.map(g=>{
     const sets=g.sets.map(s=>[s,s.items.filter(it=>shown.has(it.id))]).filter(([,items])=>items.length);
     if(!sets.length)return '';
-    return `<details class="group" data-g="${g.id}"${open.has(g.id)||view.q?' open':''}><summary><h2 class="cap">${esc(g.name)}</h2>${tallyHtml(tally(g.sets.flatMap(s=>s.items)),g.id)}</summary>`+
-      sets.map(([s,items])=>`<section class="set"><div class="set-h"><h3 class="cap">${esc(s.name)}${s.rare?' <span class="pill">Rare</span>':''}</h3>${tallyHtml(tally(s.items),g.id+'/'+g.sets.indexOf(s))}</div>`+
+    return `<details class="group" data-g="${g.id}"${open.has(g.id)||view.q?' open':''}><summary><h2>${esc(g.name)}</h2>${tallyHtml(tally(g.sets.flatMap(s=>s.items)),g.id)}</summary>`+
+      sets.map(([s,items])=>`<section class="set"><div class="set-h"><h3>${esc(s.name)}${s.rare?' <span class="pill">Rare</span>':''}</h3>${tallyHtml(tally(s.items),g.id+'/'+g.sets.indexOf(s))}</div>`+
         (s.special||s.note?`<p class="note cap">${esc([s.special,s.note].filter(Boolean).join(' · '))}</p>`:'')+
         `<div class="tiles">${items.map(it=>tile(it,s)).join('')}</div></section>`).join('')+'</details>';
   }).join('')||'<p class="empty">Nothing matches these filters.</p>';
@@ -229,7 +229,7 @@ function fromAddress(){
   if(set&&set.size)offer(set);else panel('<p class="warn">This checklist link is incomplete. Copy it again from the other device.</p>');
 }
 const groups=()=>[...document.querySelectorAll('.group')];
-function label(){$('toggle').textContent=groups().some(d=>d.open)?'Close all':'Open all';}
+function label(){$('toggle').textContent=groups().some(d=>d.open)?'Collapse all':'Expand all';}
 
 $('list').addEventListener('click',e=>{
   const b=e.target.closest('.tile');if(!b)return;

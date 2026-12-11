@@ -36,11 +36,11 @@ Trust order when sources disagree: D > H > W > R, and newer beats older. `🚧 m
 - **Limit:** starts at 300. ✅H Shop upgrades raise it to 4,500 max. 🟡H (older announcements quoted 3,000 / 3,200 / 4,000 caps, so check the in-app number.) ❓
 - **No free way to expand** is documented. ✅H ([Help Center: storage size of each item](https://niantic.helpshift.com/hc/en/23-pikmin-bloom/faq/3040-storage-size-of-each-item/))
 - **Sorting:** Discovery Date, Favorite, Type, Friendship, Decor Category. 🟡R Search box (magnifier) takes terms like `bloom` or a heart range. ✅D
-- Spend coins on storage first; extra room lets you keep full single-colour squads for elemental mushrooms. ✅D
+- Spend coins on storage first; extra room lets you keep full single-color squads for elemental mushrooms. ✅D
 
 ### What to release (in order)
 Every rule uses something you can see on screen.
-1. **Same colour + decor you already own.** Sort by Decor Category, nickname the first of each, release later copies. ✅D A yellow icon on a seedling means you already own that colour + decor. ✅D
+1. **Same color + decor you already own.** Sort by Decor Category, nickname the first of each, release later copies. ✅D A yellow icon on a seedling means you already own that color + decor. ✅D
 2. **Old event decor** from an event that has ended. Returning decor gets only a small boost, and there is no guarantee event Pikmin return. ✅D
 3. **Lowest friendship first:** sort by Friendship Level, ascending, and release from the bottom. Skip rare-eligible categories (§3) and any Pikmin you're raising to 4 hearts. 🟡C
 4. **No decor and under 4 hearts** in a non-rare category. 🟡C
@@ -52,7 +52,7 @@ The old storage guide's order was: weak, plain or duplicate regular Pikmin; then
 - **Hard-to-find decor** (restaurants, bakeries, waterfronts). 🟡S
 - A few duplicates of the same decor are fine if you have room. 🟡S
 - Anything in a **rare-decor category** until you've unlocked rare decor, because releasing earns points. ✅D (see §3)
-- Your mushroom squad: highest hearts, and Purple first (best base attack). The squad cap is 40, and elemental mushrooms take one colour only, so keep full single-colour sets. ✅D
+- Your mushroom squad: highest hearts, and Purple first (best base attack). The squad cap is 40, and elemental mushrooms take one color only, so keep full single-color sets. ✅D
 
 ### Seasonal decor: discard at month end?
 - **Mostly no need to keep it for the collection.** Once a decor is filled in on the Decor Pikmin list, it stays filled even if released. ✅D
@@ -63,23 +63,23 @@ The old storage guide's order was: weak, plain or duplicate regular Pikmin; then
 - Older advice in this repo said "keep one of each"; the dex-persistence fact above makes that weaker. Keep one only if slots are spare.
 
 ### What you get for releasing
-- **10 basic petals** ✅L ✅W, in the colour of the nectar the Pikmin was fed most recently; white if it never got nectar. 🟡W This matches lizz's observation: a Pikmin fed red hibiscus gives plain red petals, not red hibiscus.
+- **10 basic petals** ✅L ✅W, in the color of the nectar the Pikmin was fed most recently; white if it never got nectar. 🟡W This matches lizz's observation: a Pikmin fed red hibiscus gives plain red petals, not red hibiscus.
 - Rare-decor points: 5 without decor, 20 with decor. ✅D
-- An older guide said feeding rarer nectar before releasing returns better petals. The wiki and lizz's test say a release gives 10 plain petals in the colour of the latest nectar, so don't rely on it. ❓S
+- An older guide said feeding rarer nectar before releasing returns better petals. The wiki and lizz's test say a release gives 10 plain petals in the color of the latest nectar, so don't rely on it. ❓S
 
 ### Keeping one of every Pikmin?
 - You don't need to, for the collection: the decor list stays filled after release. ✅D
 - **No official total exists** for decor Pikmin. A Feb 2026 guide says 116 types / 833 decor Pikmin, but the passage is garbled. ❓ An older wiki figure was 400+ across 60+ sets. 🕰️
-- **The wiki lists 40 location categories**, each with up to 8 colour variants (Red, Yellow, Blue, Purple, White, Winged, Rock, Ice). 🟡W Roadside alone is 32. ✅D So the regular set alone is likely past 300. ❓C
+- **The wiki lists 40 location categories**, each with up to 8 color variants (Red, Yellow, Blue, Purple, White, Winged, Rock, Ice). 🟡W Roadside alone is 32. ✅D So the regular set alone is likely past 300. ❓C
 - **Live-event sets:** 18, per the wiki (Super Mario Keychain, Present Sticker (Gold), Chess Piece, Photo Button Badge, ...). Some re-run (e.g. Ice Cream: Classic in 2024, 2025, 2026). 🟡W Monthly in-app event sets (chocolate, spring sticker, klompen keychain, playing cards at 14 types) are on top. ✅H
 - **Starting in June 2026:** regular decor is available any time, so the missing piece is only events before June that haven't re-run. My estimate is roughly 600-830 slots for one of everything, tied to the 833 figure above. ❓C (I can't make this tighter without a real count.)
-- **Rules that apply:** 300 slots by default; one per colour + decor; you can't obtain an expired event set again unless it re-runs (e.g. Afternoon Tea in March 2026). ✅H
+- **Rules that apply:** 300 slots by default; one per color + decor; you can't obtain an expired event set again unless it re-runs (e.g. Afternoon Tea in March 2026). ✅H
 
 ### Decor-tracking tips
 - Rename Pikmin you plan to release (for example "release") to put off the decision. 🟡S
 - Name the first Pikmin of each decor so you know which to keep. ✅D (nickname by pluck order, since Date Plucked isn't shown)
 - Sort by Decor Category on both the Pikmin and Seedling screens. Order is: decor type, then Red - Yellow - Blue - Purple - White - Pink - Gray - Ice - Huge, then date. ✅D
-- Icon behind a Pikmin: **yellow** = you already own that colour + decor, **gray** = not yet. ✅D A yellow-icon seedling can't add a new dex entry. 🟡C
+- Icon behind a Pikmin: **yellow** = you already own that color + decor, **gray** = not yet. ✅D A yellow-icon seedling can't add a new dex entry. 🟡C
 - Special event decor shares one category; the icon is yellow only when all of it is collected. ✅D
 
 🚧 migrate: duplicate-decor identification (overview.md L288-301, L453)
@@ -133,7 +133,7 @@ Order of effort for a free-to-play player, cheapest first.
 - Seedling storage is 30 (not counting those growing); the shop can raise it. 🟡W
 - Backpack slots limit how many grow at once: 2 to start, more from level-ups or the shop. 🟡R
 - **Recycle** on a seedling's info page discards it without growing it. 🟡W
-- A seedling's dex yellow icon means you already own that colour + decor, so skip it unless you need the Pikmin. ✅D (§1)
+- A seedling's dex yellow icon means you already own that color + decor, so skip it unless you need the Pikmin. ✅D (§1)
 - Keep a few 1,000-step Red/Yellow/Blue seedlings to plant right before a level-up, when the next level asks for "Grow X Pikmin". 🟡R
 
 #### Lifelog seedling trick, step by step
@@ -347,9 +347,9 @@ You get 3 free battles a day, so pick the biggest one your group can reach 3 sta
 | **Large** | 4,050 AP: 4 peaches + postcard (~80-185) | 5,600 AP: 3 watermelons + peach + special fruit + postcard (~190-410 + 1 special) |
 
 - Score is total attack power plus a 5%, 10%, 15% or 20% time bonus; join early. ✅W
-- Matching colour doubles attack power. ✅W
-- A 4-star large regular mushroom gives an extra coloured fruit compared with a large elemental. ✅D
-- Choose by **what you need**: event mushrooms for event currency, colour mushrooms for a nectar colour (the Discord nectar-ping roles announce them). ✅D
+- Matching color doubles attack power. ✅W
+- A 4-star large regular mushroom gives an extra colored fruit compared with a large elemental. ✅D
+- Choose by **what you need**: event mushrooms for event currency, color mushrooms for a nectar color (the Discord nectar-ping roles announce them). ✅D
 - **Small is only worth it** when you're solo, below ~2,000 AP, or you need a quick 3 stars for a mission. Otherwise it pays roughly a seventh as much nectar. 🟡C
 - I could not read the normal and giant reward rows in full. ❓
 
@@ -420,7 +420,7 @@ A cell refills every 5 minutes, so you plant one footprint per 5 minutes however
 #### When to bloom with petals (instabloom)
 - **Cost:** 150 petals (unbloomed), 80 (already bloomed, postcard only). ✅D
 - **Not worth it for nectar.** Planting is far cheaper: a bloom needs 300 flowers, which is about 10 pulse-petals at squad 40. 🟡W/C
-- **Worth it when** your petals would overflow the cap anyway, you want that special postcard, or you need a specific colour fast. 🟡W
+- **Worth it when** your petals would overflow the cap anyway, you want that special postcard, or you need a specific color fast. 🟡W
 - Only the month's primary and secondary species work. ✅D
 
 ---
@@ -471,14 +471,14 @@ A cell refills every 5 minutes, so you plant one footprint per 5 minutes however
 
 - Roulette reward is fixed; tap timing doesn't matter. ✅D
 - Spoofing/flying is banned on the Discord server and against Niantic's ToS. ✅D
-- Name colours: `<color=#hexcode>name</color>`, 30 characters max including code, names can't change for a week; names ending in "a" fail the filter. ✅D
+- Name colors: `<color=#hexcode>name</color>`, 30 characters max including code, names can't change for a week; names ending in "a" fail the filter. ✅D
 - Mii not updating: switch to a default Mii, save, switch back. ✅D
 
 ---
 
 ## Open questions
 
-- [x] Release gives plain-colour petals: wiki says so, matches lizz's observation (§1)
+- [x] Release gives plain-color petals: wiki says so, matches lizz's observation (§1)
 - [ ] Rare decor: points per category, Huge seedling 200 vs 230, gold seedlings, level carry-over (§3)
 - [ ] Seedling unlock levels: overview.md has two conflicting tables (L259-262 vs L1363-1367)
 - [ ] Mushroom unlock level: 9, 12, or 15?

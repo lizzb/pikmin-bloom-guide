@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* Layout: one narrow column built for a thumb. Steps 1-3 collect input, the guide card below
-   re-computes live. Petal colours (white/red/blue/yellow) are the only saturated hues. */
+   re-computes live. Petal colors (white/red/blue/yellow) are the only saturated hues. */
 :root{
   --bg:#F1F5F2; --surface:#FFFFFF; --sunken:#E8EEEA; --ink:#15211B; --muted:#586861; --line:#D3DCD6;
   --accent:#1D7A53; --accent-ink:#FFFFFF; --good:#1D7A53; --warn:#A5500A; --bad:#B3261E;
@@ -161,7 +161,7 @@ a{color:var(--accent)}
   <section class="card" aria-labelledby="h-target">
     <h2 id="h-target"><span class="n">1</span>What do you want to bloom?</h2>
     <div class="ctl"><label for="species">Species</label><select id="species"></select></div>
-    <div><div class="lbl" style="margin-bottom:6px">Colour</div><div class="chips" id="colors" role="group" aria-label="Colour"></div></div>
+    <div><div class="lbl" style="margin-bottom:6px">Color</div><div class="chips" id="colors" role="group" aria-label="Color"></div></div>
     <div id="oddsBox"></div>
   </section>
 
@@ -214,7 +214,7 @@ a{color:var(--accent)}
 /*ENGINE-START*/
 const COLORS=['W','R','B','Y'];
 const CNAME={W:'White',R:'Red',B:'Blue',Y:'Yellow'};
-// name,White,Yellow,Red,Blue (percent chance when the colour roll is random; 0 = colour does not exist)
+// name,White,Yellow,Red,Blue (percent chance when the color roll is random; 0 = color does not exist)
 // Source: Pikipedia "Big Flower", experimental data table.
 const RAW=`Pansy,39.29,14.29,17.86,28.57
 Rose,32,21,37,10
@@ -307,7 +307,7 @@ function tally(alloc){
   for(const k in alloc){const n=alloc[k]||0;C[k[2]]+=n;total+=n;if(k[0]==='S')ST+=n;}
   return {C,ST,total};
 }
-// What the in-game tip shows: top non-white colour; every other colour counts as white; 70%+ "white" shows ???.
+// What the in-game tip shows: top non-white color; every other color counts as white; 70%+ "white" shows ???.
 function tipOf(C,total){
   const nw=['R','B','Y'].sort((a,b)=>C[b]-C[a]);
   if(C[nw[0]]===0)return '?';
@@ -323,12 +323,12 @@ function check(alloc,ctx){
     const tip=tipOf(C,total);
     if(T==='W'){
       const m=Math.max(C.R,C.B,C.Y);
-      add(m<=100,`No single colour above 100 (highest ${m})`);
+      add(m<=100,`No single color above 100 (highest ${m})`);
       add(tip==='?','The in-game tip should read ???');
     }else{
       add(C[T]>=100,`At least 100 ${CNAME[T]} flowers of any species (${C[T]})`);
       const bad=['R','B','Y'].filter(c=>c!==T&&!(C[c]<=99||C[c]<=C[T]-12));
-      add(bad.length===0,`Other colours stay under 100, or 12 below ${CNAME[T]}`);
+      add(bad.length===0,`Other colors stay under 100, or 12 below ${CNAME[T]}`);
       add(C.W<=199,`White at most 199 (${C.W})`);
       add(tip===T,`The in-game tip should name ${CNAME[T]}`);
     }
@@ -349,7 +349,7 @@ function makePlans(ctx){
     }
     return need;
   };
-  const fillSpread=(a,n,pool,limit)=>{ // add one at a time to the colour with the fewest flowers
+  const fillSpread=(a,n,pool,limit)=>{ // add one at a time to the color with the fewest flowers
     let need=n;
     while(need>0){
       let best=null,bv=Infinity;
@@ -368,7 +368,7 @@ function makePlans(ctx){
   if(ctx.single){
     if(T!==colors[0])return out;
     out.push({id:'SV',title:`Plant 156+ ${name}`,
-      why:`${name} only comes in ${CNAME[colors[0]]}, so colour never matters here. The species just has to reach 156 flowers.`,
+      why:`${name} only comes in ${CNAME[colors[0]]}, so color never matters here. The species just has to reach 156 flowers.`,
       adj:[{key:'a',slot:S(T),label:nm(T)}],
       init(){const oc=COLORS.reduce((s,c)=>s+cap[O(c)],0);return{a:Math.max(156,300-oc)};},
       build(v){const al={[S(T)]:v.a};const short=fillGreedy(al,300-v.a,COLORS.map(O));return{alloc:al,short,extra:[]};}});
@@ -378,32 +378,32 @@ function makePlans(ctx){
   if(T!=='W'){
     const oth=COLORS.filter(c=>c!==T&&c!=='W');
     const limN=(s,a)=>{const c=s[2];if(c===T)return Infinity;const C=colorTotal(a,c);return c==='W'?199-C:99-C;};
-    // Branch 1 of the chart: plenty of the exact colour + species.
+    // Branch 1 of the chart: plenty of the exact color + species.
     if(cap[S(T)]<156)none('N1',`Plant 156+ ${nm(T)}`,`Needs 156 flowers of ${nm(T)}. Your stock covers about ${cap[S(T)]}.`);
     else out.push({id:'N1',title:`Plant 156+ ${nm(T)}`,
-      why:`You can plant 156 or more of the exact colour and species, so that alone locks both. Finish with anything you like.`,
+      why:`You can plant 156 or more of the exact color and species, so that alone locks both. Finish with anything you like.`,
       adj:[{key:'a',slot:S(T),label:nm(T)}],
       init(){return{a:156};},
       build(v){const al={[S(T)]:v.a};
         const short=fillGreedy(al,300-v.a,[O(T),O('W'),S('W'),...oth.map(O),...oth.map(S)],limN);
         return{alloc:al,short,extra:[{ok:v.a>=156,text:`${nm(T)} at least 156 (${v.a})`}]};}});
-    // Branch 2: some of the colour + species, plus one other colour of the species.
+    // Branch 2: some of the color + species, plus one other color of the species.
     const wr=bySlotCap(colors.filter(c=>c!==T&&cap[S(c)]>0)).slice(0,2);
-    if(cap[S(T)]<1||!wr.length)none('N2',`Mix wrong-colour ${name} with ${nm(T)}`,`Needs some ${nm(T)} and at least one other colour of ${name}.`);
-    else out.push({id:'N2',title:`Mix other-colour ${name} with ${nm(T)}`,
-      why:`Plant up to 144 ${name} of the wrong colour first, then enough ${nm(T)} to reach 156 ${name} in total. Finish with ${CNAME[T]} petals of any species.`,
-      adj:wr.map(c=>({key:'w'+c,slot:S(c),label:nm(c)+' (wrong colour)'})),
+    if(cap[S(T)]<1||!wr.length)none('N2',`Mix wrong-color ${name} with ${nm(T)}`,`Needs some ${nm(T)} and at least one other color of ${name}.`);
+    else out.push({id:'N2',title:`Mix other-color ${name} with ${nm(T)}`,
+      why:`Plant up to 144 ${name} of the wrong color first, then enough ${nm(T)} to reach 156 ${name} in total. Finish with ${CNAME[T]} petals of any species.`,
+      adj:wr.map(c=>({key:'w'+c,slot:S(c),label:nm(c)+' (wrong color)'})),
       init(){const v={};let left=144;for(const c of wr){const x=Math.min(cap[S(c)],left);v['w'+c]=x;left-=x;}return v;},
       build(v){const al={};let sw=0;
         for(const c of wr){al[S(c)]=v['w'+c]||0;sw+=v['w'+c]||0;}
         const sT=Math.max(156-sw,300-sw-cap[O(T)],0);al[S(T)]=sT;
         const short=fillGreedy(al,300-sw-sT,[O(T)]);
-        return{alloc:al,short,extra:[{ok:sw<=144,text:`Wrong-colour ${name} at most 144 (${sw})`}]};}});
-    // Branch 3: two other colours of the species, 78-99 each.
+        return{alloc:al,short,extra:[{ok:sw<=144,text:`Wrong-color ${name} at most 144 (${sw})`}]};}});
+    // Branch 3: two other colors of the species, 78-99 each.
     const pr=bySlotCap(colors.filter(c=>c!==T&&cap[S(c)]>=78)).slice(0,2);
-    if(pr.length<2)none('N3',`Two other colours of ${name}`,`Needs two other colours of ${name}, at least 78 flowers each.`);
-    else out.push({id:'N3',title:`Two other colours of ${name}, 78-99 each`,
-      why:`Plant 78-99 of each of two other colours of ${name} (156-198 in all, enough to lock the species). Finish with ${CNAME[T]} petals of any species.`,
+    if(pr.length<2)none('N3',`Two other colors of ${name}`,`Needs two other colors of ${name}, at least 78 flowers each.`);
+    else out.push({id:'N3',title:`Two other colors of ${name}, 78-99 each`,
+      why:`Plant 78-99 of each of two other colors of ${name} (156-198 in all, enough to lock the species). Finish with ${CNAME[T]} petals of any species.`,
       adj:pr.map(c=>({key:'x'+c,slot:S(c),label:nm(c)})),
       init(){const s=Math.min(198,Math.max(156,300-(cap[O(T)]+cap[S(T)])));
         const cl=(x,c)=>Math.max(78,Math.min(99,x,cap[S(c)]));
@@ -414,7 +414,7 @@ function makePlans(ctx){
     // Branch 4: lots of white of the species.
     if(!colors.includes('W')||cap[S('W')]<156)none('N4',`156-199 white ${name}`,`Needs 156 white ${name}. Your stock covers about ${cap[S('W')]}.`);
     else out.push({id:'N4',title:`156-199 White ${name}`,
-      why:`White does not count against a colour, so 156-199 white ${name} locks the species without touching ${CNAME[T]}. Finish with ${CNAME[T]} petals of any species.`,
+      why:`White does not count against a color, so 156-199 white ${name} locks the species without touching ${CNAME[T]}. Finish with ${CNAME[T]} petals of any species.`,
       adj:[{key:'a',slot:S('W'),label:nm('W')}],
       init(){return{a:Math.min(199,Math.max(156,300-(cap[O(T)]+cap[S(T)])))};},
       build(v){const al={[S('W')]:v.a};const short=fillGreedy(al,300-v.a,[O(T),S(T)]);
@@ -424,18 +424,18 @@ function makePlans(ctx){
     // Branch 1 (white): 156+ of the white species.
     if(cap[S('W')]<156)none('W1',`Plant 156+ ${nm('W')}`,`Needs 156 flowers of ${nm('W')}. Your stock covers about ${cap[S('W')]}.`);
     else out.push({id:'W1',title:`Plant 156+ ${nm('W')}`,
-      why:`This sets the species and aims at a "???" bloom. The colour is then a random roll for ${name}. Keep every other colour at or under 100 so none of them takes over.`,
+      why:`This sets the species and aims at a "???" bloom. The color is then a random roll for ${name}. Keep every other color at or under 100 so none of them takes over.`,
       adj:[{key:'a',slot:S('W'),label:nm('W')}],
       init(){return{a:156};},
       build(v){const al={[S('W')]:v.a};let rest=300-v.a;
         rest=fillGreedy(al,rest,[O('W')]);
         const short=fillSpread(al,rest,[...nonw.map(O),...nonw.map(S)],100);
         return{alloc:al,short,extra:[{ok:v.a>=156,text:`${nm('W')} at least 156 (${v.a})`}]};}});
-    // Branch 2 (white): 156 of the species in mixed colours, none above 100, then white.
+    // Branch 2 (white): 156 of the species in mixed colors, none above 100, then white.
     const wc=colors.filter(c=>cap[S(c)]>0);
-    if(wc.length<1)none('W2',`Mixed-colour ${name} then white`,`Needs some ${name} petals.`);
-    else out.push({id:'W2',title:`Mixed-colour ${name}, then white`,
-      why:`No white ${name} needed. Plant 156 ${name} in several colours (under 100 of any one), then fill the rest with white petals of any species. Still a random colour roll, so expect several tries.`,
+    if(wc.length<1)none('W2',`Mixed-color ${name} then white`,`Needs some ${name} petals.`);
+    else out.push({id:'W2',title:`Mixed-color ${name}, then white`,
+      why:`No white ${name} needed. Plant 156 ${name} in several colors (under 100 of any one), then fill the rest with white petals of any species. Still a random color roll, so expect several tries.`,
       adj:wc.map(c=>({key:'c'+c,slot:S(c),label:nm(c)})),
       init(){const t=Math.max(156,300-cap[O('W')]),v={};wc.forEach(c=>v['c'+c]=0);let sum=0;
         while(sum<t){let b=null,bv=Infinity;
@@ -541,7 +541,7 @@ function scheduleVisits(items,eff){
   return {cap,visits,playSecs,waitSecs,elapsed:playSecs+waitSecs};
 }
 
-// ---- wiki icons (hosted by the Pikmin wiki; linked, not copied). Columns: White, Yellow, Red, Blue (empty = no such colour).
+// ---- wiki icons (hosted by the Pikmin wiki; linked, not copied). Columns: White, Yellow, Red, Blue (empty = no such color).
 const ICON_RAW={
   petals:`Pansy,f/ff,c/c9,c/cb,a/ab
 Rose,d/d4,2/25,a/a0,1/1c
@@ -660,7 +660,7 @@ function iconFile(kind,species,c){
   if(!species)return `${CNAME[c]}_${kind}_icon.png`;
   return `${CNAME[c]}_${ICON_ALIAS[species]||species.toLowerCase().replace(/ /g,'_')}_${kind}_icon.png`;
 }
-function iconUrl(kind,species,c){ // species = null for the plain colour icon
+function iconUrl(kind,species,c){ // species = null for the plain color icon
   const dir=species?ICON_DIR[kind][species+'|'+c]:ICON_GENERIC[kind][c];
   if(!dir)return '';
   const f=iconFile(kind,species,c);
@@ -727,7 +727,7 @@ function renderTarget(){
   if(!cols.includes(st.T))st.T=cols.includes('W')?'W':cols[0];
   $('colors').innerHTML=COLORS.map(c=>`<button class="chip" data-color="${c}" aria-pressed="${c===st.T}" ${cols.includes(c)?'':'disabled'}>${dot(c)}${CNAME[c]}</button>`).join('');
   const rows=[...cols].sort((a,b)=>sp.odds[b]-sp.odds[a]);
-  $('oddsBox').innerHTML=`<div class="lbl" style="margin-bottom:6px">Colour roll for ${esc(sp.name)} when no colour wins outright</div><div class="odds">`+
+  $('oddsBox').innerHTML=`<div class="lbl" style="margin-bottom:6px">Color roll for ${esc(sp.name)} when no color wins outright</div><div class="odds">`+
     rows.map(c=>`<span class="${c===st.T?'me':''}">${CNAME[c]}</span><span class="bar"><i class="${c}" style="width:${sp.odds[c]}%"></i></span><b class="${c===st.T?'me':''}">${fmt(sp.odds[c],1)}%</b>`).join('')+`</div>`+
     (cols.length===1?`<p class="muted" style="margin-top:8px">${esc(sp.name)} only comes in ${CNAME[cols[0]]}.</p>`:'');
 }
@@ -793,7 +793,7 @@ function recompute(){
     if(!p.usable&&p.usable!==undefined)continue;
     const key=p.id,cur=rt.vals[key];
     if(cur&&p.adj.every(a=>a.key in cur)&&evalPlan(p,cur,rt.ctx).ok){p.vals=cur;}
-    else{const v=findInit(p,rt.ctx);if(v){p.vals=v;rt.vals[key]=v;}else{p.usable=false;p.reason=`Your stock cannot satisfy this branch. You are probably short on petals of the colours it needs.`;}}
+    else{const v=findInit(p,rt.ctx);if(v){p.vals=v;rt.vals[key]=v;}else{p.usable=false;p.reason=`Your stock cannot satisfy this branch. You are probably short on petals of the colors it needs.`;}}
     if(p.usable===undefined)p.usable=true;
   }
   rt.plans=plans;
@@ -807,7 +807,7 @@ function recompute(){
 const cur=()=>rt.plans.find(p=>p.id===rt.planId);
 function renderPlan(shell){
   const body=$('planBody'),good=rt.plans.filter(p=>p.usable),ctx=rt.ctx;
-  if(ctx.single&&st.T!==ctx.colors[0]){body.innerHTML=`<div class="banner bad">${esc(st.species)} only comes in ${CNAME[ctx.colors[0]]}. Pick that colour.</div>`;return;}
+  if(ctx.single&&st.T!==ctx.colors[0]){body.innerHTML=`<div class="banner bad">${esc(st.species)} only comes in ${CNAME[ctx.colors[0]]}. Pick that color.</div>`;return;}
   if(!good.length){
     body.innerHTML=`<div class="banner bad"><b>No guaranteed way with this stock.</b><br>The chart has no branch that works. More petals can come from mushrooms, blooming Big Flowers with regular nectar, events and weekly challenges.</div>`+
       reasons();return;
@@ -904,7 +904,7 @@ function refreshPlan(){
       const w=whiteTries(sp.odds.W/100);
       more=`<div class="banner">White is never guaranteed. Each try is a roll at <b>${fmt(sp.odds.W,1)}%</b> for ${esc(sp.name)}: about ${fmt(w.avg,1)} tries on average, half the time within ${w.t50}, 9 times in 10 within ${w.t90}. Each try is a full 300 flowers.</div>`;
     }else{
-      more=`<div class="banner good">Colour is decided by your plan, so this should work about 95-97% of the time. The rest is a small chance of mutating into a different seasonal flower.</div>`;
+      more=`<div class="banner good">Color is decided by your plan, so this should work about 95-97% of the time. The rest is a small chance of mutating into a different seasonal flower.</div>`;
     }
   }
   if(M.tooFast)more+=`<div class="banner bad">Above about ${fmt(spd(16),0)} ${spdU()} the game may plant nothing. Slow down.</div>`;
@@ -925,13 +925,13 @@ function renderNotes(){
     <li><b>Mutation:</b> about 3% (Pikipedia) to 5% (Reddit) of blooms become another seasonal flower. Events can raise this.</li>
     <li><b>Community Day:</b> every Big Flower bloomed with regular nectar becomes the flower of the month. Do not plan a bloom then.</li>
     <li><b>Cherry Blossom in the Forecast:</b> the tip shows ??? for every plan, because Cherry Blossom is white only. The plan can still be fine.</li>
-    <li><b>White:</b> no plan can force white on a species with several colours.</li>
-    <li><b>Instant bloom:</b> 150 petals of one species blooms a Big Flower at once, but the colour is random and it burns far more petals than planting.</li>
+    <li><b>White:</b> no plan can force white on a species with several colors.</li>
+    <li><b>Instant bloom:</b> 150 petals of one species blooms a Big Flower at once, but the color is random and it burns far more petals than planting.</li>
   </ul></div></details>
   <details><summary>Where the rules come from</summary><div><ul class="tight">
     <li>Branches and 156 / 144 / 78-99 / 199 numbers: the Big Flower blooming flowchart on Pikipedia, checked against the Pikipedia Big Flower page and the Reddit flower spawning thread.</li>
-    <li>White counts as a colour in the 78-99 branch (Pikipedia). The in-game tip logic is also from Pikipedia.</li>
-    <li>Colour odds: Pikipedia’s experimental table.</li>
+    <li>White counts as a color in the 78-99 branch (Pikipedia). The in-game tip logic is also from Pikipedia.</li>
+    <li>Color odds: Pikipedia’s experimental table.</li>
     <li>Planting model: Pikipedia “Flower planting” (community data: 5 m / 16 ft cells, rectangle by squad size, seconds per petal) plus the 5 minute cooldown. Straight-pass counts agree with Reddit reports of about 100 flowers per pass at 40 Pikmin.</li>
     <li>Planting rules from the Pikmin wiki “Flower planting” page: the world is split into cells of about 5 by 5 m, a cell takes one flower, and it is closed to the same player for 5 minutes after. The rectangle size by squad size and the advice that east-west walking plants more come from the same page.</li>
     <li>The “about 200 spots in the circle” figure, the visit lengths and the lane layout are this planner’s own arithmetic (circle area divided by cell area, times your efficiency), not published numbers.</li>
@@ -939,8 +939,8 @@ function renderNotes(){
     <li>The Flower Planting Accelerator plants 2 flowers per cell and doubles petal use. It is not modelled, so with it a visit can plant about twice as much.</li>
     <li>Petals per nectar: 2 for a budded Pikmin, 1 for a leaf or flowered one (confirmed in the game).</li>
     <li>Not confirmed: the exact planting rate for your speed, and the 12-flower safety margin this planner adds.</li>
-    <li>One PurePots page says colour cannot be forced. That conflicts with the chart, Pikipedia and Reddit, so it is not used here.</li>
-    <li>Nectar and petal pictures are linked from the Pikmin wiki’s image host, not copied. If they cannot load, the colour dot shows instead.</li>
+    <li>One PurePots page says color cannot be forced. That conflicts with the chart, Pikipedia and Reddit, so it is not used here.</li>
+    <li>Nectar and petal pictures are linked from the Pikmin wiki’s image host, not copied. If they cannot load, the color dot shows instead.</li>
   </ul></div></details>`;
 }
 

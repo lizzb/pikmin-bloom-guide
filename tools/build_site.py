@@ -26,9 +26,9 @@ REPO_URL = 'https://github.com/lizzb/pikmin-bloom-guide'
 # (href, title, description)
 CARDS = [
     ('big-flower-helper/', 'Big Flower helper',
-     'Pick a flower and colour, enter your petals and nectar, and get a visit-by-visit planting guide.'),
+     'Pick a flower and color, enter your petals and nectar, and get a visit-by-visit planting guide.'),
     ('decor-checklist/', 'Decor checklist',
-     'Tick off every decor Pikmin you have, by place, colour and rarity. Your ticks stay in your own browser.'),
+     'Tick off every decor Pikmin you have, by place, color and rarity. Your ticks stay in your own browser.'),
     ('handbook/', 'Handbook (work in progress)',
      'Searchable free-to-play notes. Every claim is tagged confirmed, probable, unconfirmed or possibly outdated.'),
 ]

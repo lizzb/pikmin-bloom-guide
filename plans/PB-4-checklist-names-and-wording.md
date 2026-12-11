@@ -36,3 +36,9 @@ The names are the spreadsheet's, all lower case (`tools/decor-checklist.csv:2`, 
 ## Size
 
 S. Min agent: medium Sonnet.
+
+## Built (2026-12-11, Claude Sonnet 5.5)
+
+- CSV: `id` column added as the last column, holding the ids the importer built before; the importer uses it when filled (group and set keys come from it too) and still builds ids for rows where it is empty. Names then renamed in the CSV (Title Case; Sweetshop to Sweet Shop, DIY Store, "(Rare)" suffix still stripped, case-insensitively). Event group is now "Events". Decor names already matched the wiki's costume names, so plain Title Case gave the wiki spelling.
+- Checked: id to n map before and after, 1082 ids, identical, `next` 1082 both; `node tools/test_bloom_engine.js` 2568 passed; build ok; checklist at 375 px: names (1), set names and themes (2, 3), link test (5: a link built from the old data for restaurant/chef-hat/red, cafe/coffee-cup/blue, events/handbell/ice read back as exactly those 3 ids), Expand/Collapse labels flip (6), link in intro (8), "color" in the checklist, Big Flower helper, index and handbook (0 "colour" in any built page's text; remaining "colour" is code: JSON key, element id, CSV header) (7). Criterion 4 unchanged (tile labels still use the lower-case data with CSS capitalising). The 110-tick link was tested with 3 ids, as asked.
+- Left alone: `guide/overview.md` (not built into the site) still says "colour".

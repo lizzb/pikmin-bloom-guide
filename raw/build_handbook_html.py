@@ -566,7 +566,7 @@ def build(src_path):
         f"<div class=\"fig\"><b>{big}</b><span>{inline(cap)}</span></div>"
         for big, cap in [
             ("300 → 4,500", "Pikmin storage, default to shop maximum ✅H 🟡H"),
-            ("10", "petals for releasing a Pikmin, plain colour ✅L ✅W"),
+            ("10", "petals for releasing a Pikmin, plain color ✅L ✅W"),
             ("212", "friendship points to reach 4 hearts 🟡W"),
             ("5 × 5 m", "planting cell, no replanting for 5 minutes ✅W"),
             ("12 h", "postcard trip, whatever the distance ✅D ✅W"),

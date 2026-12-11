@@ -5,9 +5,10 @@
 The CSV is the list itself (one row per Pikmin); edit it, then run this. Event decor
 has its name in "place" and an empty "decor" column. It never holds anyone's ticks.
 
-Ids come from the names (location/set/colour), not the row order, so rows can be
-added or moved without losing anyone's saved ticks. Renaming a location, set or
-colour does change its id, and ticks saved under the old name stop showing.
+Each row's "id" column (location/set/colour, lower case) is what saved ticks and checklist
+links use, so names can be changed freely without losing anyone's ticks. Leave "id" empty
+on a new row and it is built from the names; copy it from the data file's ids only if you
+must keep one. Never edit a filled "id".
 
 Each Pikmin also has a permanent number "n", used by the "copy my checklist" link.
 Numbers already in the data file are kept, new Pikmin get the next ones, and a
@@ -45,17 +46,23 @@ def main():
     next_n = old.get('next', 0)
     groups, ids = {}, set()
     for row in rows:
-        loc, rare, name, special, colour, source, image = (
-            (row[k] or '').strip()
-            for k in ('place', 'rare', 'decor', 'theme', 'colour', 'dates', 'image'))
+        loc, rare, name, special, colour, source, image, fixed_id = (
+            (row.get(k) or '').strip()
+            for k in ('place', 'rare', 'decor', 'theme', 'colour', 'dates', 'image', 'id'))
         if not loc:
             continue
         # Place decor has a set name; event decor has only its own name in the place column.
         event = not name
         key = 'events' if event else slug(loc)
-        group = groups.setdefault(key, {'id': key, 'name': 'events' if event else loc, 'sets': {}})
         name = loc if event else name
-        s = group['sets'].setdefault(slug(name), {'name': re.sub(r' \(rare\)$', '', name), 'items': []})
+        set_key = slug(name)
+        if fixed_id:
+            parts = fixed_id.split('/')
+            if len(parts) != 3:
+                sys.exit(f'bad id: {fixed_id}')
+            key, set_key = parts[0], parts[1]
+        group = groups.setdefault(key, {'id': key, 'name': 'Events' if event else loc, 'sets': {}})
+        s = group['sets'].setdefault(set_key, {'name': re.sub(r' \(rare\)$', '', name, flags=re.I), 'items': []})
         if rare:
             s['rare'] = True
         if special:
@@ -64,8 +71,10 @@ def main():
             s['note'] = note_text(source)
         # "7" or "8" means that many Pikmin, one of each colour, not listed row by row yet.
         # No colour at all: one tick for the whole set.
+        if fixed_id and colour.isdigit():
+            sys.exit(f'a filled id needs one row per Pikmin: {fixed_id}')
         for c in COLOURS[:int(colour)] if colour.isdigit() else [colour]:
-            item = {'id': f'{key}/{slug(name)}/{slug(c) or "any"}', 'colour': c}
+            item = {'id': fixed_id or f'{key}/{set_key}/{slug(c) or "any"}', 'colour': c}
             if item['id'] in ids:
                 sys.exit(f'duplicate row: {item["id"]}')
             ids.add(item['id'])
