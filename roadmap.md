@@ -40,7 +40,7 @@ Filed: 2026-12-11
 
 #### PB-6 — Decor checklist: event categories as in the game, with how and when each was available — M / Conf:H
 
-Status: IMPLEMENTED / NOT VERIFIED (not checked yet: live Pages deploy and live page)
+Status: VERIFIED 2026-12-11 (375 px local, builder; live Pages deploy succeeded and the live checklist shows Wurst's "2026 Autumn Festival Event [Sep 2026]" line)
 Approval: PENDING
 Built by: Claude Opus 5.5, 2026-12-11. Event Pikmin regrouped into Pikipedia's 74 categories (Chess Piece "White"/"Black", Mahjong "Tile Set 1" to 4, Hanafuda "Card 1" onward, Playing Card suits, one category per Rosette) with each category's availability lines; new `tools/import_special_decor.py` fills the CSV's `available` column from the wiki page. Ids and permanent numbers unchanged. Mahjong Tile and Winter Sticker filled by hand. See the plan's Built section.
 Dependencies: PB-4
