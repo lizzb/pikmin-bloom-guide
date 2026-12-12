@@ -90,7 +90,7 @@ Where it goes: `tools/bloom-engine.js` (the rules are `check()`, the branches `m
 
 #### PB-10 — Notes page: overview.md shown on the site, editable from a phone — M / Conf:H
 
-Status: IMPLEMENTED / NOT VERIFIED (live deploy check pending; local 375 px and desktop checked 2026-12-12)
+Status: VERIFIED 2026-12-12 (375 px light and dark, desktop, live /overview/ 200 after Pages run on 38cb94a; builder; eyes-only look by owner welcome)
 Plan: plans/PB-10-notes-page.md
 Built by: Claude Sonnet 5.5, 2026-12-12
 Filed: 2026-12-12
