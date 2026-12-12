@@ -6,7 +6,7 @@ new work gets the next PB number here and a row there.
 
 #### PB-1 — Run queue: everything in this repo — S / Conf:H
 
-Status: QUEUE WAITING ON OWNER 2026-12-12 — C2, Q5, Q6
+Status: QUEUE OPEN 2026-12-12
 Approval: APPROVED 2026-12-11 (owner: "i think only 1 run queue is probably sufficient for this project")
 Min agent: n/a (each row runs at its pass's Min agent)
 Plan: plans/PB-1-run-queue.md
@@ -90,11 +90,14 @@ Where it goes: `tools/bloom-engine.js` (the rules are `check()`, the branches `m
 
 #### PB-10 — Notes page: overview.md shown on the site, editable from a phone — M / Conf:H
 
-Status: BACKLOG (waiting on Q5, Q6)
+Status: BACKLOG (approved to build by Q5, Q6, 2026-12-12)
 Filed: 2026-12-12
 Owner (2026-12-12): "while i am away from my computer, i want to be able to manually edit the content from overview.md
 and have it update and display live and formatted as a link off of my guide ... appropriate styling ... including
-collapsible sections." How it is built and how much of the file shows: see Q5 and Q6 in `plans/PB-1-run-queue.md`.
+collapsible sections."
+Q5 a (owner, 2026-12-12): built with the site — `tools/build_site.py` renders `guide/overview.md` to `/overview/`
+with a new small converter, because every other page is published that way and a deploy takes 20–35 s.
+Q6 b (owner, 2026-12-12): the whole file shows, the verbatim Discord #faq section (overview.md:233) included.
 Defaults chosen (any option): each `#` heading is a collapsible section, closed on first load, with its `##`–`#####`
 headings nested and collapsible inside; tables scroll in their own box; light and dark follow the phone; an
 "Edit on GitHub" link at the top opens `guide/overview.md` in GitHub's editor; a card on the index and the link row.
