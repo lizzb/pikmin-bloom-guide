@@ -2,7 +2,7 @@
 
 The one run queue for this project (owner, 2026-12-11). A sequencing pass, never built itself. Send `NEXT PB-1` (or just `NEXT`) to run the next ready row. This repo is public, so nothing private goes in here.
 
-Row 3.5 (PB-10 BUILD) is ready; owner check C2 (filed 2026-12-12) is still open. Send `NEXT PB-1`. New work: add rows and set the roadmap status back to QUEUE OPEN.
+No rows to run; waiting on owner checks C2 and C3 (filed 2026-12-12). New work: add rows and set the roadmap status back to QUEUE OPEN.
 
 ## Open items
 
@@ -12,6 +12,7 @@ Row 3.5 (PB-10 BUILD) is ready; owner check C2 (filed 2026-12-12) is still open.
 |---|------|------|--------|
 | C1 | PB-2 | On your phone, open the decor checklist, tap **Copy my checklist**, then paste into Notes. You should get a link ending in a long code after `#have=`. | done 2026-12-11 (owner: "that link worked, i was able to open it in my laptop browser ... and import the progress") |
 | C2 | PB-1 | At your next Big Flower, open the Big Flower helper, put the game's own flower estimate under **Calibrate with the game's own estimate**, then plant by the Schedule. Note whether the circle ran out of fresh ground when it said (about 2 min with 40 Pikmin at 5 km/h). |  |
+| C3 | PB-10 | On your phone, open the guide, tap the **Notes (overview)** card, then **Edit on GitHub**. Change one word in overview.md (e.g. a heading under "Seedlings"), commit it, wait about half a minute and reload the Notes page. The word should show the change, and the sections should open and close when tapped. | |
 
 ### Open questions
 
@@ -50,7 +51,7 @@ Planned 2026-12-11 from the owner's list; not built yet (owner: "PLAN all of the
 | 3.2 | PB-7 | VERIFY | 3.1 | skipped: builder-verified (plans/PB-7-planting-calculator.md, Built) |
 | 3.3 | PB-8 | BUILD | 3.2 | d37d2c9: VERIFIED by builder (runner re-ran 22 tests, live page 200) |
 | 3.4 | PB-8 | VERIFY | 3.3 | skipped: builder-verified (plans/PB-8-event-challenge-helper.md, Built) |
-| 3.5 | PB-10 | BUILD (as Q5, Q6 answer) | Q5, Q6 | running main 2026-12-12 12:42 |
+| 3.5 | PB-10 | BUILD (as Q5, Q6 answer) | Q5, Q6 | 38cb94a: VERIFIED by builder (runner re-checked live /overview/ 200, 86 sections, Discord part shown); C3 |
 
 ## Pass notes
 
