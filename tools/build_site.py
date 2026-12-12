@@ -9,6 +9,7 @@ Pages (all relative links, so the site works under /pikmin-bloom-guide/):
     /event-challenge/     tools/event-challenge.html + tools/event-challenge-days.js
     /decor-checklist/     tools/decor-checklist.html + tools/decor-checklist-data.json
     /handbook/            guide/handbook-skeleton.md via raw/build_handbook_html.py
+    /overview/            guide/overview.md via tools/build_overview_html.py
 
 To add a page: write its HTML or build step in main(), add a card to CARDS. Every
 page gets a link row to the index and the other cards at the top.
@@ -42,6 +43,8 @@ CARDS = [
      "This month's event stages and steps, your place in them saved, and the fewest days left with 3 mushroom tickets a day."),
     ('decor-checklist/', 'Decor checklist',
      'Tick off every decor Pikmin you have, by place, color and rarity. Your ticks stay in your own browser.'),
+    ('overview/', 'Notes (overview)',
+     'My running notes on the game, in collapsible sections. Edited on GitHub from a phone; the page rebuilds after each save.'),
     ('handbook/', 'Handbook (work in progress)',
      'Searchable free-to-play notes. Every claim is tagged confirmed, probable, unconfirmed or possibly outdated.'),
 ]
@@ -173,6 +176,19 @@ def main():
                     str(ROOT / 'guide/handbook-skeleton.md'), str(handbook)], check=True)
     write('handbook/index.html', as_document(handbook.read_text(encoding='utf-8'), 'handbook/'))
     handbook.unlink()
+
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import build_overview_html
+    try:
+        notes = build_overview_html.convert(
+            (ROOT / 'guide/overview.md').read_text(encoding='utf-8'), title='Pikmin Bloom notes',
+            updated=datetime.date.today().isoformat(),
+            edit_url=REPO_URL + '/edit/main/guide/overview.md')
+    except Exception as e:  # a bad note must never block the deploy of everything else
+        print(f'overview.md could not be rendered: {e!r}', file=sys.stderr)
+        notes = ('<style>body{font:16px system-ui;padding:16px}</style>'
+                 '<p>The notes page could not be built. <a href="%s/edit/main/guide/overview.md">Edit on GitHub</a></p>' % REPO_URL)
+    write('overview/index.html', as_document(notes, 'overview/'))
 
     write('.nojekyll', '')
 

@@ -90,7 +90,9 @@ Where it goes: `tools/bloom-engine.js` (the rules are `check()`, the branches `m
 
 #### PB-10 — Notes page: overview.md shown on the site, editable from a phone — M / Conf:H
 
-Status: BACKLOG (approved to build by Q5, Q6, 2026-12-12)
+Status: IMPLEMENTED / NOT VERIFIED (live deploy check pending; local 375 px and desktop checked 2026-12-12)
+Plan: plans/PB-10-notes-page.md
+Built by: Claude Sonnet 5.5, 2026-12-12
 Filed: 2026-12-12
 Owner (2026-12-12): "while i am away from my computer, i want to be able to manually edit the content from overview.md
 and have it update and display live and formatted as a link off of my guide ... appropriate styling ... including
