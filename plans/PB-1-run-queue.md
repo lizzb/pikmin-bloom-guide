@@ -2,6 +2,8 @@
 
 The one run queue for this project (owner, 2026-12-11). A sequencing pass, never built itself. Send `NEXT PB-1` (or just `NEXT`) to run the next ready row. This repo is public, so nothing private goes in here.
 
+Closed 2026-12-12; nothing open. New work: add rows and set the roadmap status back to QUEUE OPEN.
+
 ## Open items
 
 ### Owner checklist steps
@@ -45,8 +47,8 @@ Planned 2026-12-11 from the owner's list; not built yet (owner: "PLAN all of the
 |---|---|---|---|---|
 | 3.1 | PB-7 | BUILD | | b33857e: VERIFIED by builder (runner re-ran tests 2581 passed, one copy of engine/setup, live page 200) |
 | 3.2 | PB-7 | VERIFY | 3.1 | skipped: builder-verified (plans/PB-7-planting-calculator.md, Built) |
-| 3.3 | PB-8 | BUILD | 3.2 | running main 2026-12-12 07:28 |
-| 3.4 | PB-8 | VERIFY | 3.3 |  |
+| 3.3 | PB-8 | BUILD | 3.2 | d37d2c9: VERIFIED by builder (runner re-ran 22 tests, live page 200) |
+| 3.4 | PB-8 | VERIFY | 3.3 | skipped: builder-verified (plans/PB-8-event-challenge-helper.md, Built) |
 
 ## Pass notes
 
