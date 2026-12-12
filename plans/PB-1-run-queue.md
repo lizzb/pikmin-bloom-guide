@@ -2,7 +2,7 @@
 
 The one run queue for this project (owner, 2026-12-11). A sequencing pass, never built itself. Send `NEXT PB-1` (or just `NEXT`) to run the next ready row. This repo is public, so nothing private goes in here.
 
-Closed 2026-12-12; nothing open. New work: add rows and set the roadmap status back to QUEUE OPEN.
+No rows to run; waiting on owner check C2 (filed 2026-12-12). New work: add rows and set the roadmap status back to QUEUE OPEN.
 
 ## Open items
 
@@ -11,6 +11,7 @@ Closed 2026-12-12; nothing open. New work: add rows and set the roadmap status b
 | ID | Pass | Step | Status |
 |---|------|------|--------|
 | C1 | PB-2 | On your phone, open the decor checklist, tap **Copy my checklist**, then paste into Notes. You should get a link ending in a long code after `#have=`. | done 2026-12-11 (owner: "that link worked, i was able to open it in my laptop browser ... and import the progress") |
+| C2 | PB-1 | At your next Big Flower, open the Big Flower helper, put the game's own flower estimate under **Calibrate with the game's own estimate**, then plant by the Schedule. Note whether the circle ran out of fresh ground when it said (about 2 min with 40 Pikmin at 5 km/h). |  |
 
 ### Open questions
 
@@ -75,6 +76,8 @@ Planned 2026-12-11 from the owner's list; not built yet (owner: "PLAN all of the
 |---|---|---|---|---|
 | Q1 | PB-2 | How should ticks be saved without an account? a. this browser only; b. this browser, plus a "copy my checklist" link (recommended); c. automatic sync with a secret link | b. This browser, plus a "copy my checklist" link | 2026-12-11 |
 | Q2 | PB-3 | Is there an Ice Pikmin for the 4th Anniversary Snack? Offered: Your spreadsheet lists 8 colours for this set, Ice included. The wiki shows 7 and no Ice. Until you answer, the app keeps the Ice tick, without a picture. a) Remove Ice from the app and the spreadsheet rows **Pros:** matches the wiki; the Events total can reach 100%. **Cons:** if the wiki is missing it, you would have nowhere to tick it. b) Keep Ice, without a picture **Pros:** right if you have seen it in the game. **Cons:** if it does not exist, one Events tick can never be filled. Recommendation: a, because the 5th Anniversary Snack also has no Ice on the wiki. Answer: Facts checked: raw/wiki-gallery-event-rows.tsv:449 (the 4th anniversary snack Ice row, the only one with no picture); https://www.pikminwiki.com/Special_Decor_Pikmin, sections "4th Anniversary Snack" and "5th Anniversary Snack" (7 pictures each, read 2026-12-11) | b, and more: yes, there is an ice 4th anniversary, and an ice 5th anniversary | 2026-12-11 |
+| Q3 | PB-1 | Delete the old private Big Flower planner artifact (replaced by the live site; its last version is in git, de1cffd)? a. delete it (recommended); b. keep it | a. Delete it (owner: "ok all"). Deleted 2026-12-12 | 2026-12-12 |
+| Q4 | PB-1 | Make the Big Flower helper installable (manifest, service worker, icons)? a. not now, saved entries already persist without it (recommended); b. add them | a. Not now (owner: "ok all") | 2026-12-12 |
 
 ## History: owner actions done
 

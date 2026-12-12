@@ -6,7 +6,7 @@ new work gets the next PB number here and a row there.
 
 #### PB-1 — Run queue: everything in this repo — S / Conf:H
 
-Status: QUEUE CLOSED 2026-12-12 — nothing open
+Status: QUEUE WAITING ON OWNER 2026-12-12 — C2
 Approval: APPROVED 2026-12-11 (owner: "i think only 1 run queue is probably sufficient for this project")
 Min agent: n/a (each row runs at its pass's Min agent)
 Plan: plans/PB-1-run-queue.md
@@ -77,3 +77,13 @@ Dependencies: PB-7
 Min agent: medium Opus
 Plan: plans/PB-8-event-challenge-helper.md
 Filed: 2026-12-11
+
+#### PB-9 — Big Flower helper: full solver for the planting mix — M / Conf:M
+
+Status: BACKLOG
+Filed: 2026-12-12
+The helper follows the Pikipedia flowchart's branches in order, with sliders to fine-tune. The owner asked for that
+"for now/first, full solver later" (2026-11-10): a search over every mix the stock allows, not only the chart's branches.
+Where it goes: `tools/bloom-engine.js` (the rules are `check()`, the branches `makePlans()`); tests in
+`tools/test_bloom_engine.js`. Not designed and not approved to build.
+
