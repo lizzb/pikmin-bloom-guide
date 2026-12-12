@@ -6,7 +6,7 @@ new work gets the next PB number here and a row there.
 
 #### PB-1 — Run queue: everything in this repo — S / Conf:H
 
-Status: QUEUE WAITING ON OWNER 2026-12-12 — C2, C3
+Status: QUEUE OPEN
 Approval: APPROVED 2026-12-11 (owner: "i think only 1 run queue is probably sufficient for this project")
 Min agent: n/a (each row runs at its pass's Min agent)
 Plan: plans/PB-1-run-queue.md
@@ -105,3 +105,11 @@ headings nested and collapsible inside; tables scroll in their own box; light an
 "Edit on GitHub" link at the top opens `guide/overview.md` in GitHub's editor; a card on the index and the link row.
 Alternative: sections open by default.
 Min agent: medium Sonnet
+
+#### PB-11 — Event challenge helper: tap to pick your step, day column, three styles, laps to month end, rewards — L / Conf:H
+
+Status: BACKLOG
+Dependencies: PB-8
+Min agent: medium Opus
+Plan: plans/PB-11-event-challenge-redesign.md
+Filed: 2026-12-12

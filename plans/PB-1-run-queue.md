@@ -53,6 +53,16 @@ Planned 2026-12-11 from the owner's list; not built yet (owner: "PLAN all of the
 | 3.4 | PB-8 | VERIFY | 3.3 | skipped: builder-verified (plans/PB-8-event-challenge-helper.md, Built) |
 | 3.5 | PB-10 | BUILD (as Q5, Q6 answer) | Q5, Q6 | 38cb94a: VERIFIED by builder (runner re-checked live /overview/ 200, 86 sections, Discord part shown); C3 |
 
+### Phase 4: event challenge helper, round 2
+
+Owner's messages 2026-12-12 (day column, tap to pick, three styles, laps to month end; rewards per step and stage).
+
+| # | Pass | Action | Waits on | Done |
+|---|---|---|---|---|
+| 4.1 | PB-11 | BUILD (stage A) | | running main 2026-12-12 12:47 |
+| 4.2 | PB-11 | BUILD (stage B) | 4.1 |  |
+| 4.3 | PB-11 | VERIFY | 4.2 |  |
+
 ## Pass notes
 
 ### PB-2
