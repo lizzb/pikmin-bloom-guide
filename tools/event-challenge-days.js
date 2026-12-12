@@ -41,7 +41,8 @@ function minDays(steps,ticketsPerDay=3){
 // stages: array of stages, each an array of steps (as for minDays). fromStage, fromStep and fromLap
 // are 1-based: the step you are on now, not yet started. daysLeft counts today as day 1 (0 or less
 // = the event has ended). Mushrooms are the only limit; any other task fits in the day it opens.
-// Returns {daysLeft, mushrooms (tickets used), stepsDone, stagesDone: [{lap, stage, overall, day}],
+// Returns {daysLeft, mushrooms (tickets used), stepsDone, missionsDone (tasks in the steps done: one
+// reward wheel each), stagesDone: [{lap, stage, overall, day}],
 // fourths (stages finished whose overall number is a multiple of 4),
 // at: {lap, stage, step, overall, mushroomsDone, mushroomsNeed}: the step you are on when time runs
 // out, with how many of its mushrooms are done}. overall = (lap - 1) * stages + stage.
@@ -51,7 +52,7 @@ function furthest(stages,fromStage,fromStep,daysLeft,ticketsPerDay=3,fromLap=1){
   let lapM=0;
   for(const st of stages)for(const s of st)lapM+=stepMushrooms(s);
   if(!n||lapM===0)throw new Error('stages must hold at least one mushroom, or the loop never ends');
-  const res={daysLeft:Math.max(0,daysLeft|0),mushrooms:0,stepsDone:0,stagesDone:[],fourths:0,at:null};
+  const res={daysLeft:Math.max(0,daysLeft|0),mushrooms:0,stepsDone:0,missionsDone:0,stagesDone:[],fourths:0,at:null};
   let lap=fromLap,si=fromStage-1,ti=fromStep-1;
   const here=done=>{const m=stepMushrooms(stages[si][ti]);
     return {lap,stage:si+1,step:ti+1,overall:(lap-1)*n+si+1,mushroomsDone:done,mushroomsNeed:m};};
@@ -66,7 +67,7 @@ function furthest(stages,fromStage,fromStep,daysLeft,ticketsPerDay=3,fromLap=1){
       left-=use;need-=use;res.mushrooms+=use;
     }
     if(need>0){res.at=here(m-need);return res;}
-    res.stepsDone++;
+    res.stepsDone++;res.missionsDone+=stages[si][ti].length;
     if(++ti===stages[si].length){
       const overall=(lap-1)*n+si+1;
       res.stagesDone.push({lap,stage:si+1,overall,day});

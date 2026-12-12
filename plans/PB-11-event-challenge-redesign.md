@@ -30,9 +30,9 @@ After stage 4 the player goes back to stage 1 and starts again: Pikipedia, Event
 3. A style switch with four choices: the current one ("Event card") plus three new styles, each clearly different in layout and look, not only color. The choice is saved in the browser. All four keep the icons, work in light and dark mode, and fit at 375 px.
 4. A "Rest of the month" panel: from the chosen step today until the event's last day (31 Dec 2026, 23:59 local), how far you can get at most, given at most 3 mushroom tickets a day and stages looping 1 → 4 → 1. It shows: the furthest stage and step you can reach by the end date (counting laps, e.g. "lap 3, Stage 2, Step 3", and the overall stage number, e.g. "stage 10"), how many full stages you can complete (Gold Seedlings), how many stages that are multiples of 4 you can reach (the extra Premium Event Pass Gold Seedling), and the date each stage would finish at the fastest pace. Mushrooms are the only limit counted; the panel says so and notes that big planting steps can take longer than a day.
 5. A pure function for criterion 4 in `tools/event-challenge-days.js` (for example `furthest(steps, fromStage, fromStep, daysLeft, ticketsPerDay)`), with tests in `tools/test_event_challenge.js`: from Stage 1 Step 1 with 20 days left (12 to 31 Dec); with 1 day left; from Stage 4 Step 4; and one lap's day count (the four stages need 2 + 9 + 12 + 16 = 39 mushrooms).
-7. Rewards: each step shows its reward pool (the six items, with icons or short names; for a step with two or three missions, one pool per mission), marked "random, one of these". Each stage shows what every player gets for finishing it (Gold Seedling for the event decor and seasonal nectar), and the Premium Event Pass extras, marked "same for everyone" / "Premium pass". The pity rule shows once. Pools come from the wiki's general table (January 2025 onward), matched to December's missions by stage, step and mission order; where December's mission list differs from the table (count or kind), the page says the pool is the usual one and may differ, and the plan's Built section lists those steps. Pools are data at the top of the page next to the tasks. A source line links the wiki section. Rewards fit in the chosen style without crowding the task text (for example a tap-to-open line under each step).
-8. "Rest of the month" (criterion 4) also counts the rewards every player is sure to get by the end date: Gold Seedlings from stages finished, plus Premium extras shown separately.
-9. Today's date comes from the device clock; after the event's end date the panel says the event has ended.
+6. Rewards: each step shows its reward pool (the six items, with icons or short names; for a step with two or three missions, one pool per mission), marked "random, one of these". Each stage shows what every player gets for finishing it (Gold Seedling for the event decor and seasonal nectar), and the Premium Event Pass extras, marked "same for everyone" / "Premium pass". The pity rule shows once. Pools come from the wiki's general table (January 2025 onward), matched to December's missions by stage, step and mission order; where December's mission list differs from the table (count or kind), the page says the pool is the usual one and may differ, and the plan's Built section lists those steps. Pools are data at the top of the page next to the tasks. A source line links the wiki section. Rewards fit in the chosen style without crowding the task text (for example a tap-to-open line under each step).
+7. "Rest of the month" (criterion 4) also counts the rewards every player is sure to get by the end date: Gold Seedlings from stages finished, plus Premium extras shown separately.
+8. Today's date comes from the device clock; after the event's end date the panel says the event has ended.
 
 ## Defaults chosen
 
@@ -46,11 +46,11 @@ After stage 4 the player goes back to stage 1 and starts again: Pikipedia, Event
 
 ## Size
 
-L in one stage would be too big, so two stages: Stage A = criteria 1 to 6 and 9 (layout, tap to pick, styles, rest of the month); Stage B = criteria 7 and 8 (rewards). Min agent: medium Opus.
+L in one stage would be too big, so two stages: Stage A = criteria 1 to 5 and 8 (layout, tap to pick, styles, rest of the month); Stage B = criteria 6 and 7 (rewards). Min agent: medium Opus.
 
 ## Built, stage A
 
-2026-12-12, Claude Opus 5.5. Criteria 1 to 5 and 9 (the criteria list has no number 6). Rewards (7, 8) are stage B: each row has an empty line under the button (`.xtra`, which holds the planting links today) for the rewards line.
+2026-12-12, Claude Opus 5.5. Criteria 1 to 5 and 8 (numbered 9 until stage B closed the gap at 6). Rewards (6, 7) are stage B: each row has an empty line under the button (`.xtra`, which holds the planting links today) for the rewards line.
 
 - `tools/event-challenge-days.js`: `furthest(stages, fromStage, fromStep, daysLeft, ticketsPerDay = 3, fromLap = 1)` (same ticket rules as `minDays`, stages loop 1 → 4 → 1) and `daysLeftIn(todayISO, endISO)`.
 - `tools/test_event_challenge.js`: 38 tests (22 before), numbers worked by hand in the comments.
@@ -65,4 +65,19 @@ Defaults chosen:
 - In the day column, your stage counts from your step with today as day 1 and earlier steps say "done"; other stages count as if started fresh; alternative: count every later stage on from today.
 - `?today=YYYY-MM-DD` in the address overrides the device date, for checking the page on other dates; alternative: no override.
 - Before 1 Dec the panel counts from the first day of the event.
+
+## Built, stage B
+
+2026-12-12, Claude Opus 5.5. Criteria 6 and 7; the criteria were renumbered (old 7, 8, 9 are now 6, 7, 8).
+
+- `tools/event-challenge.html`: a `REWARDS` block under `EVENT` (five pools A to E and, per stage, step and mission, `[kind, count, pool]`, from Pikipedia's general table read 2026-12-12). Under each step a closed "Rewards: random, one of these" line opens to one pool per mission as chips (same prizes grouped, "×4"), with Pikipedia's icons from `pikmin.wiki.gallery` (addresses from one MediaWiki `action=parse` call). Under each stage a "same for everyone" line and the Premium Event Pass extras (Stage 4: also the chosen-color Gold Seedling at stages 4, 8, 12 …). The pity rule and the source link (Pikipedia, Event wheel rewards) sit once above the stages. Open reward lines stay open when you tap a step.
+- The page checks each step's pools against this month's tasks (number of missions, kind and count in order); where they differ the line says "usual pools; this month may differ" with a note inside. December 2026 matches the table at every step (all 31 missions, including the three-mission steps 3-4, 4-3 and 4-4, with wood sorrel as the Flower of the Month and primrose as the secondary flower), so no December step shows the note. Checked in the browser by changing a task count and removing a mission: the note showed on those two steps only.
+- Rest of the month: a "reward wheels" count (one per mission in the steps done; `missionsDone` added to `furthest()`, 3 new tests, 41 in all) and "Sure rewards by Dec 31": everyone's Gold Seedlings and nectar per stage finished, and the Premium extras separately.
+
+Steps whose pools differ from the wiki table this month: none.
+
+Defaults chosen:
+- Event currency is called "event currency" with a plain coin mark, since its name and icon change each month; alternative: name this month's currency in `EVENT`.
+- Nectar amounts are not given (no source found); alternative: add them when a source has them.
+- Rewards are closed by default; alternative: open.
 

@@ -77,6 +77,11 @@ r = furthest(DEC, 4, 4, 20);
 t('S4S4 20d: at lap 3, Stage 3, Step 3 (stage 11)', eq(r.at, { lap: 3, stage: 3, step: 3, overall: 11, mushroomsDone: 2, mushroomsNeed: 4 }), r);
 t('S4S4 20d: stages 4..10 on days 2,3,6,10,15,16,19', eq(r.stagesDone.map(s => s.overall), [4, 5, 6, 7, 8, 9, 10]) && eq(r.stagesDone.map(s => s.day), [2, 3, 6, 10, 15, 16, 19]), r);
 t('S4S4 20d: multiples of 4 = 2 (4 and 8), 27 steps', r.fourths === 2 && r.stepsDone === 27, r);
+// Reward wheels: one per mission (task) in the steps done. With S(), a step with mushrooms has 2 tasks
+// and one without has 1, so a lap is 5 + 7 + 7 + 8 = 27; lap 2's Stages 1, 2 and Stage 3 Steps 1-3 add 12 + 5.
+t('S1S1 20d: 44 missions (27 + 12 + 5)', furthest(DEC, 1, 1, 20).missionsDone === 44);
+t('S1S1 1d: 6 missions (Stage 1 = 5, Stage 2 Step 1 = 1)', furthest(DEC, 1, 1, 1).missionsDone === 6);
+t('0 days: no missions', furthest(DEC, 1, 1, 0).missionsDone === 0);
 // Already on lap 2: overall numbers move up by 4.
 r = furthest(DEC, 1, 1, 1, 3, 2);
 t('lap 2 S1S1 1d: stage 6 overall', r.at.overall === 6 && r.stagesDone[0].overall === 5, r);

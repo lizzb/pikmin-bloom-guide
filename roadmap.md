@@ -108,9 +108,9 @@ Min agent: medium Sonnet
 
 #### PB-11 — Event challenge helper: tap to pick your step, day column, three styles, laps to month end, rewards — L / Conf:H
 
-Status: IMPLEMENTED (NOT VERIFIED) — stage A of 2
+Status: IMPLEMENTED (NOT VERIFIED) — stages A and B built; local checks passed at 375 and 1280 px, light and dark, all four styles; the live Pages page is not yet checked
 Approval: PENDING
-Built by: Claude Opus 5.5, 2026-12-12 (stage A: criteria 1 to 5 and 9; rewards, criteria 7 and 8, are stage B). The pickers are gone: each step row is a button that marks where you are (saved in `eventChallenge.v1`, which now also keeps a lap number, set with − / +). Each stage has a slender day column at the right with the stage total at its foot. A saved "Style" switch offers Event card, Compact list, Checklist and Timeline. A "Rest of the month" panel shows the furthest lap, stage and step by 31 Dec, stages finished, multiples of 4 and the date each stage finishes, from `furthest()` in `tools/event-challenge-days.js` (16 new tests). See the plan's "Built, stage A" section.
+Built by: Claude Opus 5.5, 2026-12-12 (stage A: criteria 1 to 5 and 8; stage B: rewards, criteria 6 and 7; criteria renumbered, there was no 6). Stage B: under each step a tap-to-open "Rewards" line shows each mission's six-prize wheel (Pikipedia's usual pools, with its icons), each stage shows what everyone gets for finishing it and the Premium Event Pass extras, and the pity rule and source link appear once. December's 31 missions all match the wiki table. "Rest of the month" adds the reward wheels and the sure rewards by 31 Dec (everyone, and Premium separately). Stage A: The pickers are gone: each step row is a button that marks where you are (saved in `eventChallenge.v1`, which now also keeps a lap number, set with − / +). Each stage has a slender day column at the right with the stage total at its foot. A saved "Style" switch offers Event card, Compact list, Checklist and Timeline. A "Rest of the month" panel shows the furthest lap, stage and step by 31 Dec, stages finished, multiples of 4 and the date each stage finishes, from `furthest()` in `tools/event-challenge-days.js` (16 new tests). See the plan's "Built, stage A" section.
 Dependencies: PB-8
 Min agent: medium Opus
 Plan: plans/PB-11-event-challenge-redesign.md
