@@ -6,7 +6,7 @@ new work gets the next PB number here and a row there.
 
 #### PB-1 — Run queue: everything in this repo — S / Conf:H
 
-Status: QUEUE WAITING ON OWNER 2026-12-12 — C2
+Status: QUEUE WAITING ON OWNER 2026-12-12 — C2, Q5, Q6
 Approval: APPROVED 2026-12-11 (owner: "i think only 1 run queue is probably sufficient for this project")
 Min agent: n/a (each row runs at its pass's Min agent)
 Plan: plans/PB-1-run-queue.md
@@ -87,3 +87,16 @@ The helper follows the Pikipedia flowchart's branches in order, with sliders to 
 Where it goes: `tools/bloom-engine.js` (the rules are `check()`, the branches `makePlans()`); tests in
 `tools/test_bloom_engine.js`. Not designed and not approved to build.
 
+
+#### PB-10 — Notes page: overview.md shown on the site, editable from a phone — M / Conf:H
+
+Status: BACKLOG (waiting on Q5, Q6)
+Filed: 2026-12-12
+Owner (2026-12-12): "while i am away from my computer, i want to be able to manually edit the content from overview.md
+and have it update and display live and formatted as a link off of my guide ... appropriate styling ... including
+collapsible sections." How it is built and how much of the file shows: see Q5 and Q6 in `plans/PB-1-run-queue.md`.
+Defaults chosen (any option): each `#` heading is a collapsible section, closed on first load, with its `##`–`#####`
+headings nested and collapsible inside; tables scroll in their own box; light and dark follow the phone; an
+"Edit on GitHub" link at the top opens `guide/overview.md` in GitHub's editor; a card on the index and the link row.
+Alternative: sections open by default.
+Min agent: medium Sonnet
