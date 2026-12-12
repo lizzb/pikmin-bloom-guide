@@ -59,8 +59,8 @@ Owner's messages 2026-12-12 (day column, tap to pick, three styles, laps to mont
 
 | # | Pass | Action | Waits on | Done |
 |---|---|---|---|---|
-| 4.1 | PB-11 | BUILD (stage A) | | running main 2026-12-12 12:47 |
-| 4.2 | PB-11 | BUILD (stage B) | 4.1 |  |
+| 4.1 | PB-11 | BUILD (stage A) | | cb5ffac: stage A built, NOT VERIFIED until 4.3 (runner re-checked 38 tests and the 12 Dec numbers by hand) |
+| 4.2 | PB-11 | BUILD (stage B) | 4.1 | running main 2026-12-12 12:53 |
 | 4.3 | PB-11 | VERIFY | 4.2 |  |
 
 ## Pass notes
