@@ -35,3 +35,50 @@ function minDays(steps,ticketsPerDay=3){
   }
   return {total:steps.length?day:0,steps:out};
 }
+
+// Rest of the month: how far you can get at most before the event ends. Same ticket rules as
+// minDays, but stages loop: after the last stage the player starts again at stage 1 of the next lap.
+// stages: array of stages, each an array of steps (as for minDays). fromStage, fromStep and fromLap
+// are 1-based: the step you are on now, not yet started. daysLeft counts today as day 1 (0 or less
+// = the event has ended). Mushrooms are the only limit; any other task fits in the day it opens.
+// Returns {daysLeft, mushrooms (tickets used), stepsDone, stagesDone: [{lap, stage, overall, day}],
+// fourths (stages finished whose overall number is a multiple of 4),
+// at: {lap, stage, step, overall, mushroomsDone, mushroomsNeed}: the step you are on when time runs
+// out, with how many of its mushrooms are done}. overall = (lap - 1) * stages + stage.
+function furthest(stages,fromStage,fromStep,daysLeft,ticketsPerDay=3,fromLap=1){
+  if(!(ticketsPerDay>=1))throw new Error('ticketsPerDay must be at least 1');
+  const n=stages.length;
+  let lapM=0;
+  for(const st of stages)for(const s of st)lapM+=stepMushrooms(s);
+  if(!n||lapM===0)throw new Error('stages must hold at least one mushroom, or the loop never ends');
+  const res={daysLeft:Math.max(0,daysLeft|0),mushrooms:0,stepsDone:0,stagesDone:[],fourths:0,at:null};
+  let lap=fromLap,si=fromStage-1,ti=fromStep-1;
+  const here=done=>{const m=stepMushrooms(stages[si][ti]);
+    return {lap,stage:si+1,step:ti+1,overall:(lap-1)*n+si+1,mushroomsDone:done,mushroomsNeed:m};};
+  if(res.daysLeft<1){res.at=here(0);return res;}
+  let day=1,left=ticketsPerDay;
+  for(;;){
+    const m=stepMushrooms(stages[si][ti]);
+    let need=m;
+    while(need>0){
+      if(left===0){if(day===res.daysLeft)break;day++;left=ticketsPerDay;}
+      const use=Math.min(left,need);
+      left-=use;need-=use;res.mushrooms+=use;
+    }
+    if(need>0){res.at=here(m-need);return res;}
+    res.stepsDone++;
+    if(++ti===stages[si].length){
+      const overall=(lap-1)*n+si+1;
+      res.stagesDone.push({lap,stage:si+1,overall,day});
+      if(overall%4===0)res.fourths++;
+      ti=0;
+      if(++si===n){si=0;lap++;}
+    }
+  }
+}
+
+// Days from today to the last day, both counted (12 to 31 Dec = 20). Dates as 'YYYY-MM-DD'.
+function daysLeftIn(todayISO,endISO){
+  const d=s=>{const [y,m,dd]=s.split('-').map(Number);return Date.UTC(y,m-1,dd);};
+  return Math.max(0,Math.round((d(endISO)-d(todayISO))/864e5)+1);
+}

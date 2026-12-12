@@ -40,7 +40,7 @@ CARDS = [
     ('planting-calculator/', 'Planting calculator',
      'How many petals and how long a walk it takes to plant a number of flowers, for your squad, speed and efficiency.'),
     ('event-challenge/', 'Event challenge helper',
-     "This month's event stages and steps, your place in them saved, and the fewest days left with 3 mushroom tickets a day."),
+     "This month's event stages and steps: tap the one you are on to see the fewest days left and how far you can get by the month's end."),
     ('decor-checklist/', 'Decor checklist',
      'Tick off every decor Pikmin you have, by place, color and rarity. Your ticks stay in your own browser.'),
     ('overview/', 'Notes (overview)',

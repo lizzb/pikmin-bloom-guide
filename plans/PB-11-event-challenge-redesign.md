@@ -47,3 +47,22 @@ After stage 4 the player goes back to stage 1 and starts again: Pikipedia, Event
 ## Size
 
 L in one stage would be too big, so two stages: Stage A = criteria 1 to 6 and 9 (layout, tap to pick, styles, rest of the month); Stage B = criteria 7 and 8 (rewards). Min agent: medium Opus.
+
+## Built, stage A
+
+2026-12-12, Claude Opus 5.5. Criteria 1 to 5 and 9 (the criteria list has no number 6). Rewards (7, 8) are stage B: each row has an empty line under the button (`.xtra`, which holds the planting links today) for the rewards line.
+
+- `tools/event-challenge-days.js`: `furthest(stages, fromStage, fromStep, daysLeft, ticketsPerDay = 3, fromLap = 1)` (same ticket rules as `minDays`, stages loop 1 → 4 → 1) and `daysLeftIn(todayISO, endISO)`.
+- `tools/test_event_challenge.js`: 38 tests (22 before), numbers worked by hand in the comments.
+- `tools/event-challenge.html`: tap-to-pick rows (buttons with `aria-pressed`, focus kept after a tap), day column, four styles saved as `eventChallenge.style`, the Rest of the month panel.
+
+Rest of the month from Stage 1 Step 1 on 12 Dec (20 days, 60 tickets): by 31 Dec lap 2, Stage 3, Step 4 (stage 7), with 3 of its 5 mushrooms done; 6 stages finished (6 Gold Seedlings), 1 of them a multiple of 4 (stage 4); 27 steps done. Stages finish on 12 Dec (stage 1, today), 15 Dec (2), 19 Dec (3), 24 Dec (4), 25 Dec (5) and 28 Dec (6). One lap is 39 mushrooms, 13 days.
+
+Other checked cases: 1 day left from Stage 1 Step 1 reaches Stage 2 Step 2 (1 of 2 mushrooms); from Stage 4 Step 4 with 20 days, lap 3, Stage 3, Step 3 (stage 11), stages 4 to 10 finished, 2 multiples of 4.
+
+Defaults chosen:
+- A lap number (− / +, saved with the step, older saves read as lap 1) so the overall stage number and the multiples of 4 are right for players already past stage 4; alternative: always assume lap 1.
+- In the day column, your stage counts from your step with today as day 1 and earlier steps say "done"; other stages count as if started fresh; alternative: count every later stage on from today.
+- `?today=YYYY-MM-DD` in the address overrides the device date, for checking the page on other dates; alternative: no override.
+- Before 1 Dec the panel counts from the first day of the event.
+

@@ -108,7 +108,9 @@ Min agent: medium Sonnet
 
 #### PB-11 — Event challenge helper: tap to pick your step, day column, three styles, laps to month end, rewards — L / Conf:H
 
-Status: BACKLOG
+Status: IMPLEMENTED (NOT VERIFIED) — stage A of 2
+Approval: PENDING
+Built by: Claude Opus 5.5, 2026-12-12 (stage A: criteria 1 to 5 and 9; rewards, criteria 7 and 8, are stage B). The pickers are gone: each step row is a button that marks where you are (saved in `eventChallenge.v1`, which now also keeps a lap number, set with − / +). Each stage has a slender day column at the right with the stage total at its foot. A saved "Style" switch offers Event card, Compact list, Checklist and Timeline. A "Rest of the month" panel shows the furthest lap, stage and step by 31 Dec, stages finished, multiples of 4 and the date each stage finishes, from `furthest()` in `tools/event-challenge-days.js` (16 new tests). See the plan's "Built, stage A" section.
 Dependencies: PB-8
 Min agent: medium Opus
 Plan: plans/PB-11-event-challenge-redesign.md

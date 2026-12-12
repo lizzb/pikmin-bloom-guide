@@ -39,48 +39,141 @@ const EVENT={
 </script>
 <script src="event-challenge-days.js"></script>
 <style>
-/* Served at /event-challenge/. Loosely after the official event image: a stage card with a pink-to-red
-   ribbon, numbered step rows alternating pale yellow and white, a round colored icon per task. */
+/* Served at /event-challenge/. Four styles, picked with the "Style" switch and saved in the browser:
+   card (after the official event image: ribbon, alternating rows), compact (plain rows, thin dividers),
+   checklist (stage headings, a tick box per step) and timeline (a vertical line, stages as points).
+   Every style has the same markup: a stage section, a heading, rows that are buttons, and a slender day
+   column at the right (.dcell, drawn as a column by .row::after). Room under each row (.xtra) holds the
+   planting links now and the rewards line later. */
 :root{--bg:#F1F5F2;--surface:#FFFFFF;--ink:#15211B;--muted:#586861;--line:#D3DCD6;--accent:#1D7A53;
-  --rowA:#FFF7D6;--rowB:#FFFFFF;--now:#E4406A;color-scheme:light}
+  --rowA:#FFF7D6;--rowB:#FFFFFF;--col:#FDECF1;--now:#C8264F;--nowBg:#FFE3EA;color-scheme:light}
 @media (prefers-color-scheme: dark){:root{--bg:#0E1512;--surface:#17221D;--ink:#E6EFE9;--muted:#9BADA3;--line:#2A3A33;
-  --accent:#58D19A;--rowA:#2A2817;--rowB:#17221D;--now:#FF7A9C;color-scheme:dark}}
+  --accent:#58D19A;--rowA:#2A2817;--rowB:#17221D;--col:#2B1C22;--now:#FF7A9C;--nowBg:#3A1E28;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--accent)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:720px;margin:0 auto;padding:8px max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left))}
 h1{margin:8px 0 4px;font-size:28px;line-height:1.15}
 .sub{margin:0 0 16px;color:var(--muted)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px}
 .panel h2{margin:0 0 10px;font-size:18px}
-.pick{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
-.pick label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px}
-.pick select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.big{font-size:20px;font-weight:600;margin:12px 0 4px}
+.big{font-size:20px;font-weight:600;margin:8px 0 4px}
 .muted{color:var(--muted);font-size:14px}
 .note{font-size:14px;border-left:3px solid var(--now);padding:2px 0 2px 10px;margin:10px 0 0}
-.stage{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 14px}
-.ribbon{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;font-weight:700;text-align:center;padding:10px 4px;line-height:1.1}
-.ribbon span{font-size:12px;font-weight:600;opacity:.95}
-.ribbon b{font-size:26px}
-.s1 .ribbon{background:#F59AB5}.s2 .ribbon{background:#EE6F93}.s3 .ribbon{background:#E0476E}.s4 .ribbon{background:#C42A45}
-.steps{flex:1;margin:0;padding:0;list-style:none;min-width:0}
-.step{display:flex;gap:10px;padding:10px 12px;background:var(--rowA)}
-.step:nth-child(even){background:var(--rowB)}
-.step+.step{border-top:1px solid var(--line)}
-.num{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--muted);margin-top:2px}
-.tasks{flex:1;margin:0;padding:0;list-style:none;min-width:0}
+.lap{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;color:var(--muted)}
+.lap button{font:inherit;font-size:18px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.lap output{min-width:2ch;text-align:center;font-weight:700;color:var(--ink);font-size:16px}
+.styles{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;border:0;padding:0}
+.styles legend{font-size:13px;color:var(--muted);padding:0;margin:0 0 4px;float:left;width:100%}
+.styles label{position:relative;display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;cursor:pointer}
+.styles input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.styles label:has(input:checked){background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.styles label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.month dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0}
+.month dt{font-weight:700;text-align:right}
+.month dd{margin:0}
+.month table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+.month th,.month td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+.month td.n{font-variant-numeric:tabular-nums}
+
+/* Shared row parts */
+.steps{margin:0;padding:0;list-style:none;min-width:0}
+.row{position:relative;--dw:64px}
+.row::after{content:"";position:absolute;top:0;bottom:0;right:0;width:var(--dw);border-left:1px solid var(--line);pointer-events:none}
+.step{display:flex;align-items:flex-start;gap:10px;width:100%;margin:0;padding:10px 0 10px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.step:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.mark{flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--muted)}
+.tasks{flex:1;display:block;min-width:0}
 .task{display:flex;align-items:center;gap:8px;min-height:32px}
-.task small{display:block;font-size:13px;color:var(--muted)}
 .ico{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .ico svg{width:18px;height:18px;fill:#fff}
 .k-walk{background:#3BA55C}.k-grow{background:#F08A24}.k-expedition{background:#1FA5A0}.k-plant{background:#EC6FA0}.k-mushroom{background:#D9363E}
-.days{font-size:13px;font-weight:600;color:var(--now);margin-top:4px}
-.step.done{opacity:.45}
-.step.now{box-shadow:inset 4px 0 0 var(--now)}
-.step.now .num{color:var(--now)}
-.stage.done{opacity:.55}
-.stage .foot{padding:6px 12px;font-size:13px;color:var(--muted);background:var(--surface);border-top:1px solid var(--line)}
+.dcell{position:relative;z-index:1;flex:0 0 var(--dw);width:var(--dw);align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:600;line-height:1.2;color:var(--now);padding:0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.done .dcell{color:var(--muted);font-weight:400}
+.xtra{position:relative;z-index:1;padding:0 calc(var(--dw) + 10px) 8px 48px;font-size:13px;color:var(--muted)}
+.xtra:empty{display:none}
+.xtra a{display:inline-block;padding:2px 0}
+.row.done .mark,.row.done .tasks,.row.done .xtra{opacity:.45}
+.row.now .mark{color:var(--now)}
+.foot{position:relative;display:flex;align-items:stretch;font-size:13px;color:var(--muted);--dw:64px}
+.foot>span:first-child{flex:1;padding:6px 12px}
+.foot .dcell{color:var(--ink);font-weight:700;border-left:1px solid var(--line)}
+.stage.done .shead{opacity:.55}
+
+/* 1. Event card */
+.v-card .stage{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 14px}
+.v-card .shead{flex:0 0 58px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;font-weight:700;text-align:center;padding:10px 4px;line-height:1.1;font-size:inherit}
+.v-card .shead .sl{font-size:12px;font-weight:600}
+.v-card .shead b{font-size:26px}
+.s1 .shead{--sc:#E57396}.s2 .shead{--sc:#DB4F78}.s3 .shead{--sc:#C93A60}.s4 .shead{--sc:#A82139}
+.v-card .shead{background:var(--sc)}
+.v-card .sbody{flex:1;min-width:0}
+.v-card .row{background:var(--rowA)}
+.v-card .row:nth-child(even){background:var(--rowB)}
+.v-card .row+.row{border-top:1px solid var(--line)}
+.v-card .row::after{background:var(--col);z-index:0}
+.v-card .mark{width:26px;height:26px;border-radius:50%;border:2px solid currentColor;margin-top:2px}
+.v-card .row.now{box-shadow:inset 4px 0 0 var(--now)}
+.v-card .foot{border-top:1px solid var(--line)}
+.v-card .foot .dcell{background:var(--col)}
+
+/* 2. Compact list */
+.v-compact .stage{margin:0 0 18px}
+.v-compact .shead{display:flex;align-items:baseline;gap:6px;margin:0;padding:0 0 4px;border-bottom:2px solid var(--ink);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.v-compact .shead b{font-size:15px}
+.v-compact .row{--dw:60px;border-bottom:1px solid var(--line)}
+.v-compact .step{padding:6px 0 6px 2px;gap:8px}
+.v-compact .mark{width:22px;justify-content:flex-start;margin-top:3px}
+.v-compact .mark::after{content:"."}
+.v-compact .task{min-height:26px;font-size:15px}
+.v-compact .ico{flex-basis:20px;width:20px;height:20px}
+.v-compact .ico svg{width:13px;height:13px}
+.v-compact .dcell{justify-content:flex-end;padding-right:2px;font-weight:500}
+.v-compact .row::after{border-left:1px dotted var(--line)}
+.v-compact .xtra{padding-left:32px;padding-right:calc(var(--dw) + 6px)}
+.v-compact .row.now{background:var(--nowBg)}
+.v-compact .row.now .step{font-weight:600}
+.v-compact .foot{--dw:60px}
+.v-compact .foot>span:first-child{padding:4px 2px}
+.v-compact .foot .dcell{justify-content:flex-end;border-left:1px dotted var(--line)}
+
+/* 3. Checklist */
+.v-checklist .stage{margin:0 0 20px}
+.v-checklist .shead{margin:0 0 8px;font-size:22px;display:flex;gap:6px;align-items:baseline}
+.v-checklist .shead .sl{font-weight:400}
+.v-checklist .steps{display:flex;flex-direction:column;gap:6px}
+.v-checklist .row{--dw:78px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.v-checklist .row::after{border-left:1px solid var(--line)}
+.v-checklist .mark{width:26px;height:26px;border-radius:6px;border:2px solid var(--line);margin-top:2px;color:transparent;font-size:0}
+.v-checklist .row.done .mark{background:var(--accent);border-color:var(--accent)}
+.v-checklist .row.done .mark::before{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.v-checklist .row.now{border:2px solid var(--now)}
+.v-checklist .row.now .mark{border-color:var(--now);background:var(--nowBg)}
+.v-checklist .dcell span{display:inline-block;padding:3px 7px;border-radius:999px;background:var(--nowBg)}
+.v-checklist .row.done .dcell span{background:none}
+.v-checklist .foot{--dw:78px;margin-top:4px}
+.v-checklist .foot>span:first-child{padding:4px 2px}
+.v-checklist .foot .dcell{border-left:0}
+
+/* 4. Timeline */
+.v-timeline .stage{position:relative;padding-left:46px;margin:0}
+.v-timeline .stage::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:3px;background:var(--line)}
+.v-timeline .stage:last-child::before{bottom:24px}
+.v-timeline .shead{position:relative;margin:0;padding:8px 0;font-size:18px;display:flex;gap:6px;align-items:center}
+.v-timeline .shead b{position:absolute;left:-46px;width:38px;height:38px;border-radius:50%;background:var(--sc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;border:3px solid var(--bg)}
+.v-timeline .row{--dw:68px;border-radius:10px}
+.v-timeline .row::after{border-left:1px dashed var(--line)}
+.v-timeline .step{padding-left:4px}
+.v-timeline .mark{position:absolute;left:-36px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--surface);border:2px solid var(--muted);font-size:11px}
+.v-timeline .row.done .mark{background:var(--muted);color:var(--bg)}
+.v-timeline .row.now{background:var(--nowBg)}
+.v-timeline .row.now .mark{background:var(--now);border-color:var(--now);color:#fff;opacity:1}
+.v-timeline .xtra{padding-left:4px}
+.v-timeline .dcell{justify-content:flex-end;padding-right:8px;font-style:italic}
+.v-timeline .foot{--dw:68px;padding-bottom:14px}
+.v-timeline .foot>span:first-child{padding:2px 4px}
+.v-timeline .foot .dcell{border-left:0;justify-content:flex-end;padding-right:8px}
 </style>
 
 <main class="wrap">
@@ -89,18 +182,22 @@ h1{margin:8px 0 4px;font-size:28px;line-height:1.15}
 
   <section class="panel" aria-labelledby="h-where">
     <h2 id="h-where">Where are you?</h2>
-    <div class="pick">
-      <label>Stage <select id="stage"></select></label>
-      <label>Step <select id="step"></select></label>
-    </div>
+    <p class="muted">Tap the step you are on in the list below.</p>
     <div id="summary" aria-live="polite"></div>
+    <div class="lap"><span id="lapL">Lap</span><button type="button" id="lapDown" aria-label="Lap down">−</button><output id="lapV" aria-labelledby="lapL"></output><button type="button" id="lapUp" aria-label="Lap up">+</button><span id="lapHint"></span></div>
   </section>
 
+  <section class="panel month" aria-labelledby="h-month">
+    <h2 id="h-month">Rest of the month</h2>
+    <div id="month" aria-live="polite"></div>
+  </section>
+
+  <fieldset class="styles" id="styles"><legend>Style</legend></fieldset>
   <div id="stages"></div>
 
   <section class="panel" aria-labelledby="h-notes">
     <h2 id="h-notes">Notes</h2>
-    <p class="muted">Fewest days assumes you start your step fresh today with 3 mushroom tickets, use one ticket per mushroom and at most 3 a day (unused tickets do not carry over), and finish every other task the day its step opens. Tickets left after a step's mushrooms go to the next step's mushrooms the same day.</p>
+    <p class="muted">The day column counts the fewest days: for your stage, from your step with today as day 1; for other stages, as if you started that stage fresh. It assumes 3 mushroom tickets a day, one per mushroom (unused tickets do not carry over), and every other task finished the day its step opens. Tickets left after a step's mushrooms go to the next step's mushrooms the same day.</p>
     <p class="muted">Big planting tasks can take longer than a day: tap a flower count to see the petals and walking time in the <a href="../planting-calculator/">planting calculator</a>.</p>
     <p class="muted" id="later"></p>
   </section>
@@ -109,8 +206,9 @@ h1{margin:8px 0 4px;font-size:28px;line-height:1.15}
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const KEY='eventChallenge.v1';
+const KEY='eventChallenge.v1',STYLE_KEY='eventChallenge.style';
 const NSTAGE=EVENT.stages.length;
+const STYLES=[['card','Event card'],['compact','Compact list'],['checklist','Checklist'],['timeline','Timeline']];
 
 // Small white glyphs on a colored circle (24x24 viewBox).
 const ICON={
@@ -136,65 +234,109 @@ function taskText(t){
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const dayText=(a,b)=>a===b?`day ${a}`:`days ${a}–${b}`;
 
-// Saved choice: {event, stage, step} (1-based). A different event name starts fresh.
-let pos={stage:1,step:1};
+// Saved choice: {event, stage, step, lap} (1-based; lap added by PB-11, older saves mean lap 1).
+// A different event name starts fresh.
+let pos={stage:1,step:1,lap:1};
 try{
   const s=JSON.parse(localStorage.getItem(KEY)||'null');
-  if(s&&s.event===EVENT.name&&s.stage>=1&&s.stage<=NSTAGE&&s.step>=1&&s.step<=EVENT.stages[s.stage-1].length)pos={stage:s.stage,step:s.step};
+  if(s&&s.event===EVENT.name&&s.stage>=1&&s.stage<=NSTAGE&&s.step>=1&&s.step<=EVENT.stages[s.stage-1].length)
+    pos={stage:s.stage,step:s.step,lap:Number.isInteger(s.lap)&&s.lap>=1&&s.lap<=99?s.lap:1};
 }catch(e){}
+let style='card';
+try{const v=localStorage.getItem(STYLE_KEY);if(STYLES.some(s=>s[0]===v))style=v;}catch(e){}
 let saveOk=true;
 function save(){
-  try{localStorage.setItem(KEY,JSON.stringify({event:EVENT.name,stage:pos.stage,step:pos.step}));saveOk=true;}catch(e){saveOk=false;}
+  try{localStorage.setItem(KEY,JSON.stringify({event:EVENT.name,stage:pos.stage,step:pos.step,lap:pos.lap}));saveOk=true;}catch(e){saveOk=false;}
 }
 
+// Today from the device clock; ?today=YYYY-MM-DD overrides it (for checking the page on other dates).
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let todayISO=iso(new Date());
+const q=new URLSearchParams(location.search).get('today');
+if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q))todayISO=q;
+const notStarted=todayISO<EVENT.start;
+const baseISO=notStarted?EVENT.start:todayISO;   // day 1
+const daysLeft=daysLeftIn(baseISO,EVENT.end);
+const dayDate=n=>{const [y,m,d]=baseISO.split('-').map(Number);return new Date(y,m-1,d+n-1,12);};
 const dateFmt=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric'});
-const todayPlus=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d;};
-const endDate=new Date(EVENT.end+'T23:59:59');
 const fmtDate=s=>new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(new Date(s+'T12:00:00'));
-$('sub').innerHTML=`${esc(EVENT.name)}, ${fmtDate(EVENT.start)} to ${fmtDate(EVENT.end)} ${EVENT.end.slice(0,4)}. Pick your stage and step to see the fewest days left. <a href="${esc(EVENT.source)}">Official news</a>.`;
-$('later').innerHTML=`The official news says some rewards come at the 4th stage and later stages that are multiples of 4 (8, 12, 16 and so on). This page covers stages 1 to ${NSTAGE} only; tasks for later stages are not listed.`;
+$('sub').innerHTML=`${esc(EVENT.name)}, ${fmtDate(EVENT.start)} to ${fmtDate(EVENT.end)} ${EVENT.end.slice(0,4)}. Tap your step to see the fewest days left and how far you can get this month. <a href="${esc(EVENT.source)}">Official news</a>.`;
+$('later').innerHTML=`After stage ${NSTAGE} you start again at stage 1 (the next lap), and the official news counts the stages on: stage ${NSTAGE+1}, ${NSTAGE+2} and so on. Pikipedia, <a href="https://www.pikminwiki.com/Event/Event_Challenges">Event Challenges</a>: "Upon completing the fourth stage, the player will reset to the first stage and restart the process."`;
 
-function fillSelects(){
-  $('stage').innerHTML=EVENT.stages.map((_,i)=>`<option value="${i+1}"${i+1===pos.stage?' selected':''}>Stage ${i+1}</option>`).join('');
-  $('step').innerHTML=EVENT.stages[pos.stage-1].map((_,i)=>`<option value="${i+1}"${i+1===pos.step?' selected':''}>Step ${i+1}</option>`).join('');
+$('styles').insertAdjacentHTML('beforeend',STYLES.map(([v,l])=>`<label><input type="radio" name="style" value="${v}"${v===style?' checked':''}>${l}</label>`).join(''));
+$('styles').addEventListener('change',e=>{style=e.target.value;try{localStorage.setItem(STYLE_KEY,style);}catch(_){}render();});
+
+const stageN=(lap,stage)=>(lap-1)*NSTAGE+stage;
+
+function renderMonth(){
+  if(daysLeft<1){
+    $('month').innerHTML=`<p class="big">The event has ended</p><p class="muted">${esc(EVENT.name)} ended on ${fmtDate(EVENT.end)} ${EVENT.end.slice(0,4)}.</p>`;
+    return;
+  }
+  const f=furthest(EVENT.stages,pos.stage,pos.step,daysLeft,3,pos.lap);
+  const a=f.at,endTxt=fmtDate(EVENT.end);
+  const fourList=f.stagesDone.filter(s=>s.overall%4===0).map(s=>s.overall);
+  let h=notStarted?`<p class="note">The event starts on ${fmtDate(EVENT.start)}; counted from that day.</p>`:'';
+  h+=`<p class="big">By ${endTxt}: lap ${a.lap}, Stage ${a.stage}, Step ${a.step} (stage ${a.overall})</p>
+    <p class="muted">At the fastest, with ${a.mushroomsDone} of its ${plural(a.mushroomsNeed,'mushroom')} done. ${plural(daysLeft,'day')} left counting ${notStarted?'the first day':'today'}: at most ${daysLeft*3} mushroom tickets.</p>
+    <dl><dt>${f.stagesDone.length}</dt><dd>${f.stagesDone.length===1?'stage':'stages'} you can finish (a Gold Seedling each)</dd>
+    <dt>${f.fourths}</dt><dd>of them a multiple of 4${fourList.length?' (stage '+fourList.join(', ')+')':''}: the extra Gold Seedling with the Premium Event Pass</dd>
+    <dt>${f.stepsDone}</dt><dd>${f.stepsDone===1?'step':'steps'} done</dd></dl>`;
+  if(f.stagesDone.length)h+=`<table><caption class="vh">Date each stage would finish at the fastest pace</caption><thead><tr><th scope="col">Stage</th><th scope="col">Lap, stage</th><th scope="col">Done on</th></tr></thead><tbody>${
+    f.stagesDone.map(s=>`<tr><td class="n">${s.overall}</td><td>lap ${s.lap}, Stage ${s.stage}</td><td>${s.day===1&&!notStarted?'today':dateFmt.format(dayDate(s.day))}</td></tr>`).join('')}</tbody></table>`;
+  h+=`<p class="muted">Mushrooms are the only limit counted here (3 tickets a day, starting with a full day today). Big planting steps can take longer than a day, so the real pace can be slower.</p>`;
+  $('month').innerHTML=h;
 }
 
 function render(){
-  fillSelects();
   const rest=EVENT.stages[pos.stage-1].slice(pos.step-1);
   const r=minDays(rest);
-  const doneBy=todayPlus(r.total-1);
-  let sum=`<p class="big">Rest of Stage ${pos.stage}: at least ${plural(r.total,'day')}</p>
-    <p class="muted">From step ${pos.step} starting today, done ${r.total===1?'today':'on '+dateFmt.format(doneBy)} at the earliest (${plural(rest.reduce((a,s)=>a+s.filter(t=>t.kind==='mushroom').reduce((b,t)=>b+t.count,0),0),'mushroom')} to destroy).</p>`;
-  if(doneBy>endDate)sum+=`<p class="note">That is after the event ends on ${fmtDate(EVENT.end)}.</p>`;
-  if(!saveOk)sum+=`<p class="muted">Saving is switched off in this browser, so your stage will be lost when you close the page.</p>`;
+  let sum=`<p class="big">Stage ${pos.stage}, Step ${pos.step}${pos.lap>1?` (lap ${pos.lap}, stage ${stageN(pos.lap,pos.stage)})`:''}</p>`;
+  if(daysLeft>=1){
+    const doneBy=dayDate(r.total);
+    sum+=`<p class="muted">Rest of Stage ${pos.stage}: at least ${plural(r.total,'day')}, done ${r.total===1&&!notStarted?'today':'on '+dateFmt.format(doneBy)} at the earliest (${plural(rest.reduce((a,s)=>a+s.filter(t=>t.kind==='mushroom').reduce((b,t)=>b+t.count,0),0),'mushroom')} to destroy).</p>`;
+    if(r.total>daysLeft)sum+=`<p class="note">That is after the event ends on ${fmtDate(EVENT.end)}.</p>`;
+  }
+  if(!saveOk)sum+=`<p class="muted">Saving is switched off in this browser, so your step will be lost when you close the page.</p>`;
   $('summary').innerHTML=sum;
+  $('lapV').textContent=pos.lap;
+  $('lapDown').disabled=pos.lap<=1;
+  $('lapHint').textContent=`stages ${stageN(pos.lap,1)} to ${stageN(pos.lap,NSTAGE)}`;
+  renderMonth();
 
-  $('stages').innerHTML=EVENT.stages.map((steps,si)=>{
-    const sn=si+1,whole=minDays(steps);
+  const box=$('stages');
+  box.className='v-'+style;
+  box.innerHTML=EVENT.stages.map((steps,si)=>{
+    const sn=si+1,cur=sn===pos.stage,whole=minDays(steps);
     const rows=steps.map((tasks,ti)=>{
       const tn=ti+1;
-      const done=sn<pos.stage||(sn===pos.stage&&tn<pos.step),now=sn===pos.stage&&tn===pos.step;
-      let days='';
-      if(sn===pos.stage&&tn>=pos.step){
-        const d=r.steps[tn-pos.step];
-        days=`<div class="days">${d.start===d.end?`Day ${d.end}`:`Days ${d.start}–${d.end}`} · adds ${plural(d.adds,'day')}</div>`;
-      }
-      const items=tasks.map(t=>{
-        let extra='';
-        if(t.kind==='plant')extra=`<small><a href="../planting-calculator/?flowers=${t.count}">Petals and walking time for ${t.count} flowers</a> (big plantings can take longer than a day)</small>`;
-        return `<li class="task"><span class="ico k-${t.kind}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[t.kind]||''}</svg></span><span>${esc(taskText(t))}${extra}</span></li>`;
-      }).join('');
-      return `<li class="step${done?' done':''}${now?' now':''}"${now?' aria-current="step"':''}><span class="num" aria-label="Step ${tn}">${tn}</span><div style="flex:1;min-width:0"><ul class="tasks">${items}</ul>${days}</div></li>`;
+      const done=sn<pos.stage||(cur&&tn<pos.step),now=cur&&tn===pos.step;
+      let d;
+      if(cur&&tn<pos.step)d='done';
+      else if(cur){const x=r.steps[tn-pos.step];d=dayText(x.start,x.end);}
+      else{const x=whole.steps[ti];d=dayText(x.start,x.end);}
+      const items=tasks.map(t=>`<span class="task"><span class="ico k-${t.kind}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[t.kind]||''}</svg></span><span>${esc(taskText(t))}</span></span>`).join('');
+      const links=tasks.filter(t=>t.kind==='plant').map(t=>`<a href="../planting-calculator/?flowers=${t.count}">Petals and walking time for ${t.count} flowers</a>`).join('<br>');
+      // Stage B (rewards) adds its per-step line to .xtra here.
+      return `<li class="row${done?' done':''}${now?' now':''}"><button type="button" class="step" data-s="${sn}" data-t="${tn}" aria-pressed="${now}"><span class="mark"><span class="vh">Stage ${sn}, step </span>${tn}</span><span class="tasks">${items}</span><span class="dcell"><span>${d}</span></span></button><div class="xtra">${links}</div></li>`;
     }).join('');
-    const foot=`<div class="foot">Whole stage from step 1: at least ${plural(whole.total,'day')}</div>`;
-    return `<section class="stage s${Math.min(sn,4)}${sn<pos.stage?' done':''}" aria-label="Stage ${sn}"><div class="ribbon"><span>Stage</span><b>${sn}</b></div><div style="flex:1;min-width:0"><ol class="steps">${rows}</ol>${foot}</div></section>`;
+    const total=cur&&pos.step>1?r.total:whole.total;
+    const foot=`<div class="foot"><span>${cur&&pos.step>1?`Rest of the stage from step ${pos.step}`:'Whole stage from step 1'}, at least</span><span class="dcell">${plural(total,'day')}</span></div>`;
+    return `<section class="stage s${Math.min(sn,4)}${sn<pos.stage?' done':''}" aria-labelledby="st-${sn}"><h2 class="shead" id="st-${sn}"><span class="sl">Stage</span> <b>${sn}</b></h2><div class="sbody"><ol class="steps">${rows}</ol>${foot}</div></section>`;
   }).join('');
 }
 
-$('stage').addEventListener('change',e=>{pos={stage:+e.target.value,step:1};save();render();});
-$('step').addEventListener('change',e=>{pos.step=+e.target.value;save();render();});
+$('stages').addEventListener('click',e=>{
+  const b=e.target.closest('button.step');
+  if(!b)return;
+  pos.stage=+b.dataset.s;pos.step=+b.dataset.t;save();render();
+  const again=$('stages').querySelector(`button.step[data-s="${pos.stage}"][data-t="${pos.step}"]`);
+  if(again)again.focus();
+});
+$('lapDown').addEventListener('click',()=>{if(pos.lap>1){pos.lap--;save();render();}});
+$('lapUp').addEventListener('click',()=>{if(pos.lap<99){pos.lap++;save();render();}});
 render();
 })();
 </script>
