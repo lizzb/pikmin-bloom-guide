@@ -70,7 +70,7 @@ Filed: 2026-12-11
 
 #### PB-8 — Event challenge helper: this month's stages, your stage saved, fewest days left — M / Conf:H
 
-Status: IMPLEMENTED / NOT VERIFIED (not checked: Pages deploy and live page)
+Status: VERIFIED 2026-12-12 (375 px and 1280 px, light and dark, local, builder; Pages deploy of d37d2c9 succeeded with 2581 + 22 tests and the live page shows 16 steps, 31 icons and stage days 1, 3, 4, 6)
 Approval: PENDING
 Built by: Claude Opus 5.5, 2026-12-12. New page `/event-challenge/` (`tools/event-challenge.html`, card on the index and in every link row) lists the December 2026 Holiday Event's 16 steps as data at the top of the page, as stage cards with a pink-to-red ribbon, alternating rows and a round colored icon per task. The stage and step picker is saved in `eventChallenge.v1` with the event name. `minDays` lives in `tools/event-challenge-days.js` (inlined at build), tested by `node tools/test_event_challenge.js`, which the deploy now runs; the page shows each step's days and the rest of the stage, and flower tasks link to the planting calculator with the count filled in. See the plan's Built section.
 Dependencies: PB-7
