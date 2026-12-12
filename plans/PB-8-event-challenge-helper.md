@@ -62,3 +62,22 @@ The owner's pasted table (this plan, above) against the official image `https://
 ## Size
 
 M. Min agent: medium Opus.
+
+## Built
+
+2026-12-12, Claude Opus 5.5.
+
+- Page `tools/event-challenge.html`, served at `/event-challenge/`; `EVENT` (name, dates, source, `stages`) is the first script on the page. Index card and link row from `tools/build_site.py`.
+- `minDays(steps, ticketsPerDay = 3)` in `tools/event-challenge-days.js`, inlined by the build like `tools/bloom-engine.js`. It spends every ticket as early as possible (greedy), which is the true minimum under the rules above. It returns, per step, the day it opens, the day it is done and the days it adds (end minus the previous step's end; the adds sum to the total).
+- Tests: `node tools/test_event_challenge.js` (22 checks), run by `.github/workflows/pages.yml` before the build.
+- Fewest days for each whole stage from step 1, today as day 1 with 3 tickets:
+
+| Stage | Mushrooms per step | Step done on day | Days |
+|---|---|---|---|
+| 1 | 0, 0, 0, 2 | 1, 1, 1, 1 | 1 |
+| 2 | 0, 2, 3, 4 | 1, 1, 2, 3 | 3 |
+| 3 | 0, 3, 4, 5 | 1, 1, 3, 4 | 4 |
+| 4 | 3, 4, 4, 5 | 1, 3, 4, 6 | 6 |
+
+- Defaults built as listed above. Also: the chosen step counts as not started (no partial progress inside a step); earlier stages and steps fade; a "done by" date shows, with a warning if it falls after 31 Dec. Task counts show as in the table (1000, not 1,000).
+- Regression test: none, because this is a new feature, not a fix.

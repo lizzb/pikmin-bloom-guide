@@ -1,0 +1,200 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Event challenge helper</title>
+<script>
+// This month's event. Next month: edit this block only. Tasks have a kind (walk, grow, expedition,
+// plant, mushroom) and a count; plant tasks may name a flower (singular) and a color.
+// Source: https://pikminbloom.com/en/news/dec26-holidayevent (tasks as in the official image).
+const EVENT={
+  name:'2026 Holiday Event',
+  start:'2026-12-01',end:'2026-12-31',
+  source:'https://pikminbloom.com/en/news/dec26-holidayevent',
+  stages:[
+    [ // Stage 1
+      [{kind:'walk',count:1000}],
+      [{kind:'grow',count:2}],
+      [{kind:'expedition',count:2}],
+      [{kind:'plant',count:1000},{kind:'mushroom',count:2}],
+    ],
+    [ // Stage 2
+      [{kind:'walk',count:2000}],
+      [{kind:'plant',count:1000},{kind:'mushroom',count:2}],
+      [{kind:'grow',count:3},{kind:'mushroom',count:3}],
+      [{kind:'plant',count:500,flower:'wood sorrel'},{kind:'mushroom',count:4}],
+    ],
+    [ // Stage 3
+      [{kind:'walk',count:2000},{kind:'expedition',count:2}],
+      [{kind:'plant',count:1500,color:'white',flower:'primrose'},{kind:'mushroom',count:3}],
+      [{kind:'plant',count:1500,color:'red',flower:'primrose'},{kind:'mushroom',count:4}],
+      [{kind:'plant',count:1500,color:'yellow',flower:'primrose'},{kind:'plant',count:2000,color:'red',flower:'wood sorrel'},{kind:'mushroom',count:5}],
+    ],
+    [ // Stage 4
+      [{kind:'expedition',count:3},{kind:'mushroom',count:3}],
+      [{kind:'plant',count:2000,color:'white',flower:'wood sorrel'},{kind:'mushroom',count:4}],
+      [{kind:'plant',count:2000,color:'yellow',flower:'wood sorrel'},{kind:'plant',count:1000,color:'blue',flower:'primrose'},{kind:'mushroom',count:4}],
+      [{kind:'plant',count:2000,color:'blue',flower:'wood sorrel'},{kind:'plant',count:2500,flower:'primrose'},{kind:'mushroom',count:5}],
+    ],
+  ],
+};
+</script>
+<script src="event-challenge-days.js"></script>
+<style>
+/* Served at /event-challenge/. Loosely after the official event image: a stage card with a pink-to-red
+   ribbon, numbered step rows alternating pale yellow and white, a round colored icon per task. */
+:root{--bg:#F1F5F2;--surface:#FFFFFF;--ink:#15211B;--muted:#586861;--line:#D3DCD6;--accent:#1D7A53;
+  --rowA:#FFF7D6;--rowB:#FFFFFF;--now:#E4406A;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0E1512;--surface:#17221D;--ink:#E6EFE9;--muted:#9BADA3;--line:#2A3A33;
+  --accent:#58D19A;--rowA:#2A2817;--rowB:#17221D;--now:#FF7A9C;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:8px max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left))}
+h1{margin:8px 0 4px;font-size:28px;line-height:1.15}
+.sub{margin:0 0 16px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.panel h2{margin:0 0 10px;font-size:18px}
+.pick{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.pick label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px}
+.pick select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.big{font-size:20px;font-weight:600;margin:12px 0 4px}
+.muted{color:var(--muted);font-size:14px}
+.note{font-size:14px;border-left:3px solid var(--now);padding:2px 0 2px 10px;margin:10px 0 0}
+.stage{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 14px}
+.ribbon{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;font-weight:700;text-align:center;padding:10px 4px;line-height:1.1}
+.ribbon span{font-size:12px;font-weight:600;opacity:.95}
+.ribbon b{font-size:26px}
+.s1 .ribbon{background:#F59AB5}.s2 .ribbon{background:#EE6F93}.s3 .ribbon{background:#E0476E}.s4 .ribbon{background:#C42A45}
+.steps{flex:1;margin:0;padding:0;list-style:none;min-width:0}
+.step{display:flex;gap:10px;padding:10px 12px;background:var(--rowA)}
+.step:nth-child(even){background:var(--rowB)}
+.step+.step{border-top:1px solid var(--line)}
+.num{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--muted);margin-top:2px}
+.tasks{flex:1;margin:0;padding:0;list-style:none;min-width:0}
+.task{display:flex;align-items:center;gap:8px;min-height:32px}
+.task small{display:block;font-size:13px;color:var(--muted)}
+.ico{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ico svg{width:18px;height:18px;fill:#fff}
+.k-walk{background:#3BA55C}.k-grow{background:#F08A24}.k-expedition{background:#1FA5A0}.k-plant{background:#EC6FA0}.k-mushroom{background:#D9363E}
+.days{font-size:13px;font-weight:600;color:var(--now);margin-top:4px}
+.step.done{opacity:.45}
+.step.now{box-shadow:inset 4px 0 0 var(--now)}
+.step.now .num{color:var(--now)}
+.stage.done{opacity:.55}
+.stage .foot{padding:6px 12px;font-size:13px;color:var(--muted);background:var(--surface);border-top:1px solid var(--line)}
+</style>
+
+<main class="wrap">
+  <h1>Event challenge helper</h1>
+  <p class="sub" id="sub"></p>
+
+  <section class="panel" aria-labelledby="h-where">
+    <h2 id="h-where">Where are you?</h2>
+    <div class="pick">
+      <label>Stage <select id="stage"></select></label>
+      <label>Step <select id="step"></select></label>
+    </div>
+    <div id="summary" aria-live="polite"></div>
+  </section>
+
+  <div id="stages"></div>
+
+  <section class="panel" aria-labelledby="h-notes">
+    <h2 id="h-notes">Notes</h2>
+    <p class="muted">Fewest days assumes you start your step fresh today with 3 mushroom tickets, use one ticket per mushroom and at most 3 a day (unused tickets do not carry over), and finish every other task the day its step opens. Tickets left after a step's mushrooms go to the next step's mushrooms the same day.</p>
+    <p class="muted">Big planting tasks can take longer than a day: tap a flower count to see the petals and walking time in the <a href="../planting-calculator/">planting calculator</a>.</p>
+    <p class="muted" id="later"></p>
+  </section>
+</main>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const KEY='eventChallenge.v1';
+const NSTAGE=EVENT.stages.length;
+
+// Small white glyphs on a colored circle (24x24 viewBox).
+const ICON={
+  walk:'<path d="M8 3c1.7 0 2.8 1.8 2.6 4.2-.2 2-1 3.3-1.2 4.6H5.6C5.3 10.4 4.8 9 4.9 7 5.1 4.6 6.3 3 8 3zM5.7 13.2h3.7c.2 1.9-.4 3.3-1.9 3.3s-1.9-1.4-1.8-3.3zM16 8c1.7 0 2.9 1.6 3.1 4 .1 2-.4 3.4-.7 4.8h-3.8c-.2-1.3-1-2.6-1.2-4.6C13.2 9.8 14.3 8 16 8zM14.6 18.2h3.7c.1 1.9-.3 3.3-1.8 3.3s-2.1-1.4-1.9-3.3z"/>',
+  grow:'<path d="M11 21v-7.2C6.5 13.6 4 11 4 6.5c4.3 0 6.6 2.1 7.4 5.3C12.2 8.2 14.6 5.5 20 5.5c0 5.3-3 8.2-7 8.4V21z"/>',
+  expedition:'<path d="M3 5h6v2H7v1.5h10V7h-2V5h6v2h-2v1.5c0 .8-.7 1.5-1.5 1.5H15v1.2c1.8.6 3 2.2 3 4.1V17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-1.7c0-1.9 1.2-3.5 3-4.1V10H6.5C5.7 10 5 9.3 5 8.5V7H3z"/>',
+  plant:'<path d="M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM12 2.5c1.9 0 3 1.6 3 3.4 0 .7-.2 1.4-.5 2a5 5 0 0 1 3.6-.6c1.8.5 2.7 2.3 2.1 4.1-.4 1.3-1.6 2-2.9 2.1 1 1 1.3 2.5.6 3.8-.9 1.6-2.9 2-4.4 1-.6-.4-1.1-.9-1.4-1.5-.3.6-.8 1.1-1.4 1.5-1.5 1-3.5.6-4.4-1-.7-1.3-.4-2.8.6-3.8-1.3-.1-2.5-.8-2.9-2.1-.6-1.8.3-3.6 2.1-4.1a5 5 0 0 1 3.6.6c-.3-.6-.5-1.3-.5-2 0-1.8 1.1-3.4 3-3.4z" fill-rule="evenodd"/>',
+  mushroom:'<path d="M12 3C6.8 3 2.8 6.6 2.5 11.4c0 .9.6 1.6 1.5 1.6h16c.9 0 1.5-.7 1.5-1.6C21.2 6.6 17.2 3 12 3zM8.5 14.5h7l.6 4.6c.2 1.1-.7 1.9-1.8 1.9H9.7c-1.1 0-2-.8-1.8-1.9z"/>',
+};
+
+function taskText(t){
+  switch(t.kind){
+    case 'walk':return `Walk ${t.count} steps`;
+    case 'grow':return `Grow ${t.count} Pikmin`;
+    case 'expedition':return `Complete ${t.count} expedition${t.count===1?'':'s'}`;
+    case 'mushroom':return `Destroy ${t.count} mushroom${t.count===1?'':'s'}`;
+    case 'plant':{
+      const what=t.flower?t.flower+(t.count===1?'':'s'):(t.count===1?'flower':'flowers');
+      return `Plant ${t.count} ${t.color?t.color+' ':''}${what}`;
+    }
+  }
+  return `${t.kind} ${t.count}`;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+
+// Saved choice: {event, stage, step} (1-based). A different event name starts fresh.
+let pos={stage:1,step:1};
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(s&&s.event===EVENT.name&&s.stage>=1&&s.stage<=NSTAGE&&s.step>=1&&s.step<=EVENT.stages[s.stage-1].length)pos={stage:s.stage,step:s.step};
+}catch(e){}
+let saveOk=true;
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({event:EVENT.name,stage:pos.stage,step:pos.step}));saveOk=true;}catch(e){saveOk=false;}
+}
+
+const dateFmt=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric'});
+const todayPlus=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d;};
+const endDate=new Date(EVENT.end+'T23:59:59');
+const fmtDate=s=>new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(new Date(s+'T12:00:00'));
+$('sub').innerHTML=`${esc(EVENT.name)}, ${fmtDate(EVENT.start)} to ${fmtDate(EVENT.end)} ${EVENT.end.slice(0,4)}. Pick your stage and step to see the fewest days left. <a href="${esc(EVENT.source)}">Official news</a>.`;
+$('later').innerHTML=`The official news says some rewards come at the 4th stage and later stages that are multiples of 4 (8, 12, 16 and so on). This page covers stages 1 to ${NSTAGE} only; tasks for later stages are not listed.`;
+
+function fillSelects(){
+  $('stage').innerHTML=EVENT.stages.map((_,i)=>`<option value="${i+1}"${i+1===pos.stage?' selected':''}>Stage ${i+1}</option>`).join('');
+  $('step').innerHTML=EVENT.stages[pos.stage-1].map((_,i)=>`<option value="${i+1}"${i+1===pos.step?' selected':''}>Step ${i+1}</option>`).join('');
+}
+
+function render(){
+  fillSelects();
+  const rest=EVENT.stages[pos.stage-1].slice(pos.step-1);
+  const r=minDays(rest);
+  const doneBy=todayPlus(r.total-1);
+  let sum=`<p class="big">Rest of Stage ${pos.stage}: at least ${plural(r.total,'day')}</p>
+    <p class="muted">From step ${pos.step} starting today, done ${r.total===1?'today':'on '+dateFmt.format(doneBy)} at the earliest (${plural(rest.reduce((a,s)=>a+s.filter(t=>t.kind==='mushroom').reduce((b,t)=>b+t.count,0),0),'mushroom')} to destroy).</p>`;
+  if(doneBy>endDate)sum+=`<p class="note">That is after the event ends on ${fmtDate(EVENT.end)}.</p>`;
+  if(!saveOk)sum+=`<p class="muted">Saving is switched off in this browser, so your stage will be lost when you close the page.</p>`;
+  $('summary').innerHTML=sum;
+
+  $('stages').innerHTML=EVENT.stages.map((steps,si)=>{
+    const sn=si+1,whole=minDays(steps);
+    const rows=steps.map((tasks,ti)=>{
+      const tn=ti+1;
+      const done=sn<pos.stage||(sn===pos.stage&&tn<pos.step),now=sn===pos.stage&&tn===pos.step;
+      let days='';
+      if(sn===pos.stage&&tn>=pos.step){
+        const d=r.steps[tn-pos.step];
+        days=`<div class="days">${d.start===d.end?`Day ${d.end}`:`Days ${d.start}–${d.end}`} · adds ${plural(d.adds,'day')}</div>`;
+      }
+      const items=tasks.map(t=>{
+        let extra='';
+        if(t.kind==='plant')extra=`<small><a href="../planting-calculator/?flowers=${t.count}">Petals and walking time for ${t.count} flowers</a> (big plantings can take longer than a day)</small>`;
+        return `<li class="task"><span class="ico k-${t.kind}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[t.kind]||''}</svg></span><span>${esc(taskText(t))}${extra}</span></li>`;
+      }).join('');
+      return `<li class="step${done?' done':''}${now?' now':''}"${now?' aria-current="step"':''}><span class="num" aria-label="Step ${tn}">${tn}</span><div style="flex:1;min-width:0"><ul class="tasks">${items}</ul>${days}</div></li>`;
+    }).join('');
+    const foot=`<div class="foot">Whole stage from step 1: at least ${plural(whole.total,'day')}</div>`;
+    return `<section class="stage s${Math.min(sn,4)}${sn<pos.stage?' done':''}" aria-label="Stage ${sn}"><div class="ribbon"><span>Stage</span><b>${sn}</b></div><div style="flex:1;min-width:0"><ol class="steps">${rows}</ol>${foot}</div></section>`;
+  }).join('');
+}
+
+$('stage').addEventListener('change',e=>{pos={stage:+e.target.value,step:1};save();render();});
+$('step').addEventListener('change',e=>{pos.step=+e.target.value;save();render();});
+render();
+})();
+</script>

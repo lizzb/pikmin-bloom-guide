@@ -6,6 +6,7 @@ Pages (all relative links, so the site works under /pikmin-bloom-guide/):
     /                     index.html          written below
     /big-flower-helper/   tools/bloom-planner.html
     /planting-calculator/ tools/planting-calculator.html
+    /event-challenge/     tools/event-challenge.html + tools/event-challenge-days.js
     /decor-checklist/     tools/decor-checklist.html + tools/decor-checklist-data.json
     /handbook/            guide/handbook-skeleton.md via raw/build_handbook_html.py
 
@@ -15,7 +16,8 @@ page gets a link row to the index and the other cards at the top.
 The Big Flower helper and the planting calculator share tools/bloom-engine.js and
 tools/planting-setup.js through <script src="..."></script> tags (so the raw files
 work when opened from tools/); inline_scripts() copies those files into each built
-page, which stays a single file.
+page, which stays a single file. The event challenge helper inlines tools/event-challenge-days.js
+the same way.
 The .github/workflows/pages.yml workflow runs this on every push to main.
 """
 import datetime
@@ -36,6 +38,8 @@ CARDS = [
      'Pick a flower and color, enter your petals and nectar, and get a visit-by-visit planting guide.'),
     ('planting-calculator/', 'Planting calculator',
      'How many petals and how long a walk it takes to plant a number of flowers, for your squad, speed and efficiency.'),
+    ('event-challenge/', 'Event challenge helper',
+     "This month's event stages and steps, your place in them saved, and the fewest days left with 3 mushroom tickets a day."),
     ('decor-checklist/', 'Decor checklist',
      'Tick off every decor Pikmin you have, by place, color and rarity. Your ticks stay in your own browser.'),
     ('handbook/', 'Handbook (work in progress)',
@@ -150,7 +154,8 @@ def main():
                                   'date': datetime.date.today().isoformat()})
 
     for src, href in [('bloom-planner.html', 'big-flower-helper/'),
-                      ('planting-calculator.html', 'planting-calculator/')]:
+                      ('planting-calculator.html', 'planting-calculator/'),
+                      ('event-challenge.html', 'event-challenge/')]:
         page = inline_scripts((ROOT / 'tools' / src).read_text(encoding='utf-8'), src)
         write(href + 'index.html', as_document(page, href))
 
