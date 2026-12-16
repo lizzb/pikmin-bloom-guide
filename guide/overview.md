@@ -45,6 +45,8 @@ Rare Decor Levels is currently available ONLY for the following categories: (num
 #### Rare Decor Points
 Points will only count towards the location type the Pikmin/seedling is for. For example, plucking a Restaurant-type Huge Seedling will earn points toward only the Restaurant category’s Rare Decor Level.  
 
+**VERIFY** - if there are multiple subcategories of a Decor type, Any Pikmin in that Decor category will count for Rare Decor points, even if that subtype does not have a rare decor style. For example, Roadside Sticker pikmin still count towards "roadside" even though theres only coin rare decor, not sticker rare decor
+
 | Action (relevant to same category of Decor)  | Points |
 | -------------------------------------------- | ------ |
 | Pluck a seedling of/in that category         | 30     |
@@ -92,7 +94,7 @@ Points will only count towards the location type the Pikmin/seedling is for. For
 ### Rare Decor Strategy
 
 1. **Before unlock:** raise gray-icon Pikmin to 4 hearts; release yellow-icon ones at once. 🟡C 
-	- -- but shouldnt you keep them until you unlock, and then release...??
+	- You COULD keep them until you unlock rare decor points to release them, to avoid “wasting” potential rare decor points (you can’t earn points prior to unlocking) -- but practically, Pikmin storage space is a higher premium, so releasing is more feasible for FTP
 2. **After unlock:** raise rare-category Pikmin if you have nectar and slots, because it earns about 7x the points. Release everything else. 🟡C
 3. **Never release a rare-category Pikmin without decor** if you can raise it first. 5 points against 220+.
 4. Huge seedlings are free release fodder (200 + 20 points).
@@ -103,14 +105,12 @@ Points will only count towards the location type the Pikmin/seedling is for. For
 
 
 #### Rare Decor Tips
-- if you have space, don't release your pikmin that belong to a category with a rare decor until you have unlocked rare decor - presumably you can't collect rare decor points prior to unlocking?
 - keep 2 of each Pikmin for every decor category that has a rare counterpart - keep 1 "normal"/plain decor, and then send the other 1 for the rare decor
-- Be careful which you select to send for the rare decor because once you pick and send that is it you have to earn the next level to send another one. -- Check your decor collection first to see which ones you are still missing before deciding
+- Be careful which you select to send for the rare decor because once you pick and send that is it you have to earn the next level to send another one. -- Check your decor collection first to see which ones you are still missing before deciding - think there was a fix in dec 2026 so this can be checked first?
 - ... the gift will stick around, you don't have to send someone to get it immediately - take the time to check your collection and choose which pikmin you want to send
 
 
 #### Rare Decor Extra details:
-- NEED CLARIFICATION - will sticker roadside still count towards "roadside" even though theres only coin rare decor, not sticker rare decor? - pretty sure yes
 - All Rare Decor Pikmin have more colorful costumes compared to their normal counterpart, have sparkles around them when viewed in menus, and are treated as unique Decor Pikmin in the Decor Pikmin Badge
 - When a gift is rewarded, it appears on the map where the level up occurred, rather than the location the Pikmin that is sent to retrieve the gift originates from.
 - Check which categories have rares in your app: Open the Decor tab and select a category; the “find all the ___ pikmin” message indicates that category has rare decor. "If it says "find all the ___ pikmin” there are rares, and if that message isn’t there, there are no rares (yet)"
@@ -135,7 +135,7 @@ Location Tag - Does not change to where the rare decor gift box is picked up. Ke
 
 
 
-### Blooming a desired flower type / How do I bloom a specific big flower / how to bloom {color} {species} flowe?
+### Blooming a desired flower type / How do I bloom a specific big flower / how to bloom {color} {species} flower?
 
 [![Flow chart of how to bloom a Big Flower into a type you want.](https://pikmin.wiki.gallery/images/thumb/d/d0/BigFlowerBloomingFlowChart.png/300px-BigFlowerBloomingFlowChart.png)](https://www.pikminwiki.com/File:BigFlowerBloomingFlowChart.png)
 
@@ -189,21 +189,21 @@ Flowchart in text:
 
 
 
-==Feed 5/6 nectar (collecting petals after nectar 1-4). The feeding of nectar 5 is what gives the +10 friendship boost.
-Do NOT pluck the 5th petal - display will continue to say 4/6, since the count reflects petals collected, not nectar fed. (can you see this display without touching and accidentally collecting??)
-Wait 2 hours. When does this countdown start, after 5th feed...?
-Pluck your still-unplucked flower -> brings you to 1/6 petals for the new session.
-Feed 4 more nectar (collecting petals after nectar 1-3). This brings you to 5/6 nectar again.
-Repeat.==
+Feed 5/6 nectar (collecting petals after nectar 1-4).
+- The feeding of nectar 5 is what gives the +10 friendship boost, whereas other nectar fed yields only +1.
+- Do NOT pluck the 5th petal - display will continue to say 4/6, since the count reflects petals collected, not nectar fed.
+	- **VERIFY:** (can you see this display without touching and accidentally collecting??)
+	- How to inspect the pikmin without risking collecting its flower?
+	- if you lose count, you'll be able to tell that it was the 5th nectar feed because they hesitate before eating their 5th and 6th nectar....? i think?
+- Wait 2 hours.
+	- When does this countdown start, after 5th feed...?
+- After 2h, Pluck your still-unplucked flower -> brings you to 1/6 petals for the new session.
+- Feed 4 more nectar (collecting petals after nectar 1-3). This brings you to 5/6 nectar again.
+- Repeat.
 
-if you lose count, you'll be able to tell that it was the 5th nectar feed because they hesitate before it...? i think?
 
-actually... now i'm confused on the second round
+Feeding to 6 is usually unwise unless you are in the middle of a walk because ~2000 steps will reset fully plucked status back to 0/6 leaf.
 
-How to inspect the pikmin without risking collecting its flower?
-
-
-You can also just feed to 5/6 and wait two hours. The 5/6 feed gives the big friendship boost while all other stages of plucking give just one friendship point anyways. Feeding to 6 is usually unwise for bless you are in the middle of a walk because ~2000 steps will reset fully plucked status back to 0/6 leaf.
 
 The way I do it is that I’ll feed them 5 nectars but not collect the flower of the last nectar. The Pikmin will technically say 4/6 but you DO get the friendship point boost of the 5th nectar after feeding. Then you wait 2 hours and you can pluck the flower and its giving you a bit of a head start on the next feeding by 1 nectar
 
@@ -229,8 +229,6 @@ _And if you do pluck them bald, then you can walk about 1700 steps and get them 
 
 1.   
     
-
-# Pikmin Bloom Discord #faq (verbatim)
 
 Copied 2026-11-01 from the Pikmin Bloom! Discord #faq forum. Text is unedited apart from removing Discord UI (author headers, timestamps, list-separator commas).
 
@@ -299,23 +297,13 @@ Weekly challenges The planting challenge reward includes petals in each colour o
 
 [https://discord.com/channels/826485297276911678/1533376190461644830](https://discord.com/channels/826485297276911678/1533376190461644830)
 
-To prevent any confusion about Attack Power (AP) requirements going forward:
+Attack Power (AP):
 
-When a host lists a minimum Attack Power requirement, such as 4.2K AP, they are looking for a minimum AP of 4,200.
-
-If you join with less AP than the requested minimum without a valid reason, staff will intervene.
-
-Visual explanation of Attack Power (AP) Requirements:
-
-If the post says ANYTHING along the lines of:
-
-"3k AP min" “3000 minimum" “Minimum of 3.0k" Or something else similar…
-
-Then you need to increase the Total Attack Power by AT LEAST the minimum requirement before hitting GO.
-
-Please also be aware, some in cases, a member may request a maximum attack power, if they are trying to slow cook a mushroom. If this is the case, do not go over their requested maximum, the same staff intervention rules apply.
+Your attack power for a mushroom can be viewed by….
 
 The image below shows that the person's team has added 3,000 AP to the mushroom. They meet the requirement and can press GO to join.
+
+This info is relevant if using posts (eg discord) to abide by either minimum AP requests or maximum AP requests (if host is trying to slow cook a mushroom). Ensure your Total Attack Power abides by the requirement before hitting GO.
 
 
 
@@ -325,9 +313,12 @@ The image below shows that the person's team has added 3,000 AP to the mushroom.
 
 At the top right of the Pikmin screen, there is a search feature indicated by a magnifying glass icon.
 
-In the image below, the search criteria is 6 to 7 hearts friendship level. Another useful one is "bloom" which shows Pikmin with a flower on their head that has a petal available to pluck.
+In the image below,
+the search criteria is 6 to 7 hearts friendship level.
 
-For information on more search terms: [https://niantic.helpshift.com/hc/en/23-pikmin-bloom/faq/4799-text-search-function/](https://niantic.helpshift.com/hc/en/23-pikmin-bloom/faq/4799-text-search-function/) (edited) Text Search Function — Pikmin Bloom Help Center By using this function, you can now search for your own Pikmin, petals, nectar, and postcards! First, for Pikmin,you can use this function from
+Another useful one is "bloom" which shows Pikmin with a flower on their head that has a petal available to pluck.
+
+For information on more search terms: [https://niantic.helpshift.com/hc/en/23-pikmin-bloom/faq/4799-text-search-function/](https://niantic.helpshift.com/hc/en/23-pikmin-bloom/faq/4799-text-search-function/) (edited) Text Search Function — Pikmin Bloom Help Center
 
 ## What decor will this seedling/Pikmin have?
 
@@ -400,7 +391,7 @@ Wait can there be 2 resets happening?
 
 Yes, 2 resets happening: one at midnight and one at 18:00 UTC when the shroom pool changes From Oct 5: your reset will be at 0am and 3am your local time (edited)
 
-## I'm hitting the pikmin limit, which pikmin should I release?
+## I'm hitting the pikmin storage limit, which pikmin should I release?
 
 [https://discord.com/channels/826485297276911678/1334726064135737344](https://discord.com/channels/826485297276911678/1334726064135737344)
 
@@ -416,18 +407,18 @@ Things you may want to consider:
 - Once a decor is filled in on the Decor Pikmin list, it will be filled in forever even if you release it
 - Purple pikmin have the best base attack for mushrooms, and can provide a decent power for almost any mushroom.
 - The maximum squad size to send to a mushroom is 40
-- For elemental mushrooms, you can only send a single pikmin type (red/white/yellow/blue/rock) depending on which element it is
+- For elemental mushrooms, you can only send a single pikmin type (red/white/yellow/blue/rock) depending on which element it is (recommend having at least 40 of each)
 - Some categories have rare decor, so it might be worthwhile to keep those until you unlock rare decor, and can get points for releasing them. See Rare Decor
 
 ## Why do I see my Weekly Challenge Groups on the Home Screen?
 
 [https://discord.com/channels/826485297276911678/1334177403194445824](https://discord.com/channels/826485297276911678/1334177403194445824)
 
-In a recent update, you are now able to view your Weekly Challenge teammates on your Bloom Home Screen! You’ll see one set of teammates at one time; flower planting first, then the walking challenge.
+When you join a Weekly Challenge, you’ll see you teammates on your Bloom Home Screen. You’ll see one set of teammates at one time; flower planting first, then the walking challenge.
 
-By going to your Weekly Challenge menu, toggle the house button and now you will no longer see their Mii’s on your home screen! You can turn this off and on as you please.
+You can turn this (seeing other players’ Mii’s) off/on as you please by going to your Weekly Challenge menu and toggling the house button.
 
-Don’t fret! If you’re in a Party Walk, you will first see the Party Walk host & your Mii only, then the challenge group once the Party Walk is over. (edited)
+If you’re in a Party Walk, you will first see the Party Walk host & your Mii only, then the challenge group once the Party Walk is over.
 
 
 
@@ -449,19 +440,21 @@ Pikmin with decor will always have a yellow icon because you have collected that
 
 Special Decor Pikmin obtainable through events and specific actions share one category, so the icon will only be yellow when all of that Type have been collected. (edited)
 
-## How to get more nectar from Mushrooms?
+## How do I get more nectar from Mushrooms?
 
 [https://discord.com/channels/826485297276911678/1280021098859069441](https://discord.com/channels/826485297276911678/1280021098859069441)
 
-Join or host mushrooms as having additional players will increase your score/nectar rewards.
+Join or host mushrooms with other players - having additional players will increase your score/nectar rewards.
 
-A detailed explanation of the mushroom channels can be found in ⁠🍄mushroom-information🍄 Use the Nectar Ping Reaction Roles to be notified when someone is hosting a mushroom yielding a certain colour nectar.
+Refer to the Mushroom battle rewards chart in Pikipedia for the number and size of fruits you will receive.
 
-Refer to the Mushroom battle rewards chart in Pikipedia for the number and size of fruits you will receive. A 4 star large regular mushroom will yield an extra coloured fruit (and therefore an extra chance of receiving your desired species) compared to a large elemental.
+A 4 star large regular mushroom will yield an extra coloured fruit (and therefore an extra chance of receiving your desired species) compared to a large elemental.
 
 The chart also includes the minimum number of Pikmin required to carry all the rewards per star result from the Mushroom battle. [https://www.pikminwiki.com/Mushroom_battle#Rewards](https://www.pikminwiki.com/Mushroom_battle#Rewards)
 
-Increase your attack power to increase your score/nectar rewards. Refer to the Pikmin Bloom Attack Power Calculation infographic below. (edited)
+Increase your attack power to increase your score/nectar rewards.
+
+Refer to the Pikmin Bloom Attack Power Calculation infographic below. (edited)
 
 
 
@@ -471,7 +464,9 @@ Increase your attack power to increase your score/nectar rewards. Refer to the P
 
 A photo entry may trigger an expedition for a seedling at the location if:
 
-The selected location isn't occupied by another seedling, Pikmin or fruit on the Pikmin map. The player hasn't already triggered a lifelog expedition that same day. The location selected is within 10 kilometers of where the player has traveled. If the photo is being attached to a previous day's lifelog, the above rule applies to the areas explored that day instead.
+- The selected location isn't occupied by another seedling, Pikmin or fruit on the Pikmin map.
+- The player hasn't already triggered a lifelog expedition that same day.
+- The location selected is within 10 kilometers of where the player has traveled. If the photo is being attached to a previous day's lifelog, the above rule applies to the areas explored that day instead.
 
 This can be used to obtain specific Decor Pikmin: ⁠How do I find a specific decor?
 
@@ -495,7 +490,7 @@ Yes. You can send the bullhorn and delete the call as long as your friend HAS NO
 
 I have x free slots, but my bullhorn has x+y slots. Will all of them get a free try?
 
-No. Only the first 5 slots are free. Anyone joining after the first 5 will need to use a mushroom recharge ticket.
+No. Only the first 5 slots are free. Anyone joining after the first 5 will need to use a mushroom recharge ticket
 
 Giant weekend information: ⁠When is Community Day/giants we… (edited)
 
@@ -606,11 +601,12 @@ Event details can be found in:
 The maximum number of friends you can have is 650, across all Niantic games. This means if e.g. you have 100 friends playing Pokemon Go (but not Bloom), and 550 friends playing Bloom, you have hit the friend limit, even though Bloom will say you have 550 friends. [https://niantic.helpshift.com/hc/en/23-pikmin-bloom/faq/2874-information-shared-with-others/](https://niantic.helpshift.com/hc/en/23-pikmin-bloom/faq/2874-information-shared-with-others/) (discord faq)
 
 ##### What are postcards, and how do they work?
-- Do postcards have any particular value to the gameplay?
+- Do postcards have any value for gameplay?
 	- No, postcards don't impact gameplay. They're mainly for your collection if you enjoy seeing places you haven't visited or want to show a friend you care. Some players like to collect postcards and are willing to spend a ticket for one, so you might see situations where 6+ players joining a small mushroom
 
 - How long until a Pikmin sent to deliver a postcard returns?
-	- It takes 12 hours for a Pikmin to deliver a postcard to your friend, regardless of the distance. The Pikmin will return immediately after your friend receives the postcard. If your friend is inactive, it will take 2 days for the Pikmin to return with your postcard.
+	- It takes 12 hours for a Pikmin to deliver a postcard to your friend, regardless of the real-world distance. The Pikmin will return immediately after your friend receives the postcard.
+	- If your friend is inactive, it will take 2 days for the Pikmin to return with your postcard.
 
 More details: [https://www.pikminwiki.com/Postcard](https://www.pikminwiki.com/Postcard) 
 
@@ -628,7 +624,9 @@ Discord Tips: You can find good postcard offers or trade your postcard stacks in
 
 #  Pikmin Bloom Daily Guide: (FTP/F2P/Free to play)
 - Redeem your free daily gift from the Shop
-- Open app early... so that... buds or something
+- Use your daily free detector
+- Battle 3 mushrooms
+- **VERIFY:** Open app early... so that... buds start their auto-maturation cycle or something?
 - don't feed nectar to a pikmin in leaf state - wait for bud state
 - from bud state - feed the nectar that corresponds to the flower petals you are most in need of - the initial feed from bud gives 2 instead of 1 petal
 - feed pikmin 5 times to get a friendship boost from the 5th feed
@@ -636,26 +634,27 @@ Discord Tips: You can find good postcard offers or trade your postcard stacks in
 - does this roll over at some point....??? like new day?
 
 #  Core game mechanics/loop
-- get steps/walk to: grow seedlings into pikmin, increase pikmin friendship/strength, find expeditions for fruit (--> nectar), plant flowers (must be toggled on)
-- visit real-world locations to: find expeditions for fruit (--> nectar), get nectar from big flowers, plant flowers (efficiently)
-- use nectar to: get petals, increase pikmin friendship/strength
-- battle mushrooms to: get more fruit (-->nectar), increase pikmin friendship/strength, level up requirements, season pass tasks
+- Get steps/walk to: grow seedlings into pikmin, increase pikmin friendship/strength, find expeditions for fruit (--> nectar), plant flowers (must be toggled on)
+- Visit real-world locations to: find expeditions for fruit (--> nectar), get nectar from big flowers, plant flowers (efficiently, enough to earn in-game currency)
+- Use nectar to: get petals, increase pikmin friendship/strength
+- Battle mushrooms to: get more fruit (-->nectar), increase pikmin friendship/strength, level up requirements, season pass tasks
 ## Step energy
 - Used to grow seedlings
-- Slots in your backpack will transfer step energy to seedlings to grow while you walk (Basically the incubator/egg system from Pokemon GO, but uses steps instead of distance walked)
+- Slots in your backpack will transfer step energy to seedlings to grow while you walk
+	- (Basically the incubator/egg system from Pokemon GO, but uses steps instead of distance walked)
 - You do not need to move your map location to receive steps (you can walk in place/on a treadmill)
-- Steps are tallied in the background when the app is not open with minimal battery usage. Android users may need to install Google Fit if you don’t have it already.... unclear if from watch or phone or both...??
-does pikmin bloom track your watch, phone, or both?
+- Steps are tallied in the background when the app is not open with minimal battery usage.
+	- Android users may need to install Google Fit if you don’t have it already.... unclear if from Apple watch or phone or both...?? does pikmin bloom track your watch, phone, or both?
 
 Summary: 
-- Walk, plant flowers, raise pikmin. It's not really a game with big objectives. Every month there are seasonal pikmin that can be had by doing the event missions. They'll usually be available again in a year or two if you don't get them all. Send a lot of friend requests so you'll start getting invites to mushrooms once you unlock those
+- Walk, plant flowers, raise/collect pikmin. It's not really a game with big objectives. Every month there are seasonal pikmin that can be had by doing the event missions. They'll usually be available again in a year or two if you don't get them all. Send a lot of friend requests so you'll start getting invites to mushrooms once you unlock those
 - Focus on levelling up to start with, you'll get more piks in your party. Max party size is 40 piks at level 55.
 - Level up, your pikmin squad size is the key to unlocking much better planting and blooming big flowers.
 - In the meantime try and hatch piks of certain colours to get enough to join elemental mushrooms, you can only send red to fire for example. You'll also need blue, yellow, white and rock! I think you need 20(can't quite remember) of each to enter these.
 - You can get more special flower petals by feeding pikmin with a bud (x2).
 - 40 is max number you can send to a mushroom, so I would recommend trying to get 40 of red, blue, yellow, white, and rock. Purples are the best for event and colored mushrooms if you don't have the specific types.
 - Make sure you walk (a lot!) and add random friends. You need a lot of random friends and hope they'll invite your with normal to giant mushroom expeditions.
-- Your goal should level up quickly to lvl 12. So you can join giant mushroom. Also pick all the see you find and plant them . That way you have pikmins to spare while in mushroom battle . Don’t joint mad pikmins in a mushroom battle. Joint the minimum amounts. Your strength won’t help much so at the beginning it won’t matter. This way you have pikmins to walk and send out to expeditions
+- For beginners: Aim to level up quickly to level 12 so you can join giant mushroom battles. Pick up all the seedlings you find and grow them into pikmin so that you have pikmins to keep in your squad (to walk with and send to expeditions) while others are in a mushroom battle.
 
 
 # Tips to Level Up Your Profile Faster
@@ -663,27 +662,24 @@ Summary:
 Unlike typical games that use traditional experience points (XP), Pikmin Bloom levels you up based strictly on completing specific milestones found on your player profile. These always require a combination of overall lifetime steps and specific sub-tasks.
 • Maximize Your Step Count (Even Indoors): Because the game tracks literal steps rather than GPS distance, you can efficiently rack up steps on a treadmill or by walking in place while watching TV. Ensure Niantic's Adventure Sync is fully enabled so it captures steps while the app is closed.
 • Pre-Grow Seedlings for "Grow Pikmin" Tasks: Level requirements often ask you to "Grow X Pikmin". Keep a few easy-to-grow 1,000-step Red, Yellow, or Blue seedlings in your inventory. Plant them right when you are about to reach a level up so you can instantly knock out the next level's requirement.
-• Optimize Flower Planting Tasks: For tasks requiring you to plant a certain number of flowers, always plant with a completely full squad. The larger your active walking squad, the more flowers you sprout per step, which drains fewer petals and finishes the milestone significantly faster.
-• The "One-Petal Tap" Trick: When you start planting flowers, the game gives an immediate burst of flowers. If you are short on a rare seasonal petal needed for a quest, you can turn flower planting on, immediately turn it off, wait for the 5-minute grid cooldown, and repeat to efficiently generate flowers using minimal petals.
+• Link to: optimize flower planting tasks/one-petal pulsing in flower planting
 
 Some levelling up goals are cumulative, mainly total step count goals. However many are not, so if you want to optimize things make sure to receive your level up rewards as soon as you meet the conditions (eg if you have 2 pikmin growing but you only need to pluck 1 more, only pluck 1 and then get your level up, the next level might need you to pluck more so then your second one growing will count)
 
 # Other reddit tips
 
 - Do not grow attached to your pikmin until they are 4 hearts. do not name them, and remove duplicates
-- Don't blow the extra spots and gold spots on just any Pikmin, use them for the 10k step ones, the others will come quickly enough.
+- Save the extra seed spots and gold spots for the 10k step Pikmin, the others will come quickly enough.
 - Send as many Pikmin as you can to get each expedition, not just the strength needed.
-- I would’ve saved my coins for upgrades. I wish I saved it for more Pikmin/flowers/nectar storage.
-- Definitely save coins for upgrades- it’s tempting to use them for mushroom tickets or radars, but they’re hard to earn so spend wisely!
-- Try to save your coins for storage upgrade since you are F2P.
+- Save coins for storage upgrades if you are F2P. (permanent increased Pikmin/flowers/nectar storage). it’s tempting to use them for mushroom tickets or radars, but they’re hard to earn so spend wisely!
 - it's kinda worth friending random people you don't know. If you friend people from foreign countries you can get cool foreign postcards.
 - - favourite the pickmin you want to gain friendship with and feed them daily so you can get the cool decor pickmin u want. don't bother gaining friendship with roadside pickmin cus they are so common and boring decorations.
 - Name your pikmin somehow, even if it's just a @, to designate the first one of each type of decor. Because eventually you will be full on Pikmin (storage max is 300, but you can upgrade) and want to keep only one of each. If you start now it will save you heart ache later, when you have to release pikmin with Max 8 hearts! (Don't start releasing them until you max out, but it will be so much easier if you know instantly who you can let go)
-- - Saw this tip somewhere else, but save your heart nectar if you have plans to travel! That way, any Pikmin you find on your trip, you can immediately get them to 4 hearts and they can get their decor present right away, instead of traveling multiple days or weeks or months to go from your house to where you visited _and back!_ 😅 I have almost 60 heart nectars saved up because I’m visiting family for the holidays, so the Pikmin I find there will be hearted up before I come back home! (Unless it’s a roadside, those ones can walk a week to get their present, idc. 👀)
+- - save your heart nectar if you have plans to travel! That way, any Pikmin you find on your trip, you can immediately get them to 4 hearts and they can get their decor present right away, instead of traveling multiple days or weeks or months to go from your house to where you visited _and back!_ 😅 I have almost 60 heart nectars saved up because I’m visiting family for the holidays, so the Pikmin I find there will be hearted up before I come back home! (Unless it’s a roadside, those ones can walk a week to get their present, idc. 👀)
 - Also, since my work is kind of far from my house, if a Pikmin is ready for their decor present and I’m on the opposite end of where it’s at, I’ll only send them if they’ll be done before I get off work, or if they’ll be on their way back by the time I’m headed home, so I can meet them halfway lol. (The time it takes them to go to the location is half for traveling to and from, i.e. a 30 minute trip is 15 minutes going to the item, and 15 minutes bringing it back.) Otherwise I just wait until I’m at work or home to send them so they don’t have to travel so far!
 - Only feed special nectar to pikmin in bud. That way you always get double flowers 😁
 -  If I were in your situation (not enough storage for nectar and petal storage of monthly challenge nectar/petals), I would feed the red prairie gentians to my budded Pikmin, but I won’t collect it yet. Then I walk around planting red prairie gentians to use it up, and then collect from my Pikmin. I’m using the Pikmin to try to temporarily “store” my nectars until I’m able to make space for it. Keep in mind, they will change back into leaf stage the next day so it’s just buying you some time in the current day to try to use them up. Also if I’m trying to get rid of red prairie gentian, I would avoid planting in big flower circles. OR -- Use the petals to bloom big flowers. At 150 per bloom and 80 per postcard for an already bloomed one, you'll be coming out ahead if you use the petals at least in some way. (rather than trashing them)
-- I’d make sure to feed special nectar to pikmin with buds (they give 2x the petals), to remember to use the detector next to cool landmarks, and to pay attention to the monthly challenge stages so I know what to prepare for.
+- feed special nectar to pikmin with buds (they give 2x the petals), to remember to use the detector next to cool landmarks, and to pay attention to the monthly challenge stages so I know what to prepare for.
 - Before I knew pikmin get decors when they reach 4 hearts I recycled a buncha random seedlings to clear up some space :,) who knows what decors I threw out like that
 - don't feed them all once a day - feed the pikmin that is = available nectar / 5 - Feed those pikmin 5 times - this will maximize the pace you friend them up.
 - Oh you shouldn’t be feeding full friendship Pikmin, unless you need to give them flowers to increase their strength in mushroom battles (and then you only need two nectar if they’re at leaf or one if they’re at bud). Use the favorite feature to Star only the Pikmin who have less than 3 stars. Only feed them, and once they get decor, take off the star and stop feeding them.
@@ -695,7 +691,9 @@ Some levelling up goals are cumulative, mainly total step count goals. However m
 
 Explore your neighborhood by using the map. Leaf flowers will require more flowers to bloom so target buds around your area that are about to bloom.
 
-Do the math, plan a walking route and plant like crazy. I strategize by switching normal petals to rare when I’m passing through buds. After the flower bloom sometimes the fruit drop is not instant. You might need to walk around in circles or come back to it on your return trip unless you plan on another route. The more you walk the more your Pikmins will occasionally bring you small normal nectar too.
+Plan a walking route - NEED how to use eagle eye view
+
+Switching normal petals to rare when passing through big flower buds. After the flower bloom sometimes the fruit drop is not instant. You might need to walk around in circles or come back to it on your return trip unless you plan on another route. The more you walk the more your Pikmins will occasionally bring you small normal nectar too.
 
 
 need more details on this: I do tend to do all three mushrooms at once. I never realized that means I'm getting much fewer rewards that way!
@@ -730,10 +728,10 @@ In the feeding screen if you double tap the wristle, you can change between that
 **lastly, you don’t have to feed all of your pikmin everyday. i know you probably just want to but i definitely couldn’t do that with 600+ pikmin everyday. i water my mushroom squad and my pre-decor guys. if i need more petals i feed the pikmin closest to 4 gold hearts that aren’t quite there**
 
 
-- Keep your seasonal nectar with you, only use in event tasks when needed or to obtain more in big flowers
+- Keep your seasonal nectar in stock, only use in event tasks when needed or to obtain more in big flowers
     - And there is a recap in anniversaries that allows you to earn the badge from some previous CDs (usually from the last year only) by planting the flower of the months that you are missing.
         
-- Heart nectar is good, give 1 red heart each, but if you are planning to travel, use it in pikmin decor-less because the 4th red heart the pikmin give you a gift with the decor.
+- Heart nectar gives 1 red heart each, but save it for travel - use it in pikmin decor-less because the 4th red heart the pikmin give you a gift with the decor.
     - The less distance, less time (dont do like many times in this subreddit with pikmin away 100+ days)
         
 - Double wristle to change squad (favorite, leaf/bud, original) change between each one of them
@@ -771,8 +769,8 @@ https://www.reddit.com/r/PikminBloomApp/comments/165uprp/reminder_theres_a_wiki_
 - **How to Grow:** Set into slots in your backpack, which will transfer step energy to them as you gain steps
 - **How to Collect:** Once they've reached the required amount of steps, pluck them by swiping up. You can pluck multiple pikmin at once by swiping them all in quick succession.
 - **Limits:**
-	- 2 permanent backpack slots, additional sometimes are rewarded for increasing player level, also can be purchased in shop
-	- You can only hold a maximum of 30 seedlings in reserve (not including those currently being grown), but this can be expanded in the shop
+	- 2 permanent backpack slots.  additional one-time slots sometimes are rewarded for increasing player level, also can be purchased in shop
+	- You can hold a maximum of 30 seedlings in reserve (not including those currently being grown), but this can be expanded in the shop
     
 
 **Types of seedlings**
@@ -794,7 +792,7 @@ https://www.reddit.com/r/PikminBloomApp/comments/165uprp/reminder_theres_a_wiki_
 does huge always give a certain color pikmin, or no?
 
 
-Standard (regular) seedlings do not hatch with decor. Instead, they must reach 4 full hearts of friendship, after which they trigger a gift expedition to return to their original location and collect their decor (and a postcard)
+Standard (regular) seedlings do not hatch with decor. Instead, they must reach 4 full hearts of friendship, after which they trigger a gift expedition to return to their original location and collect their decor (and a postcard).
 
 
 **Decor pikmin**
@@ -804,21 +802,24 @@ Standard (regular) seedlings do not hatch with decor. Instead, they must reach 4
 	- Flowers are special/seasonal
 - How many pikmin types are covered by a decor set? can there be more than 1 color/type in a set?
 - Some decor categories/icons have more than 1 decor set (e.g. roadside, forest, convenience store, etc.)
-- Decor Icon colors: A gray icon means you do not yet have that specific Pikmin color + decor category set registered in your collection. A yellow icon means you do. Flower icons are always yellow.
+- Decor Icon colors: A gray icon means you do not yet have that specific Pikmin color + decor category set registered in your collection. A yellow icon means you do. Flower icons (event decor) are always yellow.
 	- this can be used to evaluate whether or not to spend time raising a pikmin to 4 hearts - if its background is yellow, it means that raising it to 4 hearts has no potential to unlock a new entry in your Decor Collection. a gray background is not guaranteed.... see identifying potentially duplicate decor pikmin below.
 - You can tap your badges to see all the different types of decor pikmin
-- current different types of decor pikmin: (currently 20 categories with 7 or 14 different pikmin in each.... UPDATE COUNTS
+- current different types of “standard” decor pikmin: (currently 20 categories with 7 or 14 different pikmin in each.... UPDATE COUNTS
 
 Purpose of Decor:
-- ...This is mostly just for cosmetic purposes however they do have some differences in challenges (see section below)
+- Standard decor is mostly just cosmetic
+- Event decor can impact level of strength/impact in monthly mushroom challenges
+- TODO: cave exploration impact…
 
 
-#### Identifying Potentially Duplicate Decor Pikmin
+#### Identifying Potentially Duplicate Decor Pikmin (for Decor categories with more than one Decor Set)
 - On both the Pikmin screen AND the Seedlings screen, choose "Sort by: Decor Category"
 	- Note: you need at least 1 seedling, either in storage or actively growing, in order to sort
-- if you put them in order by decor category, they will always get in this order: red, blue, yellow, purple, white, pink, grey. THEN it will go back to red of the SECOND group of decoration.
 - This ONLY works in the pikmin and the seedlings windows and NOT if you go in to decorations.
-- So if you have, for example, red, yellow, grey, red of all forest pikmin, you now know that the first 3 are beetle ones and the last one is the nut one. So in the ones belonging to a Decor category that has more than 1 Decor Set.... i would keep one grey as a separation so you know if its fron the first group or the second one.
+- After sorting both Pikmin and Seedlings by Decor category, they will display in subtype/subcategory first THEN in color order (red, blue, yellow, purple, white, pink, grey). 
+	- Example: if you see have red, yellow, grey, red, all with the forest icon, you now know that the first 3 are beetle and the last red is acorn.
+- Advice: for Pikmin in Decor categories that have more than 1 Decor Set, keep one Rock Pikmin from the first set as a separation so you know if a Pikmin belongs to the first set or second set.
 
 
 - once you get all possible decorations of one set and pikmin colour (for example, if you get both red ones from the forest decoration) the sign behind it will change from grey to yellow, letting you know you have all possible decorations in that set for that pikmin colour.
@@ -839,29 +840,23 @@ Efficient methods of raising friendship with minimal nectar consumption or time 
 
 # Pikmin
 - **How to Obtain:** grow from seedlings and pluck
-- **Limits:** maximum 300 by default ($: shop upgrade pikmin storage)
+- **Limits:** maximum 300 by default (COINS: upgrades available, up to xxxx)
 
 
 ### Pikmin Friendship / Pikmin Friendship Level / Hearts
-- **How to increase:** feed it nectar, send it on an expedition, send it on a mushroom battle (see table)
-
-How does pikmin friendship relate to strength/attack....???
-
-does walking or planting flowers do anything....?
-does it gathering fruit naturally do anything...?
+- **How to increase:** feed it nectar, send it on an expedition, send it on a mushroom battle (see table for details)
 
 
-**Effects of friendship**
-- Pikmin with a higher friendship level are stronger in mushroom battles.
-	- The number of completed hearts a Pikmin has is used in the formula to calculate its attack power.
-- At 4 red hearts of friendship, Pikmin that didn't come from a Huge or Gold Seedling can be sent on an expedition to gather a gift box. Upon returning, they will turn into a Decor Pikmin.
+**Why Friendship Matters**
+- **Mushroom Battles:** Pikmin with a higher friendship level are stronger in mushroom battles.
+- **Collecting Decor:** At 4 red hearts of friendship, Pikmin that didn't come from a Huge or Gold Seedling can be sent on an expedition to gather a gift box. Upon returning, they will turn into a Decor Pikmin.
 
 
 **Friendship Heart Thresholds**
-- A red heart of friendship requires 53 friendship points to fill;
-	- reaching 4 red hearts requires 212 total friendship points
-- Yellow hearts require 4x as many points of friendship to fill (212 points each);
-	- reaching 4 yellow hearts requires 1060 total friendship points (4x53 + 4x212 = 1060)
+- Red heart: each requires 53 friendship points to fill;
+	- 4 red hearts = 212 total points
+- Yellow heart: each requires 212 friendship points to fill;
+	- 4 yellow hearts = 1060 total points (4x53 + 4x212 = 1060)
 
 
 **Friendship Point Rewards**
@@ -877,10 +872,20 @@ The friendship points gained from various actions are as follows:
 | Send to a large elemental or giant mushroom battle                                                                                                                     | 10 (= 3 + 7 bonus)         |
 | Send a Pikmin on an expedition                                                                                                                                         | 1                          |
 | Sending a Pikmin to retrieve a Big Flower Postcard<br>rewarded to each Pikmin per postcard                                                                             | 1                          |
-| Flower planting<br>rewarded to all Pikmin in the player's active squad when the flower planting session is finished (limit 1 per day, resets at midnight local time)   | 1                          |
+| Finish Flower planting<br>rewarded to all Pikmin in the player's active squad when the flower planting session is finished (limit 1 per day, resets at midnight local time)   | 1                          |
 
 
-(53 = equivalent to one full red heart, or one quarter of a yellow heart)
+
+{START collapsible section}
+
+The number of completed hearts a Pikmin has is used in the formula to calculate its attack power/strength.
+- TODO formula
+
+
+**VERIFY:** the following actions have no FXP value on their own
+- Walking, with or without the Pikmin in your active squad
+- Planting flowers (but ending a planting session with them in squad does give a boost, limited to 1x per day)
+- does it gathering fruit naturally do anything...?
 
 
 **Visible friendship gains:**
@@ -893,6 +898,8 @@ Pikmin visibly gain friendship: (this is shown by a heart briefly appearing abov
  
 If friendship gain is enough to fill the current heart, the heart will persist for longer and expand with a special sound effect, although this special effect doesn't happen if the heart is filled by gaining friendship after finishing a flower planting session.
 - The first, second, and last points of friendship gain within one (red?) heart do not visibly change its appearance, while the rest do.
+
+{END collapsible section}
 
 
 
@@ -959,7 +966,7 @@ Tips for swapping squads: (broken english, needs reviewing)
 ## Pikmin Storage
 - **Purpose**: view all your collected pikmin, and access to interact with them individually
 - **How to Obtain:** provided by default, max 300
-- **How to Increase:** shop upgrades ($)
+- **How to Increase:** shop upgrades (440 coins per +50) - max Xxxxxx
 - **How to Access:** red pikmin image from the Squad screen (topmost button of lower-right controls), or red pikmin icon "Pikmin" from hamburger menu (lower left on main screen) 
 
 NOTE: "squad screen" is the "garden" screen with all pikmin visible - you can also have a 1-1 garden screen with pikmin to feed/interact with them
@@ -999,27 +1006,33 @@ https://www.pikminwiki.com/Fruit_(Pikmin_Bloom)
 - **How to Obtain:**
 	- expeditions
 	- mushroom battle rewards
-	- planting near big sprouts
+		- higher score = bigger fruit
+	- planting near big sprouts within 1hr of blooming
+	- **VERIFY:** collected by pikmin in active squad every Xxx steps (small only)
 - **How to Collect:**
 	- Small fruit only: tap the Pikmin carrying it (either on the map screen or the garden screen). Double-tap the whistle to force Pikmin out of the squad and auto-collect any small fruit held by the removed Pikmin.
 	- Non-small fruit: Tap on the fruit individually on garden screen/squad view. 
-- **Limits:** ...
+- **Limits:** …
+
+If “nectar storage is low” warning displays prior to collecting fruit:
+- Do not collect the fruit yet - this will discard any surplus nectar
+- Tap the warning to see how much overflow nectar will be collected
+- Feed that nectar amount to current pikmin in your squad so that it doesn’t go to waste
+	- If you need to swap out squad members, do it on a per-pikmin basis, rather than swapping the whole squad using the whistle - the whistle can cause fruit to be collected
+- When the warning disappears after/while feeding nectar, there is sufficient space in nectar storage to safely collect the fruit/nectar without any being discarded 
 
 
-Collecting fruit from a Pikmin only collects nectar - it does not increase friendship points.
-
+{START collapsible section}
 
 **Fruit and big sprouts/flowers/blooms:**
 - A consistent way to get big fruits is to plant flowers in the circular area around big sprouts on the world map (think pokestops/gyms from Pokemon GO), causing them to bloom (cumulative among all players)
-- Any big sprout that you’ve contributed to blooming will produce a fruit (most likely will match the colour of the flowers that were planted around it, but could be any) that you can collect on an expedition
+- **VERIFY:** Any big sprout that you’ve contributed to blooming will produce a fruit (most likely will match the colour of the flowers that were planted around it, but could be any) that you can collect on an expedition
 
 I think large fruit and seedlings can only be collected by tapping directly?
 
-walking in general should get your pikmin to pick up little fruits. collect them often because only so many pikmin can hold a tiny fruit in your squad.
-
 | Size fruit                     | Weight Unit | Nectar range                                                                                                                     | Pikmin holding requirements                                               | Ways to obtain                                                                                                                                                                                                                                                                                                |
 | ------------------------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Small fruit                    | 1           | 1 - 8<br><br>If obtained through mushroom battles, they can provide nectar of the listed color of a different species of flower. | Each Pikmin can hold 1 small fruit                                        | Gathered when walking.<br><br>Pikmin in the player's (active?) squad can randomly pick up small fruits nearby by themselves. Walking (meaning getting steps, or changing location?) increases the chance of this happening.<br><br>Can also be obtained through low scores in some types of mushroom battles. |
+| Small fruit                    | 1           | 1 - 8<br><br>If obtained through mushroom battles, they can provide nectar of the listed color of a different species of flower. | Each Pikmin can hold 1 small fruit                                        | Gathered when walking.<br><br>**VERIFY:** Pikmin in the player's (active?) squad can randomly pick up small fruits nearby by themselves. Walking (meaning getting steps, or changing location?) increases the chance of this happening. **VERIFY:** is there a limit to how many in a squad can be holding fruit?<br><br>Can also be obtained through low scores in some types of mushroom battles. |
 | Large fruit                    | 6           | 8 - 58<br><br>If obtained through mushroom battles, they may provide rare nectar of the listed color, rather than basic nectar.  | Max 12 pikmin can be sent to carry them                                   | Can be collected on expeditions. The player can select a fruit from the list of available expeditions, and assign Pikmin to go and collect it.<br><br>Can also be obtained through mushroom battles.                                                                                                          |
 | Mushroom Battle Fruit - Medium |             | 5 - 21<br><br>The flower species of the nectar provided can vary.                                                                | Requires 2 Pikmin to carry, regardless of the Pikmin’s carrying strength. | Only obtainable as rewards from event mushroom battles.                                                                                                                                                                                                                                                       |
 | Mushroom Battle Fruit - Giant  |             | 33 - 147<br><br>The flower species of the nectar provided can vary.                                                              | Requires 8 Pikmin to carry, regardless of the Pikmin’s carrying strength. | Only obtainable as rewards from high-scoring mushroom battles.                                                                                                                                                                                                                                                |
@@ -1061,6 +1074,10 @@ Large fruit
 
 - Large fruits are the only ones to have names stated in-game, through the expedition menu.
 - Large fruit: The types of nectar listed are the normal types each fruit provides, but in some situations, such as if the fruit is produced by blooming a Big Flower, it can give nectar from a different species of flower (though the color will be the same).
+
+Collecting fruit from a Pikmin only collects nectar - it does not increase friendship points.
+
+{END collapsible section}
 
 
 
@@ -1107,47 +1124,42 @@ Prioritizing purple, then rock for rare nectar if you don't have a lot will give
 
 
 
-# Most efficient friendship gain strategy / Optimal feeding / feed 6 and don't pluck strategy:
-- The 5th feed gives more hearts that any of the others. If you stop here it will be reset in 2 hours. If you take the 6th petal you need to walk or wait till midnight for the reset.
+# Optimal feeding strategies for friendship gains:
 
 Pikmin Friendship Strategy
 - The 10-point friendship boost for feeding a Pikmin nectar while it has 4 out of 6 petals plucked is the biggest friendship boost for any action that doesn't include the rare special nectar.
+- The 5th feed gives more hearts that any of the others. If you stop here it will be reset in 2 hours. If you take the 6th petal you need to walk or wait till midnight for the reset.
+- 5th nectar fed gives more Friendship than previous 4 combined (11 vs 1 for each other) but 6th petal collected exhausts the Pikmin so try to make sure you collect exactly 5.
 - It fills nearly one-fifth of a red heart, so prioritizing this when feeding Pikmin is important to raising friendship quickly.
 - A Pikmin will visibly hesitate before taking the nectar on the fifth feeding, which is how you can tell you're up to it.
 - Doing this uses a lot of nectar for a large squad, so it can only be done occasionally; it is recommended to do it when nectar numbers are higher and petal numbers are lower, and to save fruit expeditions until after doing it.
 
-5th Petal collected gives more Friendship than previous 4 combined (11 vs 1 for each other) and 6th exhausts the Pikmin so try to make sure you collect exactly 5.
 
 
-is it the act of collecitng the 5th petal, or the act of feeding the 5th nectar? i think its the nectar....
-
-
-**Nectar-efficient Feeding Pikmin Friendship Strategy:**
-- Feed them and collect petals until their "Petals Collected" displays 5 petals (press and hold a pikmin to see its display). Options:
-	- Get them to bud stage, then feed 5 nectar, any type.
+**Feeding Strategy 1 (Nectar-efficient):**
+- Feed them and collect petals until their "Petals Collected" displays 4 petals (press and hold a pikmin to see its display). Options:
+	- Get them to bud stage (walking while in squad or waiting), then feed 4 nectar, any type.
 	- If they are starting from leaf stage, make sure the first nectar fed is not white.
-- Feed them once more, but do NOT collect the 6th petal
+- Feed them once more, but do NOT collect the 5th petal
 - Wait two hours for "petals plucked" counter to reset
 - Repeat.
 - ... end of day....???
 
 
 
-At 4:00 AM local time each day, all Pikmin have their maturity reset to the leaf stage. This includes Pikmin on expeditions or mushroom battles, though Pikmin fighting a mushroom will not have their attack strength adjusted as a result of their maturity changing, even though the user interface makes it appear that they do.
+At 4:00 AM local time each day, all Pikmin have their maturity reset to the leaf stage.
+- This includes Pikmin on expeditions or mushroom battles, though Pikmin fighting a mushroom will not have their attack strength adjusted as a result of their maturity changing, even though the user interface makes it appear that they do.
 
-Whenever a Pikmin's maturity changes to either bare or leaf, a hidden timer begins counting down. (NOT on the 5th feed or 5th collection, must turn bare)
-Once this timer expires the Pikmin will automatically progress into the next stage of maturity. For bare Pikmin this timer is set at 6 hours, and for leaf Pikmin the timer is set at 8 hours. Every step taken during this period will reduce the total timer by 12 seconds, meaning it takes no more than 1800 steps to leaf a Pikmin and 2400 steps to bud one.
+Whenever a Pikmin's maturity changes to either bare or leaf, a hidden timer begins counting down. Once this timer expires the Pikmin will automatically progress into the next stage of maturity.
+- Bare Pikmin timer = 6 hours; leaf Pikmin timer = 8 hours.
+- Every step taken during this period will reduce the total timer by 12 seconds, meaning it takes maximum 1800 steps for bare>leaf and 2400 steps for bare>bud.
+- NOT on the 5th feed or 5th collection, must turn bare
+- **VERIFY:** you cannot feed the 5th nectar and then walk to force the 2h feed timer to reset faster - steps will not reduce the timer until Pikmin is bald.
 
-
-- using nectar MOST efficiently: Feed pikmin until you have plucked their 5th flower and walk for it to reset.... actually... i think: maybe it wont start stepper reset until bald...?
-- walk to get to bud status
-- feed 5 nectar, do not pluck flower 5
-- walk 
-
-**Time-efficient Feeding Pikmin Friendship Strategy: (requires more frequent walking)*
+**Feeding Strategy 2 (Time-efficient): (requires more frequent walking)**
 - Feed them and collect petals (6) until they are exhausted, leaving the Pikmin with a bare stalk (naked head)
 - Walk with the bare Pikmin in your active squad for 1800 steps to get to a leaf again.
-	- Optional: Walk another 600 for a total of 2400 steps to get them to to bud again - (not necessary for this strategy, but doubles the petals gained from the first nectar fed)
+	- Optional: Walk another 600 with the leaf Pikmin in your active squad for a total of 2400 steps to get them to a bud again - (not necessary for this strategy, but doubles the petals gained from the first nectar fed)
 - Repeat - no need to wait 2 hours
 - Note that this strategy cannot be done between 9:00pm and 4:00am local time due to automatic maturity changes ceasing overnight.
 
@@ -1156,23 +1168,23 @@ Once this timer expires the Pikmin will automatically progress into the next sta
 How Feeding & Resets Work
 
 • Six-Feed Limit: You can feed a Pikmin up to 6 times before its flower is completely plucked and leaves an empty stem (6/6).
-• The 2-Hour Trick: If you feed a Pikmin 5 times and wait 2 hours, the feeding counter resets, allowing you to feed them again without waiting a full day.
+• The 2-Hour cooldown/Trick: If you feed a Pikmin 5 times (leaving the 5th petal unplucked) and wait 2 hours, the feeding counter resets naturally, allowing you to feed them again without turning them bald (which requires either walking or more time to regrow a leaf).
 • The 5th Feeding Bonus: The 5th feeding gives the largest friendship heart increase (10 points), making the 5-feed and wait strategy the most efficient way to level up hearts.
 • 4:00 AM Daily Reset: All Pikmin head states and flower types reset automatically every day at 4:00 AM local time.
 
 
 In Pikmin Bloom, walking resets a Pikmin's flower state or feeding cooldown depending on how you feed them:
-• Regrowing a Leaf after Plucking (Bald State): If you feed a Pikmin 6 times and pluck all its petals until it becomes completely bald (no leaf), walking roughly 1,700 to 2,000 steps with that Pikmin in your squad will cause it to regrow a leaf.
-• Standard 2-Hour Cooldown (Alternative to Walking): Instead of walking steps to clear a bald Pikmin, you can simply feed a Pikmin up to 5 times (leaving the 6th petal unplucked) and wait 2 hours for its counter to reset naturally without it turning bald.
-• Turning Leaves into Buds: Walking with leaf Pikmin in your active squad (around 1,000–2,000 steps) will also naturally upgrade their leaves into buds, allowing you to get 2 petals per nectar instead of 1.
+• Regrowing a Leaf after Plucking (Bald State): 
+• Turning Leaf into Bud: 
 
 
 # Petals
 
 - **How to Obtain:**
 	- Feed pikmin nectar to grow their flower until it glows (primary)
-	- Blooming flowers
-	- just walking around
+	- Blooming flowers - no?
+	- just walking around - no?
+	- Weekly challenge…
 	- gifts form spinning the wheel
 	- Shop ($ paid, common or special)
 	- weekly flower challenges - will get reward even if storage is full
@@ -1208,22 +1220,16 @@ In Pikmin Bloom, walking resets a Pikmin's flower state or feeding cooldown depe
 
 
 
-If you walk with Pikmin so that they have a bud instead of a leaf, you get more Petals from the first set of Nectar you feed to them. I think the amount of steps required for Pikmin to receive a bud is around 1100 but I haven't personally paid attention to it.
+If/when a Pikmin has a bud instead of a leaf, you get double (2x) the petals for that specific flower from the first Nectar you feed to them. 
 
-If I walk with them, they'll bud? Yes. About 1500-2000 steps. They will naturally all bud by afternoon too if you want to maximize your nectar.
+If you walk with them, they'll bud. They will also naturally all bud by afternoon if you want to maximize your nectar. if your Pikmin has a leaf on their head to give them regular nectar to get a bulb/bud.
 
-
-Make sure if your Pikmin has a leaf on their head to give them regular nectar to get a bulb. Once your Pikmin has a bulb on it's head whatever nectar you feed it will give you double the amount of petals for that specific flower.
-
-Feed pikmin with the leaf a normal nectar and then feed to ones with bulbs a flower you need so you'll then get 2 petals of the one you need.
-
-When it comes to feeding pickmin nectar: Only feed your pickmin nectar to bud flowers to increase your strength when defeating mushrooms, or feed the pickmin you want to gain hearts. (Fyi, feeding a pickmin 5 nectar a day gives you the most amounts of friendship per nectar.)
+Six only reset with walking, or a midnight.
 
 
-You can feed a Pikmin 5 (6 really) nectar every few hours, not just once a day.
-Five petals will reset after 2 hours. Six only reset with walking, or a midnight.
-
-For the second one tho, I'm pretty sure it's every 2 hours or walking 2000 steps with the bald pikmin in your party! And a neat thing you could add is that the 5th nectar fed to them gives bonus friendship points!
+**Which Pikmin to feed nectar:**
+- The Pikmin you want to increase friendship/hearts with
+- Nectar to bud flowers to increase your strength when defeating mushrooms
 
 
 
@@ -1241,16 +1247,16 @@ For the second one tho, I'm pretty sure it's every 2 hours or walking 2000 steps
 
 - The number of petals that can be collected per day from a pikmin is 6 - only in a 2 hr reset window?
 
-When you’ve plucked your pikmin but they still have a flower left on their head, the petals plucked number will reset to 0 in about 2 hours. If you’ve plucked it totally bare (6 times), then it will instead be closer to 3 hours. Every step you take reduces this time by a few seconds, so you could pluck a pikmin bare, walk 1800 steps, and the leaf will regrow.
+When you’ve plucked your pikmin but they still have a flower left on their head, the petals plucked number will reset to 0 in about 2 hours. 
 
-Wait a naked pikmin resets after 3 hours? I thought it was _only_ after you’d walked so many steps (like 1-2k) and if not it’s not until the next day (which resets at 3 or 4am I think)
+If you’ve plucked it totally bare (6 times), then it will reset when a leaf appears on its head, which will be in x hours (assuming not in active squad and no steps taken). Every step you take reduces this time, so you can pluck a pikmin bare, walk 1800 steps, and the leaf will regrow. You can do a combination of steps and waiting for the leaf to regrow/a naked pikmin to reset. (Up until 9pm….???) Otherwise, all pikmin will reset at 4am.
 
-Naked pikmin reset after an amount of time that is reduced by steps, same as pikmin that have been picked but not to the point of being bare. The exception is that both methods of resetting stop happening after 9pm at night, and always will happen at 4am.
+Naked pikmin reset naturally/automatically after an amount of time that is reduced by steps, same as pikmin that have been picked but not to the point of being bare. The exception is that both methods of resetting stop happening after 9pm at night, and always will happen at 4am. So, if you bald a pikmin after 9pm, you will need to wait until 4am to feed it again, no matter how much you walk.
 
 
 Pikmin will not die, run away, or get sad if you do not feed them daily, or even regularly.
 - the nectar is more for leveling up their friendship which somewhat helps with mushrooms battles, and if you use seasonal flowers before sending them into mushroom battle, that acts as a power boost. 
--  if you want to collect certain decor or increase the power of certain pikmin, you feed them nectar. 5 nectar and then 2 hours later, 5 nectar and rinse and repeat. Or 6 nectars, wlak 2000 steps then repeat. 
+-  if you want to collect certain decor or increase the power of certain pikmin, you feed them nectar. 5 nectar and then 2 hours later, 5 nectar and rinse and repeat. Or 6 nectars, walk 2000 steps then repeat. 
 
 
 
@@ -1260,9 +1266,7 @@ Use the petals to bloom big flowers. 150 per bloom and 80 per postcard for an al
 - Double tap the whistle to swap out exhausted pikmin for others you can still get petals from
 
 
-The pikmin bloom wiki tells the times between feeding/bud/bald in detail if you want to i clude that. It is quite nuanced because planting accelerates the speed to the next growth stage. There is also a block of time where the pikmin will not grow naturally at all, and the time when pikmin all reset to leaf form.
-
-I saw another comment that said the timings were in the wiki - and they are! I’d remembered wrong about each step being worth 6 seconds, it’s actually 12, but the times are also doubled from what I remember.
+**VERIFY:** It is quite nuanced because planting accelerates the speed to the next growth stage.
 
 [https://www.pikminwiki.com/Maturity](https://www.pikminwiki.com/Maturity)
 
@@ -1278,26 +1282,8 @@ In Pikmin Bloom, maturity is more complex than in the main games, and affects di
 - The exception is regular white nectar, which changes leaves to buds, and changes buds or flowers to white flowers.
 - If a Pikmin has their flower harvested for petals six times within two hours, it will become bare and can no longer be fed until it regrows a leaf.
 
-- A Pikmin's maturity does not affect its movement speed on expeditions, but it does affect its attack power on mushroom battles.
+- A Pikmin's maturity does not affect its movement speed on expeditions, but it does affect its attack power on mushroom battles. See table in mushroom battle section. 
 
-
-| Pikmin state                | Mushroom attack power effect |
-| --------------------------- | ---------------------------- |
-| Bare                        | none                         |
-| Leaf                        | +1                           |
-| Bud                         | +2                           |
-| Regular flower              | +3                           |
-| Seasonal flower             | +4                           |
-| Current flower of the month | +5                           |
-
-
-
-- Leaf Pikmin gain 1 point of strength,
-- bud Pikmin gain 2,
-- Pikmin with a regular flower gain 3,
-- Pikmin with a seasonal flower gain 4,
-- and Pikmin with the current Flower of the Month gain 5 points of strength.
-- Bare Pikmin gain no additional strength points from maturity.
 
 Automatic maturity changes
 - While feeding Pikmin nectar is the main way to change their maturity
@@ -1460,27 +1446,32 @@ Be careful about walking in circles. The app wants you to cover new ground. And 
 You gain 1 coin with every 250 flowers planted consecutively. Max coin earnings per day is 60.
 
 
+- Optimize Flower Planting Tasks: For tasks requiring you to plant a certain number of flowers, always plant with a completely full squad. The larger your active walking squad, the more flowers you sprout per step, which drains fewer petals and finishes the milestone significantly faster.
+- The "One-Petal Tap" Trick:/“pulse” When you start planting flowers, the game gives an immediate burst of flowers. If you are short on a rare seasonal petal needed for a quest, you can turn flower planting on, immediately turn it off, wait for the 5-minute grid cooldown, and repeat to efficiently generate flowers using minimal petals.
+
+
 
 # Large Flowers / Large Blooms
 
-It’s more cost efficient to walk within the flower circle than using 150 petals to bloom.
+It’s more cost efficient to walk within the flower circle than using 150 petals to bloom. -TODO math comparison 
 
-**Big sprouts**
+**Big sprouts/flowers**
 
-- How to bloom: You’ll have to plant a number of flowers in the circular area surrounding it (noted on the map) to grow the flower and cause it to bloom, but this is cumulative among all players. You’ll have to walk around the area, generally just walking past is not enough.
+- How to bloom: Plant 300 flowers in the circular area surrounding it (noted on the map) to grow the flower and cause it to bloom, 300 is cumulative among all players. If you are blooming by yourself, you will likely need to return to the flower radius 2-3 times split up by 5min breaks.
     
-- There are occasionally special events where certain colours are more likely to bloom, such as a red weekend they had in the past
+- There are occasionally special events where certain colors and/or species are more likely to bloom.
     
-- Sometimes a rare type of flower will bloom, and produce a fruit that gives you special nectar to plant that flower yourself (The special fruit will glow to signify this)
+- Information about petals planted to flower bloomed…not always the same
     
-- Currently planting normal flowers has a chance to give pansy nectar, and planting pansies has a chance to give rose nectar
+- Information about flower bloomed to fruit/nectar produced… not sure if the same? 
     
 - Once you've planted around 60% of the total requirement, what the flower blooms into is locked in so you can fill the rest up with flowers you have a lot of if you're trying to be efficient
 
+- **VERIFY:** Sometimes a rare type of flower will bloom, and produce a fruit that gives you special nectar to plant that flower yourself (The special fruit will glow to signify this)
+
 The most useful information people should have is **how to bloom flowers** - the basics of walking and planting around a giant flower, and then the more important advanced information about controlling what the giant flower blooms into so that you can target the specific nectar you want.
 
-flowers needed to reach leaf stage vs flower stage...??
-If you tap on each bud you can guesstimate how many flowers it will take to bloom.... how....?
+flowers needed to reach leaf stage vs flower stage...?? If you tap on each bud you can guesstimate how many flowers it will take to bloom.... how....?
 
 # Mushroom Battles
 - **How to Obtain:** ....
@@ -1504,39 +1495,51 @@ The maximum number of total players that can join a specific Mushroom Battle dep
 Joining a Mushroom Battle:
 - Only the first 5 players can join a mushroom for free.
 - Any additional players beyond the first 5 must use a Mushroom Recharge Ticket to bypass the cap and join the battle. (purchasable in shop, does NOT rejuvenate daily or otherwise)
-	- if you open the join menu before 5 people have joined, but a 6th person joins before you have joined, you will still join for free?
+	- if you open the join menu before 5 people have joined, but a 6th person joins before you have joined, you will still join for free? — seems patched Dec 2026
 
-- you need at least ten of a type to join certain mushroom battles.???
+- There are minimum pikmin type counts required in order to join some mushroom battles (… which???) 
 
 Using bullhorns:
 - you get 1 free per day on weekdays and 3 per day on weekends
-- You can change who you bullhorn! If no-one joins, you can cancel their bh and bh others instead. Wish I knew that early as there were many elementals I didn’t have enough players on to achieve the special nectar. You can’t change which mushroom it is used on though
+- You can change who you bullhorn! If no-one joins, you can cancel their bh and bh others instead.
+	- Wish I knew that early as there were many elementals I didn’t have enough players on to achieve the special nectar.
+- You can’t change which mushroom a bullhorn is used on though
 
 
 Your own personal attack squad size relies on your player level, unlocking a maximum capability of sending 40 Pikmin at level 55.
 
-Max attack per mushroom type with a full squad of same color pikmin, full friend, with gift, sporting non-daisy flowers.
+| Pikmin state                | Mushroom attack power effect |
+| --------------------------- | ---------------------------- |
+| Bare                        | none                         |
+| Leaf                        | +1                           |
+| Bud                         | +2                           |
+| Regular flower              | +3                           |
+| Seasonal flower             | +4                           |
+| Current flower of the month | +5                           |
+
+
+Max attack per mushroom type with a full squad of same color pikmin, full friend, with gift, sporting non-daisy flowers. (?????)
 
 | Purple  | Grey | Red  | Blue | Yellow | White | Pink | Brown |     |
 | ------- | ---- | ---- | ---- | ------ | ----- | ---- | ----- | --- |
 | Max Atk | 1077 | 1077 | 902  | 902    | 902   | 728  | 728   | 539 |
 
-When you join a mushroom it will list all the possible nectar rewards you may receive for completing the battle. The current possible rewards (October 2026?) for red mushrooms are Red Nectar, Red Thistle, Red Marigold, Red Cosmos, Red Dahlia, Red Celosia, and Red Prairie Gentian. You are not guaranteed to get the current months flower over any other.
-
-Yes, the reward pools for all mushrooms include this months primary and secondary species, and also species from the last few months. Plain nectar is also in event and regular mushrooms, but elementals don't reward plain coloured nectar.
-
-- reward pools for all mushrooms include that months primary and secondary species, and also species from the last few months. Plain nectar is also in event and regular mushrooms, but elementals don't reward plain coloured nectar.-- this is why seasoned players invariably start each new month with a good stock of old nectars and petals - they had a couple of months after they stopped using them for missions to stock up.
-
-Just to add on to what’s been said, you may get “old” nectar from event mushrooms too. Rewards are based on the seasonal flowers in the monthly Big Flower Forecast in the news section. I would upgrade your nectar or petal storage if you’re willing. Since prairie gentian was the primary petal last month (september 2026), it will most likely be the secondary petal next September (2027). Having extras for the challenges is useful.
-
-Mushroom Challenges are a good source of Nectar too. To get most Nectar out of them, focus on beating the smallest ones (not brown) because they are easiest to get two Nectar rewards from. If you can't find any Small Mushroom, aim for the biggest you can find.
+When you join a mushroom it will list all the possible nectar rewards you may receive for completing the battle.
+- Rewards are based on the seasonal flowers in the monthly Big Flower Forecast in the news section.
+- Example: The current possible rewards (October 2026?) for red mushrooms are Red Nectar, Red Thistle, Red Marigold, Red Cosmos, Red Dahlia, Red Celosia, and Red Prairie Gentian.
+- Reward pools for all mushrooms include that months primary and secondary species, and also species from the last few months. Plain nectar is also in event and regular mushrooms, but elementals (fire, water, electric, poison, crystal mushrooms) don't reward plain colored nectar.
+- You are not guaranteed to get the current months flower over any other.
+- Keep some of each nectar month to month - it will likely be a secondary nectar in upcoming months, and possibly a primary nectar again in a year.
 
 
-The mushrooms rewards are related to how much power you defeat it with, and how much time it takes vs the specific squad
+Mushroom Challenges 
+- To get most Nectar out of them, focus on beating the smallest ones (not brown) because they are easiest to get two Nectar rewards from.
+	- If you can't find any Small Mushroom, aim for the biggest you can find.
+- The mushrooms rewards are related to how much power you defeat it with, and how much time it takes vs the specific squad
 
-definitely try to prioritize the total strength of your squad when battling a mushroom! the higher the power, the better the rewards (usually).
-
-also, tbh, I avoid small mushrooms all together. the payout for them is never worth it to me; normal is fine and usually what’s the most available, but if there’s ever a large in the area, or you get called to help with a large, join that over any others!
+- try to prioritize the total strength of your squad when battling a mushroom! the higher the power, the better the rewards (usually).
+- Non-beginners: might avoid small mushrooms, as the payout is less and sometimes not worth spending a mushroom ticket on (unless it’s the end of the day, then be sure to use them on whatever is available). normal is fine and usually what’s the most available
+- if there’s ever a large in the area, or you get called to help with a large, join that over any others!
 
 
 
@@ -1586,27 +1589,28 @@ Why do this? You get better rewards the stronger your team is, and you are more 
 
 Primary vs. Secondary Nectar:
 - The primary this month (October 2026) is stained glass. Secondaries are Halloween treat and Halloween light, both from past years' events.
-- Secondary event nectar gives same boost as any seasonal nectar. So no reason to feed secondary unless you need secondary petals. You should feed primary nectar for higher AP boost.
-- Right, thanks for clarifying. When I run out of the primary, I feed secondary, but I didn't actually know that gives the same boost as any seasonal nectar.
-
-Really good list actually. Its good advice for mushrooms in general. I'd recommend people look at the wiki if they are curious about the details:
+- Secondary event nectar gives same boost as any other seasonal nectar. So no reason to feed secondary unless you need secondary petals. You should feed primary nectar for higher AP boost.
+- When you run out of the primary, feed secondary or any seasonal nectar, depending on what nectar you have most available/which petals you want to collect. 
 
 - a pikmin with a leaf does less damage than a pikmin with a monthly flower on its head.
-- focus on completing the seasonal event stages as fast as possible.
-- Flowers and hearts give you small damage boosts, but old October decor gets +100 and the new stained glass gets +300.
-- So I focus on completing stages to get more new decor to do more damage.
+- focus on completing the seasonal event stages as fast as possible — Each of which rewards old decor seedlings, which have increased boosts/damage against seasonal mushrooms vs regular decor
+- Flowers and hearts give you small damage boosts (normal decor) but old October decor gets +100 and the new stained glass gets +300.
 - Recommend not getting stuck on a stage for more than a day
 	- Look into force blooming flowers if you often get stuck on a flower challenge
 
 
 Maximizing points in Pikmin mushroom battles with nectar
-- Feed your Pikmin nectar before sending them on mushroom battles. Nectar makes the points go higher.
+- Feed your Pikmin nectar before sending them on mushroom battles. Nectar makes the points go higher. ?????
 - Make it match the mushroom color for even more attack points. Or use the nectar in season.
 
-Should you leave the flowers glowing or collect the flowers before sending them? -- collect them?
+Should you leave the flowers glowing or collect the flowers before sending them? -- collect them? Unclear if matters?
 
 
-The event/ monthly mushrooms are really only good for the event currency. Colour mushrooms give you more nectar but can also be frustrating with what nectar they give i.e. basic vs current seasonal vs previous month seasonal
+How to choose which mushrooms to spend your 3 daily passes on:
+- Prioritize large/giant for more rewards
+- Smaller mushrooms will be defeated faster
+- The event/ monthly mushrooms are mostly only good for the event currency.
+- Colour mushrooms give you more nectar but can also be frustrating with what nectar they give i.e. basic vs current seasonal vs previous month seasonal
 
 
 
