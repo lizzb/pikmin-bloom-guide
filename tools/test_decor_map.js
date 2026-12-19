@@ -11,7 +11,8 @@ let n = 0; const ok = (name, fn) => { fn(); n++; };
 ok('10 km radius in every Overpass query', () => {
   const qs = C.overpassQueries(40.7128, -74.006, false);
   assert.equal(qs.length, 4);
-  for (const q of qs) { assert.ok(q.q.includes('(around:10000,40.71280,-74.00600)')); assert.ok(!q.q.includes('place_of_worship')); }
+  for (const q of qs.slice(0, 3)) { assert.ok(q.q.includes('(around:10000,40.71280,-74.00600)')); assert.ok(!q.q.includes('place_of_worship')); }
+  assert.ok(/way\[bridge=yes\]\(40\.62\d+,-74\.12\d+,40\.80\d+,-73\.88\d+\)/.test(qs[3].q), qs[3].q);
   assert.ok(C.overpassQueries(35.68, 139.76, true)[0].q.includes('place_of_worship'));
 });
 ok('40 location categories plus Roadside', () => {

@@ -363,14 +363,15 @@ function fsqToFeature(p){
 
 function overpassQueries(lat,lon,withWorship){
   const A=`(around:${Math.round(RADIUS_M)},${lat.toFixed(5)},${lon.toFixed(5)})`;
-  const head='[out:json][timeout:180];';
+  const head='[out:json][timeout:180];', dLat=RADIUS_M/110540, dLon=RADIUS_M/(111320*Math.cos(toRad(lat)));
   const amen=['restaurant','cafe','cinema','pharmacy','post_office','fast_food','library'].concat(withWorship?['place_of_worship']:[]).join('|');
   const shops='pastry|confectionery|art|convenience|supermarket|bakery|hairdresser|clothes|shoes|books|department_store|cosmetics|appliance|computer|electronics|doityourself|hardware|laundry|dry_cleaning|stationery|craft';
   return [
     {label:'Shops, food & services', q:`${head}(nwr${A}[amenity~"^(${amen})$"];nwr${A}[shop~"^(${shops})$"];nwr${A}[tourism~"^(hotel|gallery|museum)$"];nwr${A}[cuisine];);out center tags;`},
     {label:'Parks, water, forests & other areas', q:`${head}(nwr${A}[leisure~"^(park|stadium)$"];nwr${A}[natural~"^(wood|water|beach)$"];nwr${A}[landuse=forest];nwr${A}[tourism~"^(zoo|theme_park)$"];nwr${A}[aeroway=aerodrome];nwr${A}[amenity~"^(university|college)$"];);out tags geom;`},
     {label:'Bus stops, stations & peaks', q:`${head}(node${A}[highway=bus_stop];node${A}[natural=peak];nwr${A}[railway=station];nwr${A}[building=train_station];);out center tags;`},
-    {label:'Bridges', q:`${head}way${A}[bridge=yes];out center tags;`},
+    // A box is much cheaper for the servers than a circle here; the loader drops what falls outside the circle.
+    {label:'Bridges', q:`${head}way[bridge=yes](${(lat-dLat).toFixed(5)},${(lon-dLon).toFixed(5)},${(lat+dLat).toFixed(5)},${(lon+dLon).toFixed(5)});out center tags;`},
   ];
 }
 
@@ -520,7 +521,7 @@ function openSheet(name){
   $('first').style.display=(!S.area&&!name)?'block':'none';
 }
 $('nav').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const n=b.dataset.sheet; const isOpen=$('sheet-'+n).classList.contains('open');
-  if(isOpen){ openSheet(null); return; } if(n==='log') startDraft(); openSheet(n); });
+  if(isOpen){ openSheet(null); return; } if(n==='log') startDraft(); openSheet(n); if(n==='log') revealDraft(); });
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>openSheet(null)));
 
 /* ---------- area + OSM load ---------- */
@@ -563,7 +564,7 @@ async function loadOsm(){
     const {label,q}=parts[i]; if(done.has(i)){ say(`${label}: already loaded`); continue; }
     if(!first) await sleep(4000); first=false;
     say(`${label}… (can take a minute)`);
-    try{ const j=await overpass(q,say); let k=0; for(const el of j.elements||[]){ const f=osmToFeature(el); if(f&&!(byId.has(f.id)&&byId.get(f.id).g&&!f.g)){ byId.set(f.id,f); k++; } } const ts=j.osm3s&&j.osm3s.timestamp_osm_base, age=ts?(Date.now()-Date.parse(ts))/864e5:0;
+    try{ const j=await overpass(q,say); let k=0; for(const el of j.elements||[]){ const f=osmToFeature(el); if(f&&!f.g&&haversine(S.area.lat,S.area.lon,f.lat,f.lon)>RADIUS_M) continue; if(f&&!(byId.has(f.id)&&byId.get(f.id).g&&!f.g)){ byId.set(f.id,f); k++; } } const ts=j.osm3s&&j.osm3s.timestamp_osm_base, age=ts?(Date.now()-Date.parse(ts))/864e5:0;
       say(`  ✓ ${k.toLocaleString()} places (${j.host}${ts?', map data as of '+ts.slice(0,10):''})`); if(age>30){ stale=true; say(`  ⚠ that server's copy of the map is ${Math.round(age)} days old`); } done.add(i);
       S.osm=[...byId.values()]; S.area.parts=[...done]; S.area.osmAt=Date.now(); await store.set('osm',S.osm); await store.set('area',S.area); refreshAll(); }
     catch(e){ failed++; say(`  ✗ failed: ${e.message}`); }
@@ -614,11 +615,12 @@ function startDraft(lat,lon,existing){
   draftMarker.on('dragend',()=>{ const p=draftMarker.getLatLng(); S.draft.lat=p.lat; S.draft.lon=p.lng; });
   renderLogCats();
 }
+function revealDraft(){ if(!draftMarker) return; const p=map.latLngToContainerPoint(draftMarker.getLatLng()), sz=map.getSize(); map.panBy([p.x-sz.x/2, p.y-sz.y*0.2],{animate:false}); }
 function moveDraft(lat,lon){ if(!S.draft) return; S.draft.lat=lat; S.draft.lon=lon; draftMarker.setLatLng([lat,lon]); }
 function endDraft(){ S.draft=null; S.editing=null; if(draftMarker){ draftMarker.remove(); draftMarker=null; } }
 $('logCats').addEventListener('click',e=>{ const b=e.target.closest('[data-lcat]'); if(!b||!S.draft) return; S.draft.cat=b.dataset.lcat; renderLogCats(); });
-$('logCenter').onclick=()=>{ const c=map.getCenter(); moveDraft(c.lat,c.lng); };
-$('logGps').onclick=()=>locate(p=>{ moveDraft(p.lat,p.lon); map.setView([p.lat,p.lon],Math.max(map.getZoom(),17)); });
+$('logCenter').onclick=()=>{ const c=map.getCenter(); moveDraft(c.lat,c.lng); revealDraft(); };
+$('logGps').onclick=()=>locate(p=>{ moveDraft(p.lat,p.lon); map.setView([p.lat,p.lon],Math.max(map.getZoom(),17)); revealDraft(); });
 $('logCancel').onclick=()=>openSheet(null);
 $('logSave').onclick=async()=>{
   if(!S.draft) return; if(!S.draft.cat){ status('Pick the category the detector showed.',3000); return; }
@@ -637,8 +639,8 @@ map.on('click',e=>{
 });
 document.addEventListener('click',async e=>{
   const t=e.target;
-  if(t.dataset.loghere){ const [a,b]=t.dataset.loghere.split(',').map(Number); map.closePopup(); startDraft(a,b); openSheet("log"); }
-  else if(t.dataset.edit){ const f=S.finds.find(x=>x.id===t.dataset.edit); map.closePopup(); if(f){ startDraft(f.lat,f.lon,f); openSheet("log"); } }
+  if(t.dataset.loghere){ const [a,b]=t.dataset.loghere.split(',').map(Number); map.closePopup(); startDraft(a,b); openSheet("log"); revealDraft(); }
+  else if(t.dataset.edit){ const f=S.finds.find(x=>x.id===t.dataset.edit); map.closePopup(); if(f){ startDraft(f.lat,f.lon,f); openSheet("log"); revealDraft(); } }
   else if(t.dataset.del){ S.finds=S.finds.filter(x=>x.id!==t.dataset.del); map.closePopup(); await saveFinds(); status('Find deleted.',2000); }
   else if(t.dataset.go){ const f=S.finds.find(x=>x.id===t.dataset.go); if(f){ openSheet(null); map.setView([f.lat,f.lon],17); } }
 });
