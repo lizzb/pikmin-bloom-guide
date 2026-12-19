@@ -522,15 +522,27 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
 /* ---------- area + OSM load ---------- */
 async function setArea(lat,lon,name){
   const moved=!S.area||haversine(S.area.lat,S.area.lon,lat,lon)>50;
-  S.area={lat,lon,name:name||''}; if(moved){ S.osm=[]; S.fsq=[]; await store.set('osm',[]); await store.set('fsq',[]); }
+  S.area={lat,lon,name:name||'',parts:moved?[]:(S.area.parts||[]),osmAt:moved?0:S.area.osmAt}; if(moved){ S.osm=[]; S.fsq=[]; await store.set('osm',[]); await store.set('fsq',[]); }
   await store.set('area',S.area); refreshAll();
 }
-async function overpass(q){
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// One try at one server. Overpass sends its errors (busy, rate limited, timed out) as an XML or HTML page,
+// sometimes with status 200, so the body is read as text and the reason is pulled out of it.
+async function overpassOnce(url,q){
+  const r=await fetch(url,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});
+  const text=await r.text(); let j=null;
+  try{ j=JSON.parse(text); }catch(e){}
+  if(r.ok&&j&&!(j.remark&&/error|timed out/i.test(j.remark))) return j;
+  const why=(j&&j.remark)||text.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').replace(/^.*?(Error|runtime error)/i,'$1').trim().slice(0,160)||'no details';
+  const e=new Error(`${new URL(url).host}: ${r.ok?'':'HTTP '+r.status+' '}${why}`); e.busy=r.status===429||r.status===504||/rate_limited|too busy|too many requests|timeout|timed out/i.test(why); throw e;
+}
+async function overpass(q,say){
   let err;
-  for(const url of OVERPASS){
-    try{ const r=await fetch(url,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});
-      if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(); if(j.remark&&/error|timed out/i.test(j.remark)) throw new Error(j.remark); return j; }
-    catch(e){ err=e; }
+  for(let round=0;round<3;round++){
+    for(const url of OVERPASS){
+      try{ return await overpassOnce(url,q); }catch(e){ err=e; }
+    }
+    if(round<2){ const wait=[15,40][round]; say(`  servers busy — trying again in ${wait} s (${err.message.slice(0,90)})`); await sleep(wait*1000); }
   }
   throw err;
 }
@@ -538,14 +550,19 @@ async function loadOsm(){
   if(!S.area){ status('Set an area first.',3000); return; }
   const log=$('osmLog'); log.hidden=false; log.textContent=''; $('loadOsm').disabled=true;
   const say=t=>{ log.textContent+=t+'\n'; log.scrollTop=1e6; status(t); };
-  const byId=new Map(); let failed=0;
-  for(const {label,q} of overpassQueries(S.area.lat,S.area.lon,inJapan(S.area.lat,S.area.lon))){
+  const parts=overpassQueries(S.area.lat,S.area.lon,inJapan(S.area.lat,S.area.lon));
+  // Parts that loaded are remembered, so after a failure only the missing parts are fetched again.
+  let done=new Set(S.area.parts||[]); const refresh=done.size>=parts.length; if(refresh) done=new Set();
+  const byId=new Map(refresh?[]:S.osm.map(f=>[f.id,f])); let failed=0, first=true;
+  for(let i=0;i<parts.length;i++){
+    const {label,q}=parts[i]; if(done.has(i)){ say(`${label}: already loaded`); continue; }
+    if(!first) await sleep(4000); first=false;
     say(`${label}… (can take a minute)`);
-    try{ const j=await overpass(q); let k=0; for(const el of j.elements||[]){ const f=osmToFeature(el); if(f&&!(byId.has(f.id)&&!f.g)){ byId.set(f.id,f); k++; } } say(`  ✓ ${k.toLocaleString()} places`); }
+    try{ const j=await overpass(q,say); let k=0; for(const el of j.elements||[]){ const f=osmToFeature(el); if(f&&!(byId.has(f.id)&&byId.get(f.id).g&&!f.g)){ byId.set(f.id,f); k++; } } say(`  ✓ ${k.toLocaleString()} places`); done.add(i);
+      S.osm=[...byId.values()]; S.area.parts=[...done]; S.area.osmAt=Date.now(); await store.set('osm',S.osm); await store.set('area',S.area); refreshAll(); }
     catch(e){ failed++; say(`  ✗ failed: ${e.message}`); }
   }
-  if(byId.size){ S.osm=[...byId.values()]; S.area.osmAt=Date.now(); await store.set('osm',S.osm); await store.set('area',S.area); }
-  say(failed?`Done with ${failed} part(s) missing — tap Load again to retry.`:`Done: ${S.osm.length.toLocaleString()} places within 10 km.`);
+  say(failed?`Done with ${failed} part(s) missing — tap Load again to fetch just those.`:`Done: ${S.osm.length.toLocaleString()} places within 10 km.`);
   $('loadOsm').disabled=false; refreshAll(); setTimeout(()=>status(''),4000);
 }
 
