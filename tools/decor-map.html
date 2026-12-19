@@ -31,7 +31,7 @@ button{cursor:pointer}
 #top form button{box-shadow:none;border-radius:0}
 #results{position:absolute;z-index:1001;top:calc(56px + env(safe-area-inset-top,0px));left:8px;right:8px;background:var(--panel);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:none}
 #results button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 12px}
-#status{position:absolute;z-index:999;left:8px;bottom:66px;max-width:calc(100% - 16px);background:var(--panel);border-radius:10px;box-shadow:var(--shadow);padding:6px 10px;font-size:13px;color:var(--muted);display:none}
+#status{position:absolute;z-index:999;left:8px;bottom:86px;max-width:calc(100% - 16px);background:var(--panel);border-radius:10px;box-shadow:var(--shadow);padding:6px 10px;font-size:13px;color:var(--muted);display:none}
 
 /* bottom nav */
 #nav{position:absolute;z-index:1100;left:0;right:0;bottom:0;height:58px;display:flex;background:var(--panel);border-top:1px solid var(--line)}
@@ -369,7 +369,8 @@ function overpassQueries(lat,lon,withWorship){
   return [
     {label:'Shops, food & services', q:`${head}(nwr${A}[amenity~"^(${amen})$"];nwr${A}[shop~"^(${shops})$"];nwr${A}[tourism~"^(hotel|gallery|museum)$"];nwr${A}[cuisine];);out center tags;`},
     {label:'Parks, water, forests & other areas', q:`${head}(nwr${A}[leisure~"^(park|stadium)$"];nwr${A}[natural~"^(wood|water|beach)$"];nwr${A}[landuse=forest];nwr${A}[tourism~"^(zoo|theme_park)$"];nwr${A}[aeroway=aerodrome];nwr${A}[amenity~"^(university|college)$"];);out tags geom;`},
-    {label:'Bus stops, stations, bridges & peaks', q:`${head}(node${A}[highway=bus_stop];node${A}[natural=peak];nwr${A}[railway=station];nwr${A}[building=train_station];way${A}[bridge=yes];);out center tags;`},
+    {label:'Bus stops, stations & peaks', q:`${head}(node${A}[highway=bus_stop];node${A}[natural=peak];nwr${A}[railway=station];nwr${A}[building=train_station];);out center tags;`},
+    {label:'Bridges', q:`${head}way${A}[bridge=yes];out center tags;`},
   ];
 }
 

@@ -10,7 +10,7 @@ let n = 0; const ok = (name, fn) => { fn(); n++; };
 
 ok('10 km radius in every Overpass query', () => {
   const qs = C.overpassQueries(40.7128, -74.006, false);
-  assert.equal(qs.length, 3);
+  assert.equal(qs.length, 4);
   for (const q of qs) { assert.ok(q.q.includes('(around:10000,40.71280,-74.00600)')); assert.ok(!q.q.includes('place_of_worship')); }
   assert.ok(C.overpassQueries(35.68, 139.76, true)[0].q.includes('place_of_worship'));
 });
