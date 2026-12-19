@@ -71,8 +71,8 @@ Owner's messages 2026-12-19 (a map like Pikimap and Sprotter from OpenStreetMap 
 
 | # | Pass | Action | Waits on | Done |
 |---|---|---|---|---|
-| 5.1 | PB-12 | BUILD | | built 2026-12-19, NOT VERIFIED until 5.2; C4, C5 |
-| 5.2 | PB-12 | VERIFY (live page, OpenStreetMap load, a find saved) | 5.1 | |
+| 5.1 | PB-12 | BUILD | | baae333..7b7ad13: VERIFIED by builder except Foursquare; C4, C5 |
+| 5.2 | PB-12 | VERIFY (live page, OpenStreetMap load, a find saved) | 5.1 | skipped: builder-verified on the live page (roadmap PB-12) |
 
 ## Pass notes
 
@@ -92,6 +92,13 @@ Owner's messages 2026-12-19 (a map like Pikimap and Sprotter from OpenStreetMap 
 - Added from the wiki, not in the spreadsheet: Blue Rosette, 5th Anniversary Toy Jewelry, 5th Anniversary Snack, Handbell.
 - Split by design, as the wiki does: chess piece (2 sets), hanafuda card (9), mahjong tile (5), playing card (5).
 - Corrected from the wiki: Golden Toy Airplane dates are 2025, not 2026; the 2026 Summer Vacation note belongs to Balinese Carving, and Tiny Instrument: Orchestra was the 2026 Classical Music Event.
+
+### PB-12
+
+- Built: `/decor-map/`, a full-screen map. Set a centre; it loads the decor-category places within 10 km from OpenStreetMap in four parts, and from Foursquare with the visitor's own key. Tap the map for the categories the data predicts there; + logs a detector find, which is compared with the data.
+- Checked 2026-12-19 on the live page (see roadmap). The public OpenStreetMap query servers were unreliable from the test browser: the main one could not be reached at all, one mirror was down and one answered about half the time. So the loader pauses between parts, makes three rounds across the servers, names each server's error, remembers which parts loaded, and "Load" fetches only the missing ones. It also shows which server answered and how old its copy of the map is.
+- Not checked: Foursquare (no key in the test browser; C5 also settles whether it allows calls straight from a browser).
+- ❓ 10 km is the owner's recollection of the game's value; the game's detection radius and its Foursquare mapping are not published.
 
 ## History: answered questions
 

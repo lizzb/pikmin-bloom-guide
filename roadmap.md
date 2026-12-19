@@ -6,7 +6,7 @@ new work gets the next PB number here and a row there.
 
 #### PB-1 — Run queue: everything in this repo — S / Conf:H
 
-Status: QUEUE OPEN 2026-12-19 — row 5.2; owner checks C2, C3, C4, C5
+Status: QUEUE WAITING ON OWNER 2026-12-19 — C2, C3, C4, C5
 Approval: APPROVED 2026-12-11 (owner: "i think only 1 run queue is probably sufficient for this project")
 Min agent: n/a (each row runs at its pass's Min agent)
 Plan: plans/PB-1-run-queue.md
@@ -119,7 +119,8 @@ Filed: 2026-12-12
 
 #### PB-12 — Decor map: decor categories within 10 km of a point, from OpenStreetMap and Foursquare, plus detector finds — L / Conf:M
 
-Status: IMPLEMENTED (NOT VERIFIED) 2026-12-19 (logic tests and build pass; not yet used in a browser against the live map services)
+Status: VERIFIED 2026-12-19 except Foursquare (live /decor-map/ at 500 px after Pages run on 7b7ad13: Ithaca NY loaded all four OpenStreetMap parts, 1,513 places, with outlines; tap gave "what's here"; a find was saved and survived a reload; Manhattan's first part gave 20,230 places. Not checked: Foursquare, which needs the owner's key (C5); the phone's own location button; a full load of a city as dense as Manhattan)
+Verified by: Claude Fable 5.2, 2026-12-19 (builder)
 Approval: PENDING
 Built by: Claude Fable 5.2, 2026-12-19
 Min agent: medium Opus
