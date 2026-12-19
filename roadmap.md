@@ -6,7 +6,7 @@ new work gets the next PB number here and a row there.
 
 #### PB-1 — Run queue: everything in this repo — S / Conf:H
 
-Status: QUEUE WAITING ON OWNER 2026-12-12 — C2, C3
+Status: QUEUE OPEN 2026-12-19 — row 5.2; owner checks C2, C3, C4, C5
 Approval: APPROVED 2026-12-11 (owner: "i think only 1 run queue is probably sufficient for this project")
 Min agent: n/a (each row runs at its pass's Min agent)
 Plan: plans/PB-1-run-queue.md
@@ -116,3 +116,27 @@ Dependencies: PB-8
 Min agent: medium Opus
 Plan: plans/PB-11-event-challenge-redesign.md
 Filed: 2026-12-12
+
+#### PB-12 — Decor map: decor categories within 10 km of a point, from OpenStreetMap and Foursquare, plus detector finds — L / Conf:M
+
+Status: IMPLEMENTED (NOT VERIFIED) 2026-12-19 (logic tests and build pass; not yet used in a browser against the live map services)
+Approval: PENDING
+Built by: Claude Fable 5.2, 2026-12-19
+Min agent: medium Opus
+Filed: 2026-12-19
+Owner (2026-12-19): "Build a web app for me similar to pikimap and Sprotter that allows me to ingest the same data
+That Pigpen bloom uses in order to detect categories for seedling types, which is from OpenMap and Foursquare, allow
+me to also indicate manually by using my detector things that appear in a given area ... only focus on ingesting
+within a 10-mile radius of a given point at any time. This will be a tool just for me at first." Then: "Change it
+from within 10 miles to within 10km, which I think is the value used in game. Add it as another subpage from my
+Pikmin bloom guide repo/live guide and push it now".
+Built: `tools/decor-map.html`, served at `/decor-map/`, with a card on the index; `tools/test_decor_map.js`.
+Sources: OpenStreetMap tags per category from https://www.pikminwiki.com/Decor (read 2026-12-19), which also names
+OpenStreetMap and Foursquare as the game's data sources. ❓ The 10 km radius is the owner's recollection of the game's
+value; no source found. ❓ The game's Foursquare category mapping and its detection radius are not published.
+Defaults chosen: Foursquare places are matched by category name (approximate); tags not in the wiki table (museum,
+gallery, cosmetics, confectionery, coffee_shop, burger) are guesses, off by default; "what's here" radius 40 m,
+a setting; finds and the Foursquare key stay in the visitor's browser; the page is a full document copied as is,
+with its own link back instead of the shared link row. Alternative: a proxy for Foursquare if it refuses browser
+calls (C5).
+

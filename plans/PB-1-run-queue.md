@@ -2,7 +2,7 @@
 
 The one run queue for this project (owner, 2026-12-11). A sequencing pass, never built itself. Send `NEXT PB-1` (or just `NEXT`) to run the next ready row. This repo is public, so nothing private goes in here.
 
-No rows to run; waiting on owner checks C2 and C3 (filed 2026-12-12). New work: add rows and set the roadmap status back to QUEUE OPEN.
+No rows to run; waiting on owner checks C2 and C3 (filed 2026-12-12) and C4 and C5 (filed 2026-12-19). New work: add rows and set the roadmap status back to QUEUE OPEN.
 
 ## Open items
 
@@ -13,6 +13,8 @@ No rows to run; waiting on owner checks C2 and C3 (filed 2026-12-12). New work: 
 | C1 | PB-2 | On your phone, open the decor checklist, tap **Copy my checklist**, then paste into Notes. You should get a link ending in a long code after `#have=`. | done 2026-12-11 (owner: "that link worked, i was able to open it in my laptop browser ... and import the progress") |
 | C2 | PB-1 | At your next Big Flower, open the Big Flower helper, put the game's own flower estimate under **Calibrate with the game's own estimate**, then plant by the Schedule. Note whether the circle ran out of fresh ground when it said (about 2 min with 40 Pikmin at 5 km/h). |  |
 | C3 | PB-10 | On your phone, open the guide, tap the **Notes (overview)** card, then **Edit on GitHub**. Change one word in overview.md (e.g. a heading under "Seedlings"), commit it, wait about half a minute and reload the Notes page. The word should show the change, and the sections should open and close when tapped. | |
+| C4 | PB-12 | On your phone, open the guide, tap the **Decor map** card, move the map to where you play and tap **Set area here & load OpenStreetMap**. All three parts should end with a tick, and coloured dots and park outlines should appear. Then tap **+**, pin a find, pick its category and save; it should show in **Finds**. | |
+| C5 | PB-12 | In the Decor map, open **Data**, paste your Foursquare Places service key and tap **Scan Foursquare**. Note whether it lists a count per category or says the browser could not reach Foursquare (then it needs a small proxy). | |
 
 ### Open questions
 
@@ -62,6 +64,15 @@ Owner's messages 2026-12-12 (day column, tap to pick, three styles, laps to mont
 | 4.1 | PB-11 | BUILD (stage A) | | cb5ffac: stage A built, NOT VERIFIED until 4.3 (runner re-checked 38 tests and the 12 Dec numbers by hand) |
 | 4.2 | PB-11 | BUILD (stage B) | 4.1 | ef059f7: VERIFIED by builder, whole pass (runner re-ran 41 tests; live page has the reward lines) |
 | 4.3 | PB-11 | VERIFY | 4.2 | skipped: builder-verified (plans/PB-11-event-challenge-redesign.md, Built) |
+
+### Phase 5: decor map
+
+Owner's messages 2026-12-19 (a map like Pikimap and Sprotter from OpenStreetMap and Foursquare, with detector finds; 10 km; "push it now").
+
+| # | Pass | Action | Waits on | Done |
+|---|---|---|---|---|
+| 5.1 | PB-12 | BUILD | | built 2026-12-19, NOT VERIFIED until 5.2; C4, C5 |
+| 5.2 | PB-12 | VERIFY (live page, OpenStreetMap load, a find saved) | 5.1 | |
 
 ## Pass notes
 

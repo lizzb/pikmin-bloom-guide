@@ -8,6 +8,7 @@ Pages (all relative links, so the site works under /pikmin-bloom-guide/):
     /planting-calculator/ tools/planting-calculator.html
     /event-challenge/     tools/event-challenge.html + tools/event-challenge-days.js
     /decor-checklist/     tools/decor-checklist.html + tools/decor-checklist-data.json
+    /decor-map/           tools/decor-map.html (a full page: copied as is, with its own link back)
     /handbook/            guide/handbook-skeleton.md via raw/build_handbook_html.py
     /overview/            guide/overview.md via tools/build_overview_html.py
 
@@ -43,6 +44,8 @@ CARDS = [
      "This month's event stages and steps: tap the one you are on to see the fewest days left and how far you can get by the month's end."),
     ('decor-checklist/', 'Decor checklist',
      'Tick off every decor Pikmin you have, by place, color and rarity. Your ticks stay in your own browser.'),
+    ('decor-map/', 'Decor map',
+     'Which decor categories the map data predicts within 10 km of a point, from OpenStreetMap and Foursquare, plus your own detector finds.'),
     ('overview/', 'Notes (overview)',
      'My running notes on the game, in collapsible sections. Edited on GitHub from a phone; the page rebuilds after each save.'),
     ('handbook/', 'Handbook (work in progress)',
@@ -170,6 +173,12 @@ def main():
     write('decor-checklist/index.html', as_document(
         page.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')),
         'decor-checklist/'))
+
+    # A full-screen map with its own doctype and its own link back to the index, so it is copied as is.
+    decor_map = (ROOT / 'tools/decor-map.html').read_text(encoding='utf-8')
+    if not decor_map.lstrip().lower().startswith('<!doctype') or 'href="../"' not in decor_map:
+        sys.exit('decor-map.html must be a full document with a link back to ../')
+    write('decor-map/index.html', decor_map)
 
     handbook = OUT / '.handbook-fragment.html'
     subprocess.run([sys.executable, str(ROOT / 'raw/build_handbook_html.py'),
