@@ -56,4 +56,13 @@ ok('probe: nearest per category within the radius', () => {
   assert.equal(C.probe(40.0005, -73.9988, 40, [guess], false).length, 0);
   assert.equal(C.probe(40.0005, -73.9988, 40, [guess], true).length, 1);
 });
+ok('every category has a Pikipedia icon file and no emoji', () => {
+  for (const c of C.CATS) {
+    assert.ok(/^[0-9a-f]\/[0-9a-f]{2}\/[^/]+_icon\.png$/i.test(c.ic), c.id + ' icon ' + c.ic);
+    assert.equal(c.e, undefined, c.id + ' still has an emoji');
+    const h = C.ico(c, 20);
+    assert.ok(h.includes('pikmin.wiki.gallery/images/') && h.startsWith('<img'), c.id);
+  }
+  assert.ok(C.ico(C.CAT.cafe).includes('Caf%C3%A9_icon.png'));
+});
 console.log(`decor map: ${n} checks passed`);

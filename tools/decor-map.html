@@ -66,7 +66,10 @@ label{font-size:13px;color:var(--muted);display:block;margin-top:8px}
 .warn{color:var(--warn)}
 .log{font:12px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);border-radius:8px;padding:8px;white-space:pre-wrap;max-height:120px;overflow:auto;margin-top:6px}
 .find{border-bottom:1px solid var(--line);padding:8px 0;display:flex;gap:10px;align-items:flex-start}
-.find .e{font-size:22px}
+.find .e{display:flex;align-items:center}
+.ci{width:1.25em;height:1.25em;object-fit:contain;vertical-align:-.3em}
+.ci-x{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font:700 .75em/1 system-ui;width:1.4em;height:1.4em}
+.pin .ci{width:26px;height:26px}
 .find .t{flex:1;min-width:0}
 .find .t b{display:block}
 .find .t small{color:var(--muted)}
@@ -205,50 +208,58 @@ const KM = 1000;
 // g:true marks a tag that is my guess, not in the community tables.
 // Order = display order (game order). "pri" lower = more specific, wins marker colour.
 const CATS = [
-  {id:'restaurant', name:'Restaurant', e:'🍽️', pri:9, osm:[['amenity','restaurant']], fsq:/restaurant|diner|buffet|steakhouse|bistro|pizzeria|gastropub|food court|^bar$|^pub$/i, kw:'restaurant'},
-  {id:'cafe', name:'Café', e:'☕', pri:5, osm:[['amenity','cafe'],['cuisine','coffee_shop',1]], fsq:/caf[eé]|coffee|tea house|tea room/i, kw:'coffee'},
-  {id:'sweetshop', name:'Sweetshop', e:'🍩', pri:4, osm:[['shop','pastry'],['shop','confectionery',1]], fsq:/dessert|pastry|cupcake|donut|candy store|chocolate/i, kw:'dessert'},
-  {id:'movie', name:'Movie Theater', e:'🎬', pri:3, osm:[['amenity','cinema']], fsq:/movie theater|cinema|multiplex/i, kw:'movie theater'},
-  {id:'pharmacy', name:'Pharmacy', e:'💊', pri:5, osm:[['amenity','pharmacy']], fsq:/drugstore|pharmacy/i, kw:'pharmacy'},
-  {id:'zoo', name:'Zoo', e:'🦁', pri:3, area:1, osm:[['tourism','zoo']], fsq:/^zoo/i, kw:'zoo'},
-  {id:'forest', name:'Forest', e:'🌲', pri:8, area:1, osm:[['natural','wood'],['landuse','forest']], fsq:/^forest|^woods/i, kw:'forest'},
-  {id:'water', name:'Waterside', e:'🎣', pri:8, area:1, osm:[['natural','water']], fsq:/^lake|^river|^pond|^reservoir|waterfront/i, kw:'lake'},
-  {id:'post', name:'Post Office', e:'📮', pri:4, osm:[['amenity','post_office']], fsq:/post office/i, kw:'post office'},
-  {id:'art', name:'Art Gallery', e:'🖼️', pri:4, osm:[['shop','art'],['tourism','gallery',1],['tourism','museum',1]], fsq:/art gallery|art museum|^museum|art school/i, kw:'art gallery'},
-  {id:'airport', name:'Airport', e:'✈️', pri:2, area:1, osm:[['aeroway','aerodrome']], fsq:/^airport|international airport/i, kw:'airport'},
-  {id:'station', name:'Station', e:'🚉', pri:3, osm:[['railway','station'],['building','train_station']], fsq:/rail station|train station|tram station|metro station|light rail station/i, kw:'train station'},
-  {id:'beach', name:'Beach', e:'🏖️', pri:3, area:1, osm:[['natural','beach']], fsq:/beach$/i, kw:'beach'},
-  {id:'burger', name:'Burger Place', e:'🍔', pri:6, osm:[['amenity','fast_food'],['cuisine','burger',1]], fsq:/burger|fast food/i, kw:'fast food'},
-  {id:'corner', name:'Corner Store', e:'🏪', pri:5, osm:[['shop','convenience']], fsq:/convenience store/i, kw:'convenience store'},
-  {id:'supermarket', name:'Supermarket', e:'🛒', pri:5, osm:[['shop','supermarket']], fsq:/supermarket|grocery/i, kw:'supermarket'},
-  {id:'bakery', name:'Bakery', e:'🥖', pri:4, osm:[['shop','bakery']], fsq:/bakery/i, kw:'bakery'},
-  {id:'hair', name:'Hair Salon', e:'✂️', pri:5, osm:[['shop','hairdresser']], fsq:/hair salon|barbershop/i, kw:'hair salon'},
-  {id:'clothes', name:'Clothes Store', e:'👕', pri:5, osm:[['shop','clothes'],['shop','shoes']], fsq:/clothing store|shoe store|fashion retail|boutique/i, kw:'clothing store'},
-  {id:'park', name:'Park', e:'🍀', pri:7, area:1, osm:[['leisure','park']], fsq:/^park$|^playground$|urban park|state \/ provincial park|national park/i, kw:'park'},
-  {id:'library', name:'Library & Bookstore', e:'📚', pri:4, osm:[['amenity','library'],['shop','books']], fsq:/library|bookstore/i, kw:'bookstore'},
-  {id:'sushi', name:'Sushi Restaurant', e:'🍣', pri:1, osm:[['cuisine','sushi']], fsq:/sushi/i, kw:'sushi'},
-  {id:'mountain', name:'Mountain', e:'⛰️', pri:3, osm:[['natural','peak']], fsq:/^mountain/i, kw:'mountain'},
-  {id:'stadium', name:'Stadium', e:'🏟️', pri:3, area:1, osm:[['leisure','stadium']], fsq:/stadium/i, kw:'stadium'},
-  {id:'themepark', name:'Theme Park', e:'🎢', pri:2, area:1, osm:[['tourism','theme_park']], fsq:/theme park|amusement park/i, kw:'theme park'},
-  {id:'bus', name:'Bus Stop', e:'🚌', pri:7, osm:[['highway','bus_stop']], fsq:/bus stop|bus station/i, kw:'bus stop'},
-  {id:'italian', name:'Italian Restaurant', e:'🍕', pri:1, osm:[['cuisine','pizza'],['cuisine','mediterranean'],['cuisine','italian'],['cuisine','pasta']], fsq:/italian|pizz|pasta|mediterranean/i, kw:'pizza'},
-  {id:'ramen', name:'Ramen Restaurant', e:'🍜', pri:1, osm:[['cuisine','chinese'],['cuisine','noodle'],['cuisine','ramen'],['cuisine','udon'],['cuisine','soba']], fsq:/ramen|noodle|udon|soba|chinese restaurant/i, kw:'ramen'},
-  {id:'bridge', name:'Bridge', e:'🌉', pri:7, osm:[['bridge','yes']], fsq:/^bridge/i, kw:'bridge'},
-  {id:'hotel', name:'Hotel', e:'🛎️', pri:5, osm:[['tourism','hotel']], fsq:/hotel/i, kw:'hotel'},
-  {id:'makeup', name:'Makeup Store', e:'💄', pri:4, osm:[['shop','department_store'],['shop','cosmetics',1]], fsq:/department store|cosmetics/i, kw:'department store'},
-  {id:'shrine', name:'Shrine & Temple', e:'⛩️', pri:4, jp:1, osm:[['amenity','place_of_worship']], fsq:/shrine|temple/i, kw:'shrine'},
-  {id:'appliance', name:'Appliances Store', e:'🔌', pri:4, osm:[['shop','appliance'],['shop','computer'],['shop','electronics']], fsq:/electronics store|appliance|computers and electronics/i, kw:'electronics store'},
-  {id:'curry', name:'Curry Restaurant', e:'🍛', pri:1, osm:[['cuisine','curry'],['cuisine','indian'],['cuisine','sri_lankan']], fsq:/indian|curry|sri lankan/i, kw:'indian restaurant'},
-  {id:'diy', name:'DIY Store', e:'🔧', pri:4, osm:[['shop','doityourself'],['shop','hardware']], fsq:/hardware store|home improvement/i, kw:'hardware store'},
-  {id:'university', name:'University & College', e:'🎓', pri:6, area:1, osm:[['amenity','university'],['amenity','college']], fsq:/^college|^university|community college/i, kw:'university'},
-  {id:'mexican', name:'Mexican Restaurant', e:'🌮', pri:1, osm:[['cuisine','mexican']], fsq:/mexican|taco|burrito/i, kw:'mexican restaurant'},
-  {id:'laundry', name:'Laundromat & Dry Cleaner', e:'🧺', pri:4, osm:[['shop','laundry'],['shop','dry_cleaning']], fsq:/laundromat|laundry|dry cleaner/i, kw:'laundromat'},
-  {id:'korean', name:'Korean Restaurant', e:'🥘', pri:1, osm:[['cuisine','korean']], fsq:/korean/i, kw:'korean restaurant'},
-  {id:'stationery', name:'Stationery Store', e:'✏️', pri:4, osm:[['shop','stationery'],['shop','craft']], fsq:/stationery|arts and crafts|office supply/i, kw:'stationery'},
-  {id:'roadside', name:'Roadside', e:'🛣️', pri:99, manual:1, osm:[], fsq:null, kw:null},
+  {id:'restaurant', name:'Restaurant', ic:'1/13/Restaurant_icon.png', pri:9, osm:[['amenity','restaurant']], fsq:/restaurant|diner|buffet|steakhouse|bistro|pizzeria|gastropub|food court|^bar$|^pub$/i, kw:'restaurant'},
+  {id:'cafe', name:'Café', ic:'5/59/Café_icon.png', pri:5, osm:[['amenity','cafe'],['cuisine','coffee_shop',1]], fsq:/caf[eé]|coffee|tea house|tea room/i, kw:'coffee'},
+  {id:'sweetshop', name:'Sweetshop', ic:'3/37/Sweetshop_icon.png', pri:4, osm:[['shop','pastry'],['shop','confectionery',1]], fsq:/dessert|pastry|cupcake|donut|candy store|chocolate/i, kw:'dessert'},
+  {id:'movie', name:'Movie Theater', ic:'9/9d/Movie_Theater_icon.png', pri:3, osm:[['amenity','cinema']], fsq:/movie theater|cinema|multiplex/i, kw:'movie theater'},
+  {id:'pharmacy', name:'Pharmacy', ic:'7/79/Pharmacy_icon.png', pri:5, osm:[['amenity','pharmacy']], fsq:/drugstore|pharmacy/i, kw:'pharmacy'},
+  {id:'zoo', name:'Zoo', ic:'5/5e/Zoo_icon.png', pri:3, area:1, osm:[['tourism','zoo']], fsq:/^zoo/i, kw:'zoo'},
+  {id:'forest', name:'Forest', ic:'2/20/Forest_icon.png', pri:8, area:1, osm:[['natural','wood'],['landuse','forest']], fsq:/^forest|^woods/i, kw:'forest'},
+  {id:'water', name:'Waterside', ic:'3/3e/Waterside_icon.png', pri:8, area:1, osm:[['natural','water']], fsq:/^lake|^river|^pond|^reservoir|waterfront/i, kw:'lake'},
+  {id:'post', name:'Post Office', ic:'7/7e/Post_Office_icon.png', pri:4, osm:[['amenity','post_office']], fsq:/post office/i, kw:'post office'},
+  {id:'art', name:'Art Gallery', ic:'d/de/Art_Gallery_icon.png', pri:4, osm:[['shop','art'],['tourism','gallery',1],['tourism','museum',1]], fsq:/art gallery|art museum|^museum|art school/i, kw:'art gallery'},
+  {id:'airport', name:'Airport', ic:'8/81/Airport_icon.png', pri:2, area:1, osm:[['aeroway','aerodrome']], fsq:/^airport|international airport/i, kw:'airport'},
+  {id:'station', name:'Station', ic:'9/9a/Station_icon.png', pri:3, osm:[['railway','station'],['building','train_station']], fsq:/rail station|train station|tram station|metro station|light rail station/i, kw:'train station'},
+  {id:'beach', name:'Beach', ic:'5/55/Beach_icon.png', pri:3, area:1, osm:[['natural','beach']], fsq:/beach$/i, kw:'beach'},
+  {id:'burger', name:'Burger Place', ic:'8/83/Burger_Place_icon.png', pri:6, osm:[['amenity','fast_food'],['cuisine','burger',1]], fsq:/burger|fast food/i, kw:'fast food'},
+  {id:'corner', name:'Corner Store', ic:'1/15/Mini-mart_icon.png', pri:5, osm:[['shop','convenience']], fsq:/convenience store/i, kw:'convenience store'},
+  {id:'supermarket', name:'Supermarket', ic:'6/61/Supermarket_icon.png', pri:5, osm:[['shop','supermarket']], fsq:/supermarket|grocery/i, kw:'supermarket'},
+  {id:'bakery', name:'Bakery', ic:'a/ac/Bakery_icon.png', pri:4, osm:[['shop','bakery']], fsq:/bakery/i, kw:'bakery'},
+  {id:'hair', name:'Hair Salon', ic:'b/b7/Hair_Salon_icon.png', pri:5, osm:[['shop','hairdresser']], fsq:/hair salon|barbershop/i, kw:'hair salon'},
+  {id:'clothes', name:'Clothes Store', ic:'2/2e/Clothes_Store_icon.png', pri:5, osm:[['shop','clothes'],['shop','shoes']], fsq:/clothing store|shoe store|fashion retail|boutique/i, kw:'clothing store'},
+  {id:'park', name:'Park', ic:'0/0d/Park_icon.png', pri:7, area:1, osm:[['leisure','park']], fsq:/^park$|^playground$|urban park|state \/ provincial park|national park/i, kw:'park'},
+  {id:'library', name:'Library & Bookstore', ic:'1/1f/Library_icon.png', pri:4, osm:[['amenity','library'],['shop','books']], fsq:/library|bookstore/i, kw:'bookstore'},
+  {id:'sushi', name:'Sushi Restaurant', ic:'7/77/Sushi_Restaurant_icon.png', pri:1, osm:[['cuisine','sushi']], fsq:/sushi/i, kw:'sushi'},
+  {id:'mountain', name:'Mountain', ic:'1/19/Mountain_icon.png', pri:3, osm:[['natural','peak']], fsq:/^mountain/i, kw:'mountain'},
+  {id:'stadium', name:'Stadium', ic:'c/cc/Stadium_icon.png', pri:3, area:1, osm:[['leisure','stadium']], fsq:/stadium/i, kw:'stadium'},
+  {id:'themepark', name:'Theme Park', ic:'9/90/ThemePark_icon.png', pri:2, area:1, osm:[['tourism','theme_park']], fsq:/theme park|amusement park/i, kw:'theme park'},
+  {id:'bus', name:'Bus Stop', ic:'8/8e/Bus_Stop_icon.png', pri:7, osm:[['highway','bus_stop']], fsq:/bus stop|bus station/i, kw:'bus stop'},
+  {id:'italian', name:'Italian Restaurant', ic:'d/d5/Italian_Restaurant_icon.png', pri:1, osm:[['cuisine','pizza'],['cuisine','mediterranean'],['cuisine','italian'],['cuisine','pasta']], fsq:/italian|pizz|pasta|mediterranean/i, kw:'pizza'},
+  {id:'ramen', name:'Ramen Restaurant', ic:'3/3d/Ramen_Restaurant_icon.png', pri:1, osm:[['cuisine','chinese'],['cuisine','noodle'],['cuisine','ramen'],['cuisine','udon'],['cuisine','soba']], fsq:/ramen|noodle|udon|soba|chinese restaurant/i, kw:'ramen'},
+  {id:'bridge', name:'Bridge', ic:'4/4e/Bridge_icon.png', pri:7, osm:[['bridge','yes']], fsq:/^bridge/i, kw:'bridge'},
+  {id:'hotel', name:'Hotel', ic:'2/2d/Hotel_icon.png', pri:5, osm:[['tourism','hotel']], fsq:/hotel/i, kw:'hotel'},
+  {id:'makeup', name:'Makeup Store', ic:'5/50/Makeup_icon.png', pri:4, osm:[['shop','department_store'],['shop','cosmetics',1]], fsq:/department store|cosmetics/i, kw:'department store'},
+  {id:'shrine', name:'Shrine & Temple', ic:'3/3d/Shrine_icon.png', pri:4, jp:1, osm:[['amenity','place_of_worship']], fsq:/shrine|temple/i, kw:'shrine'},
+  {id:'appliance', name:'Appliances Store', ic:'6/67/Appliances_Store_icon.png', pri:4, osm:[['shop','appliance'],['shop','computer'],['shop','electronics']], fsq:/electronics store|appliance|computers and electronics/i, kw:'electronics store'},
+  {id:'curry', name:'Curry Restaurant', ic:'d/d3/Curry_Restaurant_icon.png', pri:1, osm:[['cuisine','curry'],['cuisine','indian'],['cuisine','sri_lankan']], fsq:/indian|curry|sri lankan/i, kw:'indian restaurant'},
+  {id:'diy', name:'DIY Store', ic:'a/ac/DIY_Store_icon.png', pri:4, osm:[['shop','doityourself'],['shop','hardware']], fsq:/hardware store|home improvement/i, kw:'hardware store'},
+  {id:'university', name:'University & College', ic:'6/64/University_icon.png', pri:6, area:1, osm:[['amenity','university'],['amenity','college']], fsq:/^college|^university|community college/i, kw:'university'},
+  {id:'mexican', name:'Mexican Restaurant', ic:'8/80/Mexican_Restaurant_icon.png', pri:1, osm:[['cuisine','mexican']], fsq:/mexican|taco|burrito/i, kw:'mexican restaurant'},
+  {id:'laundry', name:'Laundromat & Dry Cleaner', ic:'3/35/Laundry_icon.png', pri:4, osm:[['shop','laundry'],['shop','dry_cleaning']], fsq:/laundromat|laundry|dry cleaner/i, kw:'laundromat'},
+  {id:'korean', name:'Korean Restaurant', ic:'6/60/Korean_Restaurant_icon.png', pri:1, osm:[['cuisine','korean']], fsq:/korean/i, kw:'korean restaurant'},
+  {id:'stationery', name:'Stationery Store', ic:'8/8d/Stationery_Store_icon.png', pri:4, osm:[['shop','stationery'],['shop','craft']], fsq:/stationery|arts and crafts|office supply/i, kw:'stationery'},
+  {id:'roadside', name:'Roadside', ic:'2/25/Roadside_icon.png', pri:99, manual:1, osm:[], fsq:null, kw:null},
 ];
+// Category icons are the ones Pikipedia shows for each decor category. They are linked from the
+// wiki's image host when the page is open (nothing is copied into this repo); if one will not load,
+// a coloured initial stands in.
+const ICON_BASE='https://pikmin.wiki.gallery/images/';
 const CAT = Object.fromEntries(CATS.map((c,i)=>{ c.color=`hsl(${Math.round(i*137.508)%360} ${i%2?62:72}% ${i%3===0?38:46}%)`; return [c.id,c]; }));
 
+function ico(c,sz){
+  const px=sz||20, letter=(c.name||'?').charAt(0).replace(/[<>&"]/g,'');
+  return `<img class="ci" src="${ICON_BASE}${encodeURI(c.ic)}" alt="" width="${px}" height="${px}" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;ci ci-x&quot; style=&quot;background:${c.color}&quot;>${letter}</span>'">`;
+}
 function inJapan(lat,lon){ return lat>24 && lat<46 && lon>122.5 && lon<146.5; }
 
 /** OSM tags -> [{c:catId, g:bool}] */
@@ -386,7 +397,7 @@ function probe(lat,lon,r,features,useGuess){
   }
   return Object.values(best).sort((a,b)=>a.d-b.d);
 }
-if(typeof module!=='undefined') module.exports={CATS,CAT,classifyOsm,classifyFsq,haversine,distToFeature,osmToFeature,fsqToFeature,overpassQueries,probe,simplify,inRing};
+if(typeof module!=='undefined') module.exports={ico,CATS,CAT,classifyOsm,classifyFsq,haversine,distToFeature,osmToFeature,fsqToFeature,overpassQueries,probe,simplify,inRing};
 </script>
 <script>
 "use strict";
@@ -426,7 +437,7 @@ function visCat(f){ // most specific visible category of a feature
   let b=null; for(const k of f.cats){ if(k.g&&!S.set.useGuess) continue; if(!S.on.has(k.c)) continue; const c=CAT[k.c]; if(!b||c.pri<b.pri) b=c; } return b;
 }
 function featurePopup(f){
-  const cats=f.cats.filter(k=>S.set.useGuess||!k.g).map(k=>`${CAT[k.c].e} ${esc(CAT[k.c].name)}${k.g?' <span style="color:#b4541a">(guess)</span>':''}`).join('<br>');
+  const cats=f.cats.filter(k=>S.set.useGuess||!k.g).map(k=>`${ico(CAT[k.c],16)} ${esc(CAT[k.c].name)}${k.g?' <span style="color:#b4541a">(guess)</span>':''}`).join('<br>');
   const tags=Object.entries(f.t||{}).map(([k,v])=>f.s==='osm'?`${esc(k)}=${esc(v)}`:esc(v)).join(' · ');
   const link=f.s==='osm'?`<a href="https://www.openstreetmap.org/${({n:'node',w:'way',r:'relation'})[f.id[1]]}/${f.id.slice(2)}" target="_blank" rel="noopener">View on OSM</a>`:'';
   return `<b>${esc(f.n||'(unnamed)')}</b><br>${cats}<div class="pop-tags">${f.s==='osm'?'OpenStreetMap':'Foursquare'} · ${tags}${f.a?'<br>'+esc(f.a):''}</div>${link}`;
@@ -476,16 +487,16 @@ function renderFinds(){
   findLayer.clearLayers(); if(!S.src.finds) return;
   for(const f of S.finds){
     const c=CAT[f.cat]||CAT.roadside;
-    const m=L.marker([f.lat,f.lon],{icon:L.divIcon({className:'',html:`<div class="pin">${c.e}</div>`,iconSize:[34,34],iconAnchor:[17,17]})});
+    const m=L.marker([f.lat,f.lon],{icon:L.divIcon({className:'',html:`<div class="pin">${ico(c,26)}</div>`,iconSize:[34,34],iconAnchor:[17,17]})});
     m.bindPopup(()=>{ const v=findVerdict(f);
-      return `<b>${c.e} ${esc(c.name)}</b><br>${esc(f.kind)} · ${new Date(f.ts).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}${f.note?'<br>'+esc(f.note):''}${v?`<div class="pop-tags">${v.ok?'✓':'✗'} ${esc(v.txt)}</div>`:''}<button class="pop-btn" data-edit="${f.id}">Edit</button> <button class="pop-btn" style="background:#b4541a" data-del="${f.id}">Delete</button>`; });
+      return `<b>${ico(c,18)} ${esc(c.name)}</b><br>${esc(f.kind)} · ${new Date(f.ts).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}${f.note?'<br>'+esc(f.note):''}${v?`<div class="pop-tags">${v.ok?'✓':'✗'} ${esc(v.txt)}</div>`:''}<button class="pop-btn" data-edit="${f.id}">Edit</button> <button class="pop-btn" style="background:#b4541a" data-del="${f.id}">Delete</button>`; });
     findLayer.addLayer(m);
   }
 }
 function renderFindList(){
   const by={}; let miss=0, checked=0;
   const rows=S.finds.slice().sort((a,b)=>b.ts-a.ts).map(f=>{ const c=CAT[f.cat]||CAT.roadside; by[c.name]=(by[c.name]||0)+1; const v=findVerdict(f); if(v){checked++; if(!v.ok) miss++;}
-    return `<div class="find"><div class="e">${c.e}</div><div class="t"><b>${esc(c.name)} <small>· ${esc(f.kind)}</small></b><small>${new Date(f.ts).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}${f.note?' — '+esc(f.note):''}${v?`<br>${v.ok?'✓':'✗'} ${esc(v.txt)}`:''}</small></div><button data-go="${f.id}">Show</button></div>`; });
+    return `<div class="find"><div class="e">${ico(c,30)}</div><div class="t"><b>${esc(c.name)} <small>· ${esc(f.kind)}</small></b><small>${new Date(f.ts).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}${f.note?' — '+esc(f.note):''}${v?`<br>${v.ok?'✓':'✗'} ${esc(v.txt)}`:''}</small></div><button data-go="${f.id}">Show</button></div>`; });
   $('findList').innerHTML=rows.join('')||'<p class="note">Nothing logged yet. Tap ＋ when your detector shows something, and pin where it was.</p>';
   $('findSummary').textContent=S.finds.length?`${S.finds.length} logged · ${Object.keys(by).length} categories${checked?` · ${miss} the map data doesn't explain`:''}`:'';
 }
@@ -495,13 +506,13 @@ async function saveFinds(){ await store.set('finds',S.finds); renderFinds(); ren
 function counts(){ const n={}; for(const f of allFeatures()) for(const k of f.cats){ if(k.g&&!S.set.useGuess) continue; n[k.c]=(n[k.c]||0)+1; } return n; }
 function renderChips(){
   const n=counts();
-  $('catChips').innerHTML=CATS.filter(c=>!c.manual).map(c=>`<button class="chip ${S.on.has(c.id)?'on':''} ${n[c.id]?'':'zero'}" data-cat="${c.id}"><i style="background:${c.color}"></i>${c.e} ${esc(c.name)} <small>${n[c.id]||0}</small></button>`).join('');
+  $('catChips').innerHTML=CATS.filter(c=>!c.manual).map(c=>`<button class="chip ${S.on.has(c.id)?'on':''} ${n[c.id]?'':'zero'}" data-cat="${c.id}"><i style="background:${c.color}"></i>${ico(c,18)} ${esc(c.name)} <small>${n[c.id]||0}</small></button>`).join('');
 }
 function renderLogCats(){
-  $('logCats').innerHTML=CATS.map(c=>`<button class="chip ${S.draft&&S.draft.cat===c.id?'on':''}" data-lcat="${c.id}">${c.e} ${esc(c.name)}</button>`).join('');
+  $('logCats').innerHTML=CATS.map(c=>`<button class="chip ${S.draft&&S.draft.cat===c.id?'on':''}" data-lcat="${c.id}">${ico(c,18)} ${esc(c.name)}</button>`).join('');
 }
 function renderRules(){
-  $('rules').innerHTML=CATS.filter(c=>!c.manual).map(c=>`<tr><td>${c.e} ${esc(c.name)}${c.jp?'<br><small>Japan only</small>':''}</td><td>${c.osm.map(([k,v,g])=>`<code class="${g?'q':''}">${k}=${v}</code>`).join(' ')}</td></tr>`).join('');
+  $('rules').innerHTML=CATS.filter(c=>!c.manual).map(c=>`<tr><td>${ico(c,18)} ${esc(c.name)}${c.jp?'<br><small>Japan only</small>':''}</td><td>${c.osm.map(([k,v,g])=>`<code class="${g?'q':''}">${k}=${v}</code>`).join(' ')}</td></tr>`).join('');
 }
 function renderInfo(){
   $('areaInfo').textContent=S.area?`Centre ${S.area.lat.toFixed(4)}, ${S.area.lon.toFixed(4)}${S.area.name?' — '+S.area.name:''}`:'No area set. Move the map and tap "Set area to map centre".';
@@ -598,7 +609,7 @@ async function loadFsq(){
       if(list.length===50&&!m&&p+1<pages) noCursor=true;
       url=m?m[1]:null;
     }
-    say(`${cat.e} ${cat.name}: ${got}`);
+    say(`${cat.name}: ${got}`);
   }
   S.fsq=[...byId.values()]; await store.set('fsq',S.fsq);
   say(`Done: ${added} new places, ${calls} API calls.`+(noCursor?' Foursquare did not expose a next-page link to the browser, so only the nearest 50 per category came back — use the dense pass around spots you care about.':''));
@@ -634,7 +645,7 @@ map.on('click',e=>{
   if(S.draft){ moveDraft(e.latlng.lat,e.latlng.lng); return; }
   $('results').style.display='none';
   const {lat,lng}=e.latlng, has=S.osm.length||S.fsq.length, p=has?predictedAt(lat,lng):[];
-  const body=!has?'<i>Load an area to see predictions.</i>':p.length?`<ul class="pop-list">${p.map(x=>`<li>${CAT[x.c].e} <b>${esc(CAT[x.c].name)}</b> — ${esc(x.f.n||'unnamed')} · ${fmtD(x.d)}${x.g?' <span style="color:#b4541a">(guess)</span>':''}</li>`).join('')}</ul>`:`Nothing mapped within ${S.set.probeR} m — likely <b>🛣️ Roadside</b>.`;
+  const body=!has?'<i>Load an area to see predictions.</i>':p.length?`<ul class="pop-list">${p.map(x=>`<li>${ico(CAT[x.c],18)} <b>${esc(CAT[x.c].name)}</b> — ${esc(x.f.n||'unnamed')} · ${fmtD(x.d)}${x.g?' <span style="color:#b4541a">(guess)</span>':''}</li>`).join('')}</ul>`:`Nothing mapped within ${S.set.probeR} m — likely <b>🛣️ Roadside</b>.`;
   L.popup().setLatLng(e.latlng).setContent(`<b>What's here</b> <span class="pop-tags">within ${S.set.probeR} m</span><br>${body}<button class="pop-btn" data-loghere="${lat},${lng}">Log a find here</button>`).openOn(map);
 });
 document.addEventListener('click',async e=>{
