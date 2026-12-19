@@ -392,7 +392,7 @@ if(typeof module!=='undefined') module.exports={CATS,CAT,classifyOsm,classifyFsq
 if(typeof L!=='undefined'){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 const FSQ_DEFAULT='https://places-api.foursquare.com';
 
 /* ---------- storage (IndexedDB, falls back to memory) ---------- */
@@ -432,8 +432,11 @@ function featurePopup(f){
 const MAXPTS=2500;
 function render(){
   pointLayer.clearLayers(); shapeLayer.clearLayers();
-  const b=map.getBounds().pad(0.15), z=map.getZoom(); let n=0, skipped=0;
-  for(const f of allFeatures()){
+  const b=map.getBounds().pad(0.15), z=map.getZoom(); let n=0, skipped=0, seen=0;
+  const feats=allFeatures(); let inView=0;
+  for(const f of feats) if(!f.g&&b.contains([f.lat,f.lon])&&visCat(f)) inView++;
+  const step=Math.max(1,inView/MAXPTS);
+  for(const f of feats){
     const c=visCat(f); if(!c) continue;
     if(f.g){
       if(f.bb[2]<b.getSouth()||f.bb[0]>b.getNorth()||f.bb[3]<b.getWest()||f.bb[1]>b.getEast()) continue;
@@ -444,11 +447,11 @@ function render(){
       }
       if(z<14) continue;
     } else if(!b.contains([f.lat,f.lon])) continue;
-    if(n>=MAXPTS){ skipped++; continue; }
+    if(!f.g){ seen++; if(Math.floor(seen/step)===Math.floor((seen-1)/step)||n>=MAXPTS){ skipped++; continue; } }
     const m=L.circleMarker([f.lat,f.lon],{renderer:canvas,radius:z>=16?7:z>=14?5:3.5,color:'#fff',weight:z>=14?1.5:.5,fillColor:c.color,fillOpacity:.95,dashArray:f.s==='fsq'?'2 2':null});
     m.bindPopup(()=>featurePopup(f)); pointLayer.addLayer(m); n++;
   }
-  status(skipped?`Showing ${MAXPTS} of ${MAXPTS+skipped} places here — zoom in or pick fewer categories.`:'',skipped?4000:0);
+  status(skipped?`Showing ${n.toLocaleString()} of ${(n+skipped).toLocaleString()} places here — zoom in or pick fewer categories.`:'',skipped?4000:0);
 }
 let rT; map.on('moveend',()=>{ clearTimeout(rT); rT=setTimeout(render,120); });
 
@@ -532,19 +535,20 @@ async function overpassOnce(url,q){
   const r=await fetch(url,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});
   const text=await r.text(); let j=null;
   try{ j=JSON.parse(text); }catch(e){}
-  if(r.ok&&j&&!(j.remark&&/error|timed out/i.test(j.remark))) return j;
+  if(r.ok&&j&&!(j.remark&&/error|timed out/i.test(j.remark))){ j.host=new URL(url).host; return j; }
   const why=(j&&j.remark)||text.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').replace(/^.*?(Error|runtime error)/i,'$1').trim().slice(0,160)||'no details';
   const e=new Error(`${new URL(url).host}: ${r.ok?'':'HTTP '+r.status+' '}${why}`); e.busy=r.status===429||r.status===504||/rate_limited|too busy|too many requests|timeout|timed out/i.test(why); throw e;
 }
 async function overpass(q,say){
-  let err;
+  let errs=[];
   for(let round=0;round<3;round++){
+    errs=[];
     for(const url of OVERPASS){
-      try{ return await overpassOnce(url,q); }catch(e){ err=e; }
+      try{ return await overpassOnce(url,q); }catch(e){ errs.push(/^[\w.-]+: /.test(e.message)?e.message:new URL(url).host+': '+e.message); }
     }
-    if(round<2){ const wait=[15,40][round]; say(`  servers busy — trying again in ${wait} s (${err.message.slice(0,90)})`); await sleep(wait*1000); }
+    if(round<2){ const wait=[15,40][round]; say(`  no server answered — trying again in ${wait} s`); await sleep(wait*1000); }
   }
-  throw err;
+  throw new Error('\n    '+errs.map(m=>m.slice(0,140)).join('\n    '));
 }
 async function loadOsm(){
   if(!S.area){ status('Set an area first.',3000); return; }
@@ -553,16 +557,17 @@ async function loadOsm(){
   const parts=overpassQueries(S.area.lat,S.area.lon,inJapan(S.area.lat,S.area.lon));
   // Parts that loaded are remembered, so after a failure only the missing parts are fetched again.
   let done=new Set(S.area.parts||[]); const refresh=done.size>=parts.length; if(refresh) done=new Set();
-  const byId=new Map(refresh?[]:S.osm.map(f=>[f.id,f])); let failed=0, first=true;
+  const byId=new Map(refresh?[]:S.osm.map(f=>[f.id,f])); let failed=0, first=true, stale=false;
   for(let i=0;i<parts.length;i++){
     const {label,q}=parts[i]; if(done.has(i)){ say(`${label}: already loaded`); continue; }
     if(!first) await sleep(4000); first=false;
     say(`${label}… (can take a minute)`);
-    try{ const j=await overpass(q,say); let k=0; for(const el of j.elements||[]){ const f=osmToFeature(el); if(f&&!(byId.has(f.id)&&byId.get(f.id).g&&!f.g)){ byId.set(f.id,f); k++; } } say(`  ✓ ${k.toLocaleString()} places`); done.add(i);
+    try{ const j=await overpass(q,say); let k=0; for(const el of j.elements||[]){ const f=osmToFeature(el); if(f&&!(byId.has(f.id)&&byId.get(f.id).g&&!f.g)){ byId.set(f.id,f); k++; } } const ts=j.osm3s&&j.osm3s.timestamp_osm_base, age=ts?(Date.now()-Date.parse(ts))/864e5:0;
+      say(`  ✓ ${k.toLocaleString()} places (${j.host}${ts?', map data as of '+ts.slice(0,10):''})`); if(age>30){ stale=true; say(`  ⚠ that server's copy of the map is ${Math.round(age)} days old`); } done.add(i);
       S.osm=[...byId.values()]; S.area.parts=[...done]; S.area.osmAt=Date.now(); await store.set('osm',S.osm); await store.set('area',S.area); refreshAll(); }
     catch(e){ failed++; say(`  ✗ failed: ${e.message}`); }
   }
-  say(failed?`Done with ${failed} part(s) missing — tap Load again to fetch just those.`:`Done: ${S.osm.length.toLocaleString()} places within 10 km.`);
+  say(failed?`Done with ${failed} part(s) missing — tap Load again to fetch just those.`:`Done: ${S.osm.length.toLocaleString()} places within 10 km.`+(stale?' Some of it came from an out-of-date server; refresh later for current data.':''));
   $('loadOsm').disabled=false; refreshAll(); setTimeout(()=>status(''),4000);
 }
 
