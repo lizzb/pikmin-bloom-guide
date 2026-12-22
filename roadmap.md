@@ -6,7 +6,7 @@ new work gets the next PB number here and a row there.
 
 #### PB-1 — Run queue: everything in this repo — S / Conf:H
 
-Status: QUEUE WAITING ON OWNER 2026-12-19 — C2, C3, C4, C5
+Status: QUEUE OPEN
 Approval: APPROVED 2026-12-11 (owner: "i think only 1 run queue is probably sufficient for this project")
 Min agent: n/a (each row runs at its pass's Min agent)
 Plan: plans/PB-1-run-queue.md
@@ -141,3 +141,10 @@ a setting; finds and the Foursquare key stay in the visitor's browser; the page 
 with its own link back instead of the shared link row. Alternative: a proxy for Foursquare if it refuses browser
 calls (C5).
 
+#### PB-13 — Event challenge helper: January 2027 event — S / Conf:H
+
+Status: BACKLOG
+Dependencies: PB-11
+Min agent: medium Sonnet
+Plan: plans/PB-13-january-event.md
+Filed: 2026-12-22

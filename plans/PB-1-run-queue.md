@@ -74,6 +74,15 @@ Owner's messages 2026-12-19 (a map like Pikimap and Sprotter from OpenStreetMap 
 | 5.1 | PB-12 | BUILD | | baae333..7b7ad13: VERIFIED by builder except Foursquare; C4, C5 |
 | 5.2 | PB-12 | VERIFY (live page, OpenStreetMap load, a find saved) | 5.1 | skipped: builder-verified on the live page (roadmap PB-12) |
 
+### Phase 6: event challenge helper, January
+
+Owner's OK 2026-12-22 ("ok all").
+
+| # | Pass | Action | Waits on | Done |
+|---|---|---|---|---|
+| 6.1 | PB-13 | BUILD | 2027-01-01 |  |
+| 6.2 | PB-13 | VERIFY | 6.1 |  |
+
 ## Pass notes
 
 ### PB-2

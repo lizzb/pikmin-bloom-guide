@@ -1,6 +1,6 @@
 
 
-# update in /Users/lizz/Documents/GitHub/pikmin-bloom-guide/guide/overview.md for version control
+# update in guide/overview.md for version control
 
 Base: https://www.reddit.com/r/PikminBloomApp/comments/qi1tfu/a_comprehensive_guide_for_new_players/. - "A Comprehensive Guide For New Players (2021.10.28)" from 2021.10.28, when game left beta, but much still applies
 
