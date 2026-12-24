@@ -151,9 +151,9 @@ Filed: 2026-12-22
 
 #### PB-14 — Event challenge helper: months, petal icons, narrow card, clearer rewards; index icons — M / Conf:H
 
-Status: VERIFIED 2026-12-24 (375 px light and dark, 1000 px, all five styles, local `_site`; 51 event tests and the build pass)
+Status: VERIFIED 2026-12-24 (all five styles viewed in dark mode at 375 px: the event card on local `_site`, the other four on the live page; in light mode the narrow card viewed at 375 px and the event card at 1000 px; no sideways overflow in any style at 375 px; 51 event tests and the build pass)
 Verified by: Claude Opus 5.6, 2026-12-24 (builder)
-Approval: PENDING
+Approval: APPROVED 2026-12-24 (owner, after a phone look: "at a glance the PB-14 changes seem fine")
 Built by: Claude Opus 5.6, 2026-12-24
 Dependencies: PB-11
 Min agent: medium Opus
