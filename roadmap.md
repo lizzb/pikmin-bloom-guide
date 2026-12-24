@@ -148,3 +148,26 @@ Dependencies: PB-11
 Min agent: medium Sonnet
 Plan: plans/PB-13-january-event.md
 Filed: 2026-12-22
+
+#### PB-14 — Event challenge helper: months, petal icons, narrow card, clearer rewards; index icons — M / Conf:H
+
+Status: VERIFIED 2026-12-24 (375 px light and dark, 1000 px, all five styles, local `_site`; 51 event tests and the build pass)
+Verified by: Claude Opus 5.6, 2026-12-24 (builder)
+Approval: PENDING
+Built by: Claude Opus 5.6, 2026-12-24
+Dependencies: PB-11
+Min agent: medium Opus
+Filed: 2026-12-24
+Owner (2026-12-24): check last month's data against Pikipedia and use its table as the estimate for upcoming months;
+always open on the running month, with a control for a previous or the upcoming one; the Detector / Weekly Challenge
+Ticket / Planting Accelerator / Single-Use Slot reward as one row each under "One of the following:"; in-game petal and
+nectar icons with a switch; a narrow event card with the stage as a wide first row; the Premium Event Pass always on
+its own line; on the index, this helper first and an icon by each header.
+Checked: November and December 2026, all 31 missions each, against their official images on Pikipedia
+(`File:PB 5th Anniversary Event Challenge missions.png`, `File:PB 2026 Holiday Event Challenge missions.png`), and the
+reward table re-read: no discrepancy.
+Built: `tools/event-challenge-data.js` (months, flowers, usual missions, rewards) used by the page and the tests.
+Defaults chosen: phones open in the narrow card until a style is picked (alternative: the event card); any month
+without published missions shows the estimate with a note; a mission in a color the flower does not have says "color not
+known yet" (June and August 2026 swapped colors, with no fixed rule); any-color missions show every color's bottle;
+seasonal nectar shows the plain nectar icon, as no source names the flower.

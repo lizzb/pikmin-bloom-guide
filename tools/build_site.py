@@ -6,7 +6,7 @@ Pages (all relative links, so the site works under /pikmin-bloom-guide/):
     /                     index.html          written below
     /big-flower-helper/   tools/bloom-planner.html
     /planting-calculator/ tools/planting-calculator.html
-    /event-challenge/     tools/event-challenge.html + tools/event-challenge-days.js
+    /event-challenge/     tools/event-challenge.html + tools/event-challenge-{data,days}.js
     /decor-checklist/     tools/decor-checklist.html + tools/decor-checklist-data.json
     /decor-map/           tools/decor-map.html (a full page: copied as is, with its own link back)
     /handbook/            guide/handbook-skeleton.md via raw/build_handbook_html.py
@@ -18,8 +18,8 @@ page gets a link row to the index and the other cards at the top.
 The Big Flower helper and the planting calculator share tools/bloom-engine.js and
 tools/planting-setup.js through <script src="..."></script> tags (so the raw files
 work when opened from tools/); inline_scripts() copies those files into each built
-page, which stays a single file. The event challenge helper inlines tools/event-challenge-days.js
-the same way.
+page, which stays a single file. The event challenge helper inlines tools/event-challenge-data.js
+and tools/event-challenge-days.js the same way.
 The .github/workflows/pages.yml workflow runs this on every push to main.
 """
 import datetime
@@ -34,22 +34,32 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / '_site'
 REPO_URL = 'https://github.com/lizzb/pikmin-bloom-guide'
 
-# (href, title, description)
+# In-game icons from Pikipedia's image host, as on the other pages.
+ICON_BASE = 'https://pikmin.wiki.gallery/images/'
+
+# (href, title, description, icon)
 CARDS = [
-    ('big-flower-helper/', 'Big Flower helper',
-     'Pick a flower and color, enter your petals and nectar, and get a visit-by-visit planting guide.'),
-    ('planting-calculator/', 'Planting calculator',
-     'How many petals and how long a walk it takes to plant a number of flowers, for your squad, speed and efficiency.'),
     ('event-challenge/', 'Event challenge helper',
-     "This month's event stages and steps: tap the one you are on to see the fewest days left and how far you can get by the month's end."),
+     "This month's event stages and steps: tap the one you are on to see the fewest days left and how far you can get by the month's end. Also shows past months and an estimate for the next.",
+     'b/b2/Gold_Seedling_icon.png'),
+    ('big-flower-helper/', 'Big Flower helper',
+     'Pick a flower and color, enter your petals and nectar, and get a visit-by-visit planting guide.',
+     'a/a6/Red_wood_sorrel_Big_Flower_icon.png'),
+    ('planting-calculator/', 'Planting calculator',
+     'How many petals and how long a walk it takes to plant a number of flowers, for your squad, speed and efficiency.',
+     '7/7d/White_petals_icon.png'),
     ('decor-checklist/', 'Decor checklist',
-     'Tick off every decor Pikmin you have, by place, color and rarity. Your ticks stay in your own browser.'),
+     'Tick off every decor Pikmin you have, by place, color and rarity. Your ticks stay in your own browser.',
+     'a/a7/Decor_Red_Chef_Hat.png'),
     ('decor-map/', 'Decor map',
-     'Which decor categories the map data predicts within 10 km of a point, from OpenStreetMap and Foursquare, plus your own detector finds.'),
+     'Which decor categories the map data predicts within 10 km of a point, from OpenStreetMap and Foursquare, plus your own detector finds.',
+     '0/0d/Detector_icon.png'),
     ('overview/', 'Notes (overview)',
-     'My running notes on the game, in collapsible sections. Edited on GitHub from a phone; the page rebuilds after each save.'),
+     'My running notes on the game, in collapsible sections. Edited on GitHub from a phone; the page rebuilds after each save.',
+     '7/7a/Postcard_icon.png'),
     ('handbook/', 'Handbook (work in progress)',
-     'Searchable free-to-play notes. Every claim is tagged confirmed, probable, unconfirmed or possibly outdated.'),
+     'Searchable free-to-play notes. Every claim is tagged confirmed, probable, unconfirmed or possibly outdated.',
+     '9/99/Pikmin_Bloom_app_icon.png'),
 ]
 
 INDEX = """<!doctype html>
@@ -76,7 +86,8 @@ h1 { margin:0 0 8px; font-size:32px; line-height:1.15; }
 .card { display:block; padding:16px 18px; background:var(--card); border:1px solid var(--line);
   border-radius:14px; color:inherit; text-decoration:none; }
 .card:active, .card:hover { border-color:var(--accent); }
-.card h2 { margin:0 0 4px; font-size:19px; }
+.card h2 { display:flex; align-items:center; gap:10px; margin:0 0 4px; font-size:19px; line-height:1.25; }
+.card h2 img { flex:0 0 36px; width:36px; height:36px; object-fit:contain; }
 .card p { margin:0; font-size:15px; color:var(--muted); }
 footer { margin-top:28px; font-size:13px; color:var(--muted); }
 footer a { color:inherit; }
@@ -100,7 +111,7 @@ def site_links(current):
     """Link row for the top of a page: the index, then every other card."""
     links = [('../', '&larr; Guide')]
     links += [(f'../{href}', html.escape(title.partition(' (')[0]))
-              for href, title, _ in CARDS if href != current]
+              for href, title, *_ in CARDS if href != current]
     return ('<nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:0 18px;'
             'padding:0 max(16px,env(safe-area-inset-left));font:500 14px/1.2 system-ui,sans-serif">'
             + ''.join(f'<a href="{href}" style="color:inherit;opacity:.8;padding:12px 0">{text}</a>'
@@ -153,9 +164,9 @@ def main():
     OUT.mkdir(exist_ok=True)
 
     cards = ''.join(
-        f'<li><a class="card" href="{html.escape(href)}"><h2>{html.escape(title)}</h2>'
+        f'<li><a class="card" href="{html.escape(href)}"><h2><img src="{ICON_BASE}{icon}" alt="" width="36" height="36">{html.escape(title)}</h2>'
         f'<p>{html.escape(desc)}</p></a></li>\n'
-        for href, title, desc in CARDS)
+        for href, title, desc, icon in CARDS)
     write('index.html', INDEX % {'cards': cards, 'repo': REPO_URL,
                                   'date': datetime.date.today().isoformat()})
 

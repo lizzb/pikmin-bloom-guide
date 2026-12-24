@@ -82,6 +82,7 @@ Owner's OK 2026-12-22 ("ok all").
 |---|---|---|---|---|
 | 6.1 | PB-13 | BUILD | 2027-01-01 |  |
 | 6.2 | PB-13 | VERIFY | 6.1 |  |
+| 6.3 | PB-14 | BUILD (owner's message 2026-12-24) |  | built and VERIFIED by builder (roadmap PB-14) |
 
 ## Pass notes
 

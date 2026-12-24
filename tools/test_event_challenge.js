@@ -91,5 +91,21 @@ t('0 days: nothing done', r.stepsDone === 0 && r.mushrooms === 0 && eq(r.at, { l
 let threw = false; try { furthest([S(0, 0)], 1, 1, 5); } catch (e) { threw = true; }
 t('no mushrooms in a lap throws', threw);
 
+// Months (tools/event-challenge-data.js).
+const D=new Function(fs.readFileSync(path.join(__dirname,'event-challenge-data.js'),'utf8')+'; return {eventFor,shiftMonth,monthChoices,REWARDS,FLOWERS};')();
+const plants=id=>D.eventFor(id).stages.flat(2).filter(t=>t.kind==='plant'&&t.flower).map(t=>[t.count,t.color||(t.noColor?'no '+t.noColor:''),t.flower].filter(Boolean).join(' '));
+const mushrooms=id=>D.eventFor(id).stages.map(st=>st.map(s=>s.filter(x=>x.kind==='mushroom').reduce((a,x)=>a+x.count,0)));
+// Typed from the official mission images, not from the pattern.
+t('Dec 2026 flowers as in the official image',eq(plants('2026-12'),['500 wood sorrel','1500 white primrose','1500 red primrose','1500 yellow primrose','2000 red wood sorrel','2000 white wood sorrel','2000 yellow wood sorrel','1000 blue primrose','2000 blue wood sorrel','2500 primrose']),plants('2026-12'));
+t('Nov 2026 flowers as in the official image',eq(plants('2026-11'),['500 geranium','1500 white salvia','1500 red salvia','1500 yellow salvia','2000 red geranium','2000 white geranium','2000 yellow geranium','1000 blue salvia','2000 blue geranium','2500 salvia']),plants('2026-11'));
+t('mushrooms as in the official images',eq(mushrooms('2026-12'),[[0,0,0,2],[0,2,3,4],[0,3,4,5],[3,4,4,5]]));
+t('Jan 2027 is an estimate: crocus and moth orchid, no red crocus',D.eventFor('2027-01').estimate&&plants('2027-01').includes('2000 no red crocus')&&plants('2027-01').includes('1500 red moth orchid'),plants('2027-01'));
+t('Dec 2026 is not an estimate',!D.eventFor('2026-12').estimate);
+t('month ends',D.eventFor('2027-02').end==='2027-02-28'&&D.eventFor('2026-11').end==='2026-11-30');
+t('months offered in December 2026',eq(D.monthChoices('2026-12'),['2026-11','2026-12','2027-01']));
+t('shiftMonth over new year',D.shiftMonth('2026-12',1)==='2027-01'&&D.shiftMonth('2027-01',-12)==='2026-01');
+t('an unknown month still has 31 missions',D.eventFor('2029-05').stages.flat(2).length===31);
+t('reward pools match the usual missions',eq(D.REWARDS.steps.map(st=>st.map(s=>s.map(([k,c])=>[k,c]))),D.eventFor('2026-12').stages.map(st=>st.map(s=>s.map(x=>[x.kind,x.count])))));
+
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

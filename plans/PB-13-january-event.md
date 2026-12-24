@@ -2,6 +2,10 @@
 
 Queue: [PB-1](PB-1-run-queue.md), phase 6. Filed 2026-12-22 at the owner's OK ("ok all", close-out). Not before 2027-01-01: the December missions were only published on the event's first day.
 
+## Changed by PB-14 (2026-12-24)
+
+The event data moved to `tools/event-challenge-data.js`, and January already shows as an estimate (crocus, with moth orchid as the second flower). What is left for this pass, once the missions are out: compare them with the estimate, add `'2027-01': {name, source}` to `EVENTS` (with its own `stages` if they differ from the usual pattern; at least the "2000 red" mission of Stage 3 Step 4 must, as there is no red crocus), and remove January from `FORECASTS`. Criteria 3 (December stays selectable) and 4 (a saved step per month) are already met.
+
 ## Why
 
 The owner asked for the current month's tasks "for now" (PB-8). The page holds December only, so from 1 January it says the event has ended.
