@@ -13,6 +13,11 @@
 .warn{background:color-mix(in srgb,var(--bad) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 45%,var(--line));border-radius:10px;padding:10px 12px;font-size:14px}
 .caveat{font-size:14px;border-left:3px solid var(--warn);padding:2px 0 2px 10px}
 .flowers{max-width:200px}
+.drain{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.drain th,.drain td{text-align:right;padding:5px 4px;border-bottom:1px solid var(--line)}
+.drain th{font-size:12px;font-weight:600;color:var(--muted);vertical-align:bottom}
+.drain th:first-child,.drain td:first-child{text-align:left;white-space:nowrap}
+#result h3{margin-top:4px}
 .pill{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:5;min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.25);white-space:nowrap}
 .pill[hidden]{display:none}
 </style>
@@ -54,17 +59,26 @@ function update(){
   const c=plantingCalc(n,st.squad,st.speed,st.eff/100,st.fppOv,st.ppn),M=c.M;
   let h=`<div class="readout two">
     <div><b>${fmt(c.petals)}</b><span>petals to plant</span></div>
-    <div><b>${longSecs(c.secs)}</b><span>walking time</span></div>
-    <div><b>${distLong(c.meters)}</b><span>distance at ${spdTxt(st.speed)}</span></div>
+    <div><b>${longSecs(c.secs)}</b><span>${M.still?'planting time':'walking time'}</span></div>
+    <div>${M.still?`<b>${fmt(M.petalsPerMin*60)}</b><span>petals drained per hour</span>`:`<b>${distLong(c.meters)}</b><span>distance at ${spdTxt(st.speed)}</span>`}</div>
     <div><b>${fmt(c.nectar)}</b><span>nectar for those petals (${st.ppn===2?'budded Pikmin, 2 petals each':'leaf or flower Pikmin, 1 petal each'})</span></div></div>
-    <p class="muted">A squad of ${st.squad} uses one petal every ${M.tier.interval} s while you walk and plants about ${fmt(M.fpp,1)} flowers per petal${M.calibrated?' (your calibration)':''}, so ${plural(c.petals,'petal')} plant about ${fmt(c.expected)} flowers.</p>`;
+    <p class="muted">A squad of ${st.squad} uses one petal every ${M.tier.interval} s while ${M.still?'planting is on':'you walk'} and plants about ${fmt(M.fpp,1)} flowers per petal${M.calibrated?' (your calibration)':''}, so ${plural(c.petals,'petal')} plant about ${fmt(c.expected)} flowers.</p>`;
   if(c.fewer){const f=c.fewer;h+=`<p class="hint">A smaller squad of <b>${tierRange(f.i)} Pikmin</b> needs only ${plural(f.petals,'petal')} for this (about ${longSecs(f.secs)} of walking).</p>`;}
   if(M.tooFast)h+=`<p class="warn">Above about ${fmt(spd(16),0)} ${spdU()} the game may plant nothing. Slow down.</p>`;
-  h+=`<p class="caveat">Assumes you always walk on fresh ground. A spot you planted in the last 5 minutes grows nothing new, so out-and-back routes need more petals. More: <a href="../handbook/#s8">planting rules in the handbook</a> and <a href="../big-flower-helper/#h-notes">the Big Flower helper’s notes</a>.</p>`;
+  if(M.still)h+=drainHtml(M);
+  h+=`<p class="caveat">${M.still?'Stationary estimate (for example a treadmill): the ground under you refills only every 5 minutes, so extra petals plant nothing new. Efficiency and calibration are not used. The game sends a notification after 3 and 15 minutes without movement.':'Assumes you always walk on fresh ground. A spot you planted in the last 5 minutes grows nothing new, so out-and-back routes need more petals.'} More: <a href="../handbook/#s8">planting rules in the handbook</a> and <a href="../big-flower-helper/#h-notes">the Big Flower helper’s notes</a>.</p>`;
   if(saved===false)h+=`<p class="muted">Saving is switched off in this browser, so your setup will be lost when you close the page.</p>`;
   box.innerHTML=h;
   $('pill').textContent=`${plural(c.petals,'petal')} · ${longSecs(c.secs)} ↑`;
   pillShow();
+}
+
+// Stationary: what leaving planting on costs over time, against one petal every 5 minutes (start, stop, wait).
+function drainHtml(M){
+  const rows=[15,30,60,120,240].map(min=>{const petals=min*60/M.tier.interval;
+    return `<tr><td>${longSecs(min*60)}</td><td>${fmt(petals)}</td><td>${fmt(Math.ceil(petals/(st.ppn===2?2:1)))}</td><td>${fmt(min/5)}</td><td>${fmt(M.cells*min/5)}</td></tr>`;}).join('');
+  return `<h3>Petal drain while stationary</h3><table class="drain"><thead><tr><th>Time</th><th>Petals, left on</th><th>Nectar for them</th><th>Petals, pulsed</th><th>Flowers</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="hint"><b>Pulsed:</b> start planting, stop after one petal, wait 5 minutes, repeat. You plant the same flowers for far fewer petals.</p>`;
 }
 
 // The result sits above the setup card; while it is off screen a pill at the bottom shows petals and time.

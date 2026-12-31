@@ -258,7 +258,7 @@ function howHtml(s){
   const rowsHtml=s.rows.map(r=>`<tr class="${r===b?'best':''}"><td>${tierRange(r.i)}${r===b?' ✓':''}</td><td>${fmt(r.fpp,1)}</td><td>${r.petals}</td><td>${fmtSecs(r.secs)}</td></tr>`).join('');
   const cmp=`<details class="how" data-how="${s.slot}:cmp" ${rt.open.has(s.slot+':cmp')?'open':''}><summary>Compare squad sizes</summary><div>
     <div class="tblw"><table class="tbl"><thead><tr><th>Squad</th><th>Flowers per petal</th><th>Petals</th><th>Planting time</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
-    <p class="muted">Squad sizes above yours (${st.squad}) are not shown. A bigger squad plants more per petal only if you walk fast enough to reach fresh ground; otherwise it just drains petals sooner. Planting time is the petals’ running time; the circle’s fresh ground limits how much of it fits in one visit (see the schedule).${top!==b&&s.rows.length>1?' The ✓ row plants this step with the fewest petals and the least overshoot.':''}</p></div></details>`;
+    <p class="muted">Squad sizes above yours (${st.squad}) are not shown. ${st.speed>0?'A bigger squad plants more per petal only if you walk fast enough to reach fresh ground; otherwise it just drains petals sooner.':'You are stationary, so each squad size plants its own rectangle once every 5 minutes.'} Planting time is the petals’ running time; the circle’s fresh ground limits how much of it fits in one visit (see the schedule).${top!==b&&s.rows.length>1?' The ✓ row plants this step with the fewest petals and the least overshoot.':''}</p></div></details>`;
   return `<details class="how" data-how="${s.slot}" ${rt.open.has(s.slot)?'open':''}><summary>How to plant these ${s.n} flowers</summary><div>
     <p>Set your squad to <b>${esc(s.squadTxt)}</b> and select <b>${plural(b.petals,'petal')}</b> in total${where.length?` (${where.join(', ')})`:''}. One petal lasts ${b.interval} s at this squad size, so ${plural(b.petals,'petal')} plant for about <b>${fmtSecs(b.secs)}</b> altogether.</p>
     <ul class="tight">${lines.map(l=>`<li>${l}</li>`).join('')}</ul>${cmp}</div></details>`;
@@ -273,7 +273,7 @@ function scheduleHtml(sch){
       const sq=c.squadTxt!==prev?`Squad of <b>${esc(c.squadTxt)}</b>. `:'';prev=c.squadTxt;
       return `<li>${sq}Select <b>${plural(c.petals,'petal')}</b> of ${slotImg('petals',c.slot)}<b>${esc(slotLabel(c.slot))}</b> <small>about ${fmtSecs(c.secs)}, ${fmt(c.flowers)} flowers</small></li>`;
     }).join('');
-    const lane=`Walk east-west lanes across the circle, about ${dist(L.w)} apart (${L.n} lanes), so every stretch is ground you have not planted yet. One sweep of all lanes takes about ${fmtSecs(L.secs)} at ${spdTxt(st.speed)}.${v.secs>L.secs?' Repeat the lanes in the same order after that.':''}`;
+    const lane=st.speed<=0?'You are stationary: stand inside the circle. Only the ground your squad covers gets planted, once every 5 minutes.':`Walk east-west lanes across the circle, about ${dist(L.w)} apart (${L.n} lanes), so every stretch is ground you have not planted yet. One sweep of all lanes takes about ${fmtSecs(L.secs)} at ${spdTxt(st.speed)}.${v.secs>L.secs?' Repeat the lanes in the same order after that.':''}`;
     const end=v.full?`Stay about <b>${fmtSecs(v.secs)}</b>. After that the circle has no fresh ground left.`:`Stay about <b>${fmtSecs(v.secs)}</b> and the bloom is done.`;
     out.push(`<div class="visit"><div class="visit-h"><b>Visit ${i+1}</b><span>about ${fmtSecs(v.secs)} in the circle</span></div><p class="muted">${lane}</p><ul>${lis}</ul><div>${end}</div></div>`);
   });
@@ -385,7 +385,7 @@ function copyGuide(){
   rt.sch.visits.forEach((v,i)=>{
     if(i>0)lines.push('Stop planting and wait 5 minutes.');
     const L=laneInfo(v.items[0].tier,st.speed);
-    lines.push(`Visit ${i+1} (about ${fmtSecs(v.secs)} in the circle): walk east-west lanes ${dist(L.w)} apart over fresh ground.`);
+    lines.push(`Visit ${i+1} (about ${fmtSecs(v.secs)} in the circle): ${st.speed>0?`walk east-west lanes ${dist(L.w)} apart over fresh ground`:'stand inside the circle'}.`);
     let prev=null;
     v.items.forEach(c=>{lines.push(`- ${c.squadTxt!==prev?`squad ${c.squadTxt}, `:''}select ${plural(c.petals,'petal')} of ${slotLabel(c.slot)} (about ${fmtSecs(c.secs)}, ${fmt(c.flowers)} flowers)`);prev=c.squadTxt;});
   });

@@ -71,16 +71,20 @@ const SLOTS=[...COLORS.map(c=>'S:'+c),...COLORS.map(c=>'O:'+c)]; // S = target s
 const TIERS=[{long:2,short:1,interval:30},{long:3,short:2,interval:20},{long:4,short:3,interval:15},{long:5,short:4,interval:12},{long:6,short:5,interval:10}];
 const CELL_M=5, CIRCLE_CHORD_M=80; // Big Flower circle radius 40 m (Pikipedia)
 
+const stillFpp=t=>t.long*t.short*t.interval/COOLDOWN_S;
 function plantingModel(squad,speedKmh,eff,fppOv){
   const t=TIERS[Math.min(4,Math.floor(Math.max(1,squad)/10))];
   const cells=t.long*t.short, v=speedKmh/3.6;
   const perSec=v*t.long/CELL_M;                    // new cells covered per second walking across the long side
   const raw=Math.min(cells,perSec*t.interval);     // flowers one petal's worth of time can plant
-  const fpp=fppOv>0?fppOv:Math.max(1,raw*eff);
+  // Stationary (speed 0, for example a treadmill): petals keep draining but the ground under you only refills
+  // every 5 minutes, so the squad plants one rectangle per 5 minutes. Efficiency and calibration do not apply.
+  const still=speedKmh<=0;
+  const fpp=still?stillFpp(t):fppOv>0?fppOv:Math.max(1,raw*eff);
   const scale=fppOv>0?fppOv/Math.max(.01,raw*eff):1;
-  const passFlowers=CIRCLE_CHORD_M*t.long/CELL_M*eff*scale;
+  const passFlowers=still?0:CIRCLE_CHORD_M*t.long/CELL_M*eff*scale;
   const petalsPerMin=60/t.interval;
-  return {tier:t,cells,fpp,passFlowers,petalsPerMin,flowersPerMin:fpp*petalsPerMin,calibrated:fppOv>0,tooFast:speedKmh>16};
+  return {tier:t,cells,fpp,passFlowers,petalsPerMin,flowersPerMin:fpp*petalsPerMin,calibrated:fppOv>0&&!still,still,tooFast:speedKmh>16};
 }
 function buildCtx(spName,T,inv,fpp,ppn){
   const sp=speciesByName(spName),colors=colorsOf(sp),cap={};
@@ -278,11 +282,11 @@ const tierRange=i=>i===0?'1-9':i===4?'40':`${i*10}-${i*10+9}`;
 function tierRows(n,speedKmh,eff,squad,fppOv){
   const v=speedKmh/3.6,top=Math.min(4,Math.floor(Math.max(1,squad)/10));
   const rawOf=t=>Math.min(t.long*t.short,v*t.long/CELL_M*t.interval);
-  const scale=fppOv>0?fppOv/Math.max(.01,rawOf(TIERS[top])*eff):1;
+  const still=speedKmh<=0,scale=fppOv>0?fppOv/Math.max(.01,rawOf(TIERS[top])*eff):1;
   const rows=[];
   for(let i=0;i<=top;i++){
     const t=TIERS[i],cells=t.long*t.short,raw=rawOf(t);
-    const fpp=Math.max(1,raw*eff*scale),petals=Math.max(1,Math.ceil(n/fpp-1e-9));
+    const fpp=still?stillFpp(t):Math.max(1,raw*eff*scale),petals=Math.max(1,Math.ceil(n/fpp-1e-9));
     rows.push({i,cells,interval:t.interval,fpp,petals,secs:petals*t.interval,expected:petals*fpp,
       fullKmh:cells/(t.long/CELL_M*t.interval)*3.6,satur:raw>=cells-1e-9});
   }

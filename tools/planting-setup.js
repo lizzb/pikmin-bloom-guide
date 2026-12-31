@@ -50,6 +50,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ctl-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .ctl-l{font-size:14px;font-weight:500}
 .ctl-v{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.still{color:var(--muted);font-weight:400}
+.badge{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);border:1px solid var(--warn);border-radius:999px;padding:0 8px;vertical-align:1px}
 .ctl-r{display:flex;align-items:center;gap:10px}
 .ctl-s{font-size:12px;color:var(--muted)}
 .step{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-size:22px;line-height:1;display:grid;place-items:center}
@@ -98,7 +100,7 @@ const num=(x,d,lo,hi)=>{x=+x;return isFinite(x)&&x>=lo&&x<=hi?x:d;};
 // Puts every setup field of s in range (in place); missing or bad values fall back to the defaults.
 function clean(s){
   const D=defaults();
-  s.squad=Math.round(num(s.squad,D.squad,1,40));s.speed=num(s.speed,D.speed,1,18);s.eff=num(s.eff,D.eff,50,100);
+  s.squad=Math.round(num(s.squad,D.squad,1,40));s.speed=num(s.speed,D.speed,0,18);s.eff=num(s.eff,D.eff,50,100);
   s.ppn=+s.ppn===2?2:1;s.units=s.units==='imperial'?'imperial':'metric';s.fppOv=num(s.fppOv,0,0,1000);
   return s;
 }
@@ -123,7 +125,7 @@ function mount(root,state,onChange,opts){
   const dist=m=>{if(!imp())return `${fmt(m,m<10?1:0)} m`;const ft=m*FT_PER_M;return `${fmt(ft>=100?Math.round(ft/5)*5:Math.round(ft))} ft`;};
   // Longer walks: km from 1,000 m, miles from 0.1 mi; shorter ones as dist().
   const distLong=m=>{if(!imp())return m>=1000?`${fmt(m/1000,m>=10000?1:2)} km`:dist(m);const mi=m*FT_PER_M/5280;return mi>=.1?`${fmt(mi,mi>=10?1:2)} mi`:dist(m);};
-  const SPEED_RANGE=()=>imp()?[1,11]:[2,18];
+  const SPEED_RANGE=()=>imp()?[0,11]:[0,18];
   const model=()=>plantingModel(state.squad,state.speed,state.eff/100,state.fppOv);
 
   root.innerHTML=`
@@ -133,7 +135,7 @@ function mount(root,state,onChange,opts){
     <div class="ctl"><div class="ctl-h"><label for="squad">Squad size</label><span class="ctl-v" id="squadV"></span></div>
       <div class="ctl-r"><button class="step" data-nudge="squad" data-d="-1" aria-label="Fewer Pikmin">&minus;</button><input type="range" id="squad" min="1" max="40" step="1"><button class="step" data-nudge="squad" data-d="1" aria-label="More Pikmin">+</button></div></div>
     <div class="ctl"><div class="ctl-h"><label for="speed">Walking speed</label><span class="ctl-v" id="speedV"></span></div>
-      <div class="ctl-r"><button class="step" data-nudge="speed" data-d="-0.5" aria-label="Slower">&minus;</button><input type="range" id="speed" min="2" max="18" step="0.5"><button class="step" data-nudge="speed" data-d="0.5" aria-label="Faster">+</button></div></div>
+      <div class="ctl-r"><button class="step" data-nudge="speed" data-d="-0.5" aria-label="Slower">&minus;</button><input type="range" id="speed" min="0" max="18" step="0.5"><button class="step" data-nudge="speed" data-d="0.5" aria-label="Faster">+</button></div></div>
     <div class="ctl"><div class="ctl-h"><label for="eff">Planting efficiency</label><span class="ctl-v" id="effV"></span></div>
       <div class="ctl-r"><button class="step" data-nudge="eff" data-d="-5" aria-label="Lower efficiency">&minus;</button><input type="range" id="eff" min="50" max="100" step="5"><button class="step" data-nudge="eff" data-d="5" aria-label="Higher efficiency">+</button></div>
       <div class="ctl-s">Allowance for stops, turns and GPS wobble. 100% is a perfectly straight, steady walk.</div></div>
@@ -141,6 +143,13 @@ function mount(root,state,onChange,opts){
       <div class="seg" id="ppn" role="group" aria-label="Petals per nectar"><button data-v="1" aria-pressed="true">Leaf or flower<br>1 petal per nectar</button><button data-v="2" aria-pressed="false">Bud<br>2 petals per nectar</button></div>
       <div class="ctl-s">One nectar gives a budded Pikmin 2 petals. A leaf or already-flowered Pikmin gives 1. Feed budded Pikmin to use half the nectar.</div></div>
     <div class="readout" id="readout"></div>
+    <details id="bonus"><summary>Seedling growth bonus while planting: 10% to 30%</summary><div>
+      <p>While flower planting is on, seedlings grow faster through an automatic step-count bonus. It starts at 10% and reaches at most 30% as flowers are planted (<a href="https://www.pikminwiki.com/Flower_planting">Pikmin wiki, “Flower planting”</a>).</p>
+      <p><b>Thresholds:</b> none are published. The wiki gives no number of flowers, petals, distance or time for reaching a higher bonus (checked 31 December 2026), and nothing else in this guide does.</p>
+      <p><span class="badge">Unverified</span> From a <a href="https://www.reddit.com/r/PikminBloomApp/comments/18tkof8/">Reddit thread</a> about three years old:</p>
+      <ul><li>The bonus grows the more flowers you plant, up to 30%. The seedling screen shows your current bonus in large type above the growing seedlings.</li>
+      <li>The bonus adds to your steps; it does not take a share off the seedling’s total. At 30%, 770 steps count as about 1,001, so a 1,000-step seedling takes about 770 steps, not 700.</li></ul>
+      <p class="muted">Not known: whether planting in one spot (stationary) raises the bonus at all. One <a href="../overview/">note in the overview</a> says it grows with the area planted in a session, and standing still keeps replanting the same area.</p></div></details>
     ${opts.viz?`<details id="viz"><summary>Show the ground your squad covers</summary><div id="vizBody"></div></details>`:''}
     <details><summary>Calibrate with the game's own estimate</summary><div>
       <p class="muted">When you pick petals to plant, the game shows how many flowers it expects. Enter that pair here and the planner uses it instead of its own estimate.</p>
@@ -153,11 +162,11 @@ function mount(root,state,onChange,opts){
     const M=model(),r=q('speed'),[lo,hi]=SPEED_RANGE();
     r.min=lo;r.max=hi;r.step=.5;r.value=Math.round(spd(state.speed)*2)/2;
     q('squad').value=state.squad;q('squadV').textContent=state.squad+' Pikmin';
-    q('speedV').textContent=spdTxt(state.speed)+(M.tooFast?' (too fast)':'');
+    q('speedV').innerHTML=(M.still?'<span class="still">(stationary)</span> ':'')+spdTxt(state.speed)+(M.tooFast?' (too fast)':'');
     q('eff').value=state.eff;q('effV').textContent=state.eff+'%';
     root.querySelectorAll('#units button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===state.units)));
     root.querySelectorAll('#ppn button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===state.ppn)));
-    q('readout').innerHTML=`<div><b>${fmt(M.fpp,1)}</b><span>flowers per petal</span></div><div><b>${fmt(M.passFlowers)}</b><span>flowers per ${dist(80)} pass</span></div><div><b>${fmt(M.petalsPerMin,1)}/min</b><span>petals drain at this squad</span></div>`;
+    q('readout').innerHTML=`<div><b>${fmt(M.fpp,1)}</b><span>flowers per petal</span></div><div><b>${fmt(M.still?M.cells:M.passFlowers)}</b><span>${M.still?'flowers per 5 min':`flowers per ${dist(80)} pass`}</span></div><div><b>${fmt(M.petalsPerMin,1)}/min</b><span>petals drain at this squad</span></div>`;
     if(opts.viz)renderViz(M);
     q('calNote').textContent=state.fppOv>0?`Using your calibration: ${fmt(state.fppOv,2)} flowers per petal.`:'Using the planner’s own estimate.';
   }
@@ -171,6 +180,7 @@ function mount(root,state,onChange,opts){
     const me=`<rect class="v-me" x="${f(px-L.d/2)}" y="${f(py-L.w/2)}" width="${L.d}" height="${L.w}"/>`;
     const barM=imp()?30/FT_PER_M:10,barTxt=imp()?'30 ft':'10 m';
     const cap=Math.max(1,Math.floor(CIRCLE_CELLS*st.eff/100)),rate=M.fpp/T.interval;
+    const sweep=M.still?'You are stationary, so only the filled box gets planted: once every 5 minutes.':null;
     const limit=rate*COOLDOWN_S<=cap?`A squad this size plants slowly enough that spots reopen before you run out of fresh ground.`:`At your rate (${fmt(M.fpp,1)} flowers per ${T.interval} s petal) the circle runs out of fresh ground after about ${fmtSecs(cap/rate)} of planting.`;
     q('vizBody').innerHTML=`<svg class="viz" viewBox="-47 -46 94 92" role="img" aria-label="Top view of the ${dist(2*R)} planting circle with your squad’s planting rectangle and the lanes that cover it">
     <defs><clipPath id="vc"><circle r="${R}"/></clipPath><pattern id="vg" width="${CELL_M}" height="${CELL_M}" patternUnits="userSpaceOnUse" x="-2.5" y="-2.5"><path d="M${CELL_M} 0H0V${CELL_M}" fill="none" stroke="currentColor" stroke-width=".15" opacity=".35"/></pattern></defs>
@@ -179,7 +189,7 @@ function mount(root,state,onChange,opts){
     <text class="v-t" x="-46" y="1.2">W</text><text class="v-t" x="43.6" y="1.2">E</text>
     <line class="v-bar" x1="${-R}" x2="${f(-R+barM)}" y1="43.5" y2="43.5"/><text class="v-t" x="${f(-R+barM+1.5)}" y="44.6">${barTxt}</text></svg>
     <p class="muted"><b>Filled box:</b> what your squad of ${st.squad} plants around you at once, ${T.short} by ${T.long} spots (${dist(L.d)} by ${dist(L.w)}). <b>Dashed boxes:</b> smaller squads. <b>Dashed lines:</b> east-west lanes, one box apart, that cover the whole circle. Faint squares are the game’s ${dist(CELL_M)} spots. The picture is to scale.</p>
-    <p class="muted">The circle is ${dist(2*R)} across and holds about ${CIRCLE_CELLS} spots. The game plants one flower per spot and keeps that spot closed for 5 minutes. At ${spdTxt(st.speed)} one sweep of all ${L.n} lanes takes about ${fmtSecs(L.secs)}. ${limit}</p>`;
+    <p class="muted">The circle is ${dist(2*R)} across and holds about ${CIRCLE_CELLS} spots. The game plants one flower per spot and keeps that spot closed for 5 minutes. ${sweep||`At ${spdTxt(st.speed)} one sweep of all ${L.n} lanes takes about ${fmtSecs(L.secs)}. ${limit}`}</p>`;
   }
 
   /* ---------- events ---------- */

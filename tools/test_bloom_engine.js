@@ -131,6 +131,9 @@ for (const [sq, kmh, eff] of [[40, 5, .85], [25, 3, 1], [12, 8, .7], [5, 5, 1], 
 t('fmtSecs', E.fmtSecs(45) === '45 s' && E.fmtSecs(60) === '1 min' && E.fmtSecs(130) === '2 min 10 s');
 t('tierRange', E.tierRange(0) === '1-9' && E.tierRange(3) === '30-39' && E.tierRange(4) === '40');
 t('circle cells ~200', E.CIRCLE_CELLS === 201);
+{const s=E.plantingCalc(360,40,0,.85,7,1),w=E.plantingCalc(360,9,0,.85,0,1);
+  t('stationary: one rectangle per 5 minutes', s.M.still && s.M.fpp===1 && s.petals===360 && s.secs===3600 && s.meters===0 && s.fewer===null);
+  t('stationary: smallest squad', Math.abs(w.M.fpp-.2)<1e-9 && w.petals===1800 && w.M.petalsPerMin===2);}
 t('unit constants', Math.abs(5 / E.KMH_PER_MPH - 3.107) < .01 && Math.abs(80 * E.FT_PER_M - 262.5) < .1);
 
 // --- Wiki images: every colour of every species has a petal and a nectar icon URL
