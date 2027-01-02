@@ -25,11 +25,25 @@ const FOTM={
 const EVENTS={
   '2026-11':{name:'5th Anniversary Event',source:'https://pikminbloom.com/news/nov26-5thanniv'},
   '2026-12':{name:'2026 Holiday Event',source:'https://pikminbloom.com/en/news/dec26-holidayevent'},
+  // Missions read from the image on the news page, 2027-01-01. Stage 3 Step 4 differs from the pattern
+  // (set below, after usualStages). notes: other dates from the news pages, shown above the steps.
+  '2027-01':{name:'Wagashi Event',source:'https://pikminbloom.com/en/news/jan27-wagashi',notes:[
+    {title:'Community Day, January 9 and 10',source:'https://pikminbloom.com/en/news/jan27-communityday',items:[
+      'Big Flowers bloom into crocuses when you plant regular white, yellow, red or blue petals around them. Each blooms for 3 hours only.',
+      'Walk 10,000 steps on the 9th or on the 10th for the Crocus Flower Badge. Steps do not carry from one day to the next. Open the app that day.',
+      'Seedlings in your planter pack grow 1.5 times as fast, and faster still while flower planting.',
+      'The bundle pack and the special mission ticket are sold on the 9th and 10th only. The mission must be done before January 11 at 23:59.',
+    ]},
+    {title:'Wagashi Event dates',source:'https://pikminbloom.com/en/news/jan27-wagashi',items:[
+      'Premium Event Pass (level 20 and up): bought by January 7 at 23:59, it comes with 500 Plum Blossom Knots.',
+      'Giant Magnificent Mushrooms: January 2 to 3, 9 to 10, 16 to 17, 23 to 24, and 28 to 31.',
+      'Special mission tickets (Wagashi, Osechi, Party Popper 2025): sold January 13 to February 7; finish the mission by March 31.',
+      'Each 600 Plum Blossom Knots lets you choose a reward, including Osechi or Party Popper 2025 seedlings. Knots are no use after the event.',
+    ]},
+  ]},
 };
 // Announced, missions not out yet: shown with the estimate.
-const FORECASTS={
-  '2027-01':'https://pikminbloom.com/news/jan27-flowerforecast',
-};
+const FORECASTS={};
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 // Petal icons: the colors each flower comes in, and the folder of its icon on Pikipedia's image host.
@@ -78,6 +92,9 @@ function usualStages(main,second){
       [plant(2000,main,'blue'),plant(2500,second),mush(5)]],
   ];
 }
+// January 2027 has no red crocus: its official image asks for yellow crocuses in Stage 3 Step 4.
+EVENTS['2027-01'].stages=usualStages('crocus','moth orchid');
+EVENTS['2027-01'].stages[2][3][1]={kind:'plant',count:2000,flower:'crocus',color:'yellow'};
 // Month ids are 'YYYY-MM'. shiftMonth('2026-12',1) = '2027-01'.
 function shiftMonth(id,by){
   const [y,m]=id.split('-').map(Number),n=y*12+m-1+by;
@@ -89,7 +106,7 @@ function eventFor(id){
   const main=FOTM[id]||'Flower of the Month',second=FOTM[shiftMonth(id,-12)]||'secondary flower';
   return {id,label:`${MONTHS[m-1]} ${y}`,name:known?known.name:`${MONTHS[m-1]} ${y} event`,
     start:`${id}-01`,end:`${id}-${String(new Date(y,m,0).getDate()).padStart(2,'0')}`,
-    source:known?known.source:FORECASTS[id]||null,estimate:!known,main,second,
+    source:known?known.source:FORECASTS[id]||null,notes:known&&known.notes||[],estimate:!known,main,second,
     stages:known&&known.stages||usualStages(main,second)};
 }
 // Months to offer: from the first one here (or this month, if earlier) to next month.

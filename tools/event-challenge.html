@@ -24,6 +24,9 @@ h1{margin:8px 0 4px;font-size:28px;line-height:1.15}
 .sub{margin:0 0 16px;color:var(--muted)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px}
 .panel h2{margin:0 0 10px;font-size:18px}
+.extra summary{cursor:pointer;font-weight:600;min-height:28px}
+.extra ul{margin:8px 0;padding-left:20px;font-size:14px}
+.extra p{margin:0;font-size:13px}
 .big{font-size:20px;font-weight:600;margin:8px 0 4px}
 .muted{color:var(--muted);font-size:14px}
 .note{font-size:14px;border-left:3px solid var(--now);padding:2px 0 2px 10px;margin:10px 0 0}
@@ -199,6 +202,7 @@ h1{margin:8px 0 4px;font-size:28px;line-height:1.15}
   <p class="sub" id="sub"></p>
   <div class="pick"><label for="monthSel">Month</label><select id="monthSel"></select></div>
   <p class="note" id="estimate" hidden style="margin:0 0 14px"></p>
+  <div id="extra"></div>
 
   <section class="panel" aria-labelledby="h-where">
     <h2 id="h-where">Where are you?</h2>
@@ -357,6 +361,7 @@ function showMonth(id){
   daysLeft=daysLeftIn(baseISO,EVENT.end);
   openR.clear();
   $('sub').innerHTML=`${esc(EVENT.name)}, ${fmtDate(EVENT.start)} to ${fmtDate(EVENT.end)} ${EVENT.end.slice(0,4)}. Tap your step to see the fewest days left and how far you can get by the end of the month.${EVENT.source?` <a href="${esc(EVENT.source)}">Official news</a>.`:''}`;
+  $('extra').innerHTML=EVENT.notes.map(n=>`<details class="panel extra"><summary>${esc(n.title)}</summary><ul>${n.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><p class="muted">From the <a href="${esc(n.source)}">official news page</a>.</p></details>`).join('');
   $('estimate').hidden=!EVENT.estimate;
   $('estimate').innerHTML=EVENT.estimate?`<b>Estimate:</b> this event's missions are not in here yet, so these are the usual ones from Pikipedia, <a href="${esc(REWARDS.source)}">Event Challenges</a>, ${FLOWERS[EVENT.main]?`with ${esc(flowerPlural(EVENT.main))} as the Flower of the Month`:'with the Flower of the Month still open'}${FLOWERS[EVENT.second]?` and ${esc(flowerPlural(EVENT.second))}, last year's, as the second flower`:''}. The game may ask for something else.`:'';
   $('later').innerHTML=`After stage ${NSTAGE} you start again at stage 1 (the next lap), and the official news counts the stages on: stage ${NSTAGE+1}, ${NSTAGE+2} and so on. Pikipedia, <a href="https://www.pikminwiki.com/Event/Event_Challenges">Event Challenges</a>: "Upon completing the fourth stage, the player will reset to the first stage and restart the process."`;

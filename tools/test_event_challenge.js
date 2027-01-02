@@ -99,7 +99,9 @@ const mushrooms=id=>D.eventFor(id).stages.map(st=>st.map(s=>s.filter(x=>x.kind==
 t('Dec 2026 flowers as in the official image',eq(plants('2026-12'),['500 wood sorrel','1500 white primrose','1500 red primrose','1500 yellow primrose','2000 red wood sorrel','2000 white wood sorrel','2000 yellow wood sorrel','1000 blue primrose','2000 blue wood sorrel','2500 primrose']),plants('2026-12'));
 t('Nov 2026 flowers as in the official image',eq(plants('2026-11'),['500 geranium','1500 white salvia','1500 red salvia','1500 yellow salvia','2000 red geranium','2000 white geranium','2000 yellow geranium','1000 blue salvia','2000 blue geranium','2500 salvia']),plants('2026-11'));
 t('mushrooms as in the official images',eq(mushrooms('2026-12'),[[0,0,0,2],[0,2,3,4],[0,3,4,5],[3,4,4,5]]));
-t('Jan 2027 is an estimate: crocus and moth orchid, no red crocus',D.eventFor('2027-01').estimate&&plants('2027-01').includes('2000 no red crocus')&&plants('2027-01').includes('1500 red moth orchid'),plants('2027-01'));
+t('Jan 2027 flowers as in the official image',eq(plants('2027-01'),['500 crocus','1500 white moth orchid','1500 red moth orchid','1500 yellow moth orchid','2000 yellow crocus','2000 white crocus','2000 yellow crocus','1000 blue moth orchid','2000 blue crocus','2500 moth orchid'])&&!D.eventFor('2027-01').estimate,plants('2027-01'));
+t('Jan 2027 mushrooms as in the official image',eq(mushrooms('2027-01'),mushrooms('2026-12')));
+t('Feb 2027 is an estimate',D.eventFor('2027-02').estimate&&D.eventFor('2027-02').notes.length===0);
 t('Dec 2026 is not an estimate',!D.eventFor('2026-12').estimate);
 t('month ends',D.eventFor('2027-02').end==='2027-02-28'&&D.eventFor('2026-11').end==='2026-11-30');
 t('months offered in December 2026',eq(D.monthChoices('2026-12'),['2026-11','2026-12','2027-01']));
