@@ -2,7 +2,7 @@
 
 The one run queue for this project (owner, 2026-12-11). A sequencing pass, never built itself. Send `NEXT PB-1` (or just `NEXT`) to run the next ready row. This repo is public, so nothing private goes in here.
 
-No rows to run; waiting on owner checks C2 and C3 (filed 2026-12-12) and C4 and C5 (filed 2026-12-19). New work: add rows and set the roadmap status back to QUEUE OPEN.
+No rows to run; waiting on owner checks C2 and C3 (filed 2026-12-12) C4 and C5 (filed 2026-12-19), and C6 and C7 (filed 2027-01-02). New work: add rows and set the roadmap status back to QUEUE OPEN.
 
 ## Open items
 
@@ -15,6 +15,8 @@ No rows to run; waiting on owner checks C2 and C3 (filed 2026-12-12) and C4 and 
 | C3 | PB-10 | On your phone, open the guide, tap the **Notes (overview)** card, then **Edit on GitHub**. Change one word in overview.md (e.g. a heading under "Seedlings"), commit it, wait about half a minute and reload the Notes page. The word should show the change, and the sections should open and close when tapped. | |
 | C4 | PB-12 | On your phone, open the guide, tap the **Decor map** card, move the map to where you play and tap **Set area here & load OpenStreetMap**. All three parts should end with a tick, and coloured dots and park outlines should appear. Then tap **+**, pin a find, pick its category and save; it should show in **Finds**. | |
 | C5 | PB-12 | In the Decor map, open **Data**, paste your Foursquare Places service key and tap **Scan Foursquare**. Note whether it lists a count per category or says the browser could not reach Foursquare (then it needs a small proxy). | |
+| C6 | PB-7 | While the 10% growth promo runs, plant over 2,000 flowers in one session and read the boost on the seedling page. The calculator's unverified formula predicts 43.0%; anything else means the formula needs changing. | |
+| C7 | PB-13 | On your phone, open the guide, tap the **Event challenge helper** card and look over January: the steps, **Community Day, January 9 and 10** and **Wagashi Event dates**. Say whether PB-13 is approved. | |
 
 ### Open questions
 
