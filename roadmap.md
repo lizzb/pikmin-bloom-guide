@@ -143,7 +143,9 @@ calls (C5).
 
 #### PB-13 — Event challenge helper: January 2027 event — S / Conf:H
 
-Status: BACKLOG
+Status: VERIFIED 2027-01-01 (53 event tests and the build pass; the January page viewed at 375 px on local `_site`, no sideways overflow; the live page holds the January text after the deploy)
+Verified by: Claude Sonnet 5.6, 2027-01-01 (builder)
+Built by: Claude Sonnet 5.6, 2027-01-01 (owner's message; also adds the Community Day and event dates)
 Dependencies: PB-11
 Min agent: medium Sonnet
 Plan: plans/PB-13-january-event.md
