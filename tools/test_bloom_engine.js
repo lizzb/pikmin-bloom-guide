@@ -2,7 +2,7 @@
 // Reads tools/bloom-engine.js, the one copy of the logic used by the Big Flower helper and the planting calculator.
 const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, 'bloom-engine.js'), 'utf8');
-const E = new Function(src + '; return {plantingCalc,fmt,SPECIES,speciesByName,colorsOf,plantingModel,buildCtx,makePlans,evalPlan,findInit,ranges,tally,tipOf,check,whiteTries,SLOTS,COLORS,tierRows,pickTier,fmtSecs,tierRange,iconUrl,CIRCLE_CELLS,KMH_PER_MPH,FT_PER_M,scheduleVisits,laneInfo,COOLDOWN_S,CIRCLE_R};')();
+const E = new Function(src + '; return {plantingBoost,plantingCalc,fmt,SPECIES,speciesByName,colorsOf,plantingModel,buildCtx,makePlans,evalPlan,findInit,ranges,tally,tipOf,check,whiteTries,SLOTS,COLORS,tierRows,pickTier,fmtSecs,tierRange,iconUrl,CIRCLE_CELLS,KMH_PER_MPH,FT_PER_M,scheduleVisits,laneInfo,COOLDOWN_S,CIRCLE_R};')();
 
 let pass = 0, fail = 0;
 const t = (name, ok, extra) => { if (ok) pass++; else { fail++; console.log('FAIL', name, extra ?? ''); } };
@@ -134,6 +134,9 @@ t('circle cells ~200', E.CIRCLE_CELLS === 201);
 {const s=E.plantingCalc(360,40,0,.85,7,1),w=E.plantingCalc(360,9,0,.85,0,1);
   t('stationary: one rectangle per 5 minutes', s.M.still && s.M.fpp===1 && s.petals===360 && s.secs===3600 && s.meters===0 && s.fewer===null);
   t('stationary: smallest squad', Math.abs(w.M.fpp-.2)<1e-9 && w.petals===1800 && w.M.petalsPerMin===2);}
+t('boost fit stays within 0.1 of the readings', [[30,21.4],[53,21.7],[76,22],[86,22.1],[135,22.5],[154,22.7],[1686,40.9]]
+  .every(([n,v])=>Math.abs(Math.round(E.plantingBoost(n).promo*10)/10-v)<.101));
+t('boost caps at 30 and 43', E.plantingBoost(5000).own===30 && Math.abs(E.plantingBoost(5000).promo-43)<1e-9 && E.plantingBoost(0).own===10);
 t('unit constants', Math.abs(5 / E.KMH_PER_MPH - 3.107) < .01 && Math.abs(80 * E.FT_PER_M - 262.5) < .1);
 
 // --- Wiki images: every colour of every species has a petal and a nectar icon URL

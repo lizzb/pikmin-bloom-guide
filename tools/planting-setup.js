@@ -145,7 +145,10 @@ function mount(root,state,onChange,opts){
     <div class="readout" id="readout"></div>
     <details id="bonus"><summary>Seedling growth bonus while planting: 10% to 30%</summary><div>
       <p>While flower planting is on, seedlings grow faster through an automatic step-count bonus. It starts at 10% and reaches at most 30% as flowers are planted (<a href="https://www.pikminwiki.com/Flower_planting">Pikmin wiki, “Flower planting”</a>).</p>
-      <p><b>Thresholds:</b> none are published. The wiki gives no number of flowers, petals, distance or time for reaching a higher bonus (checked 31 December 2026), and nothing else in this guide does.</p>
+      <p><b>Thresholds:</b> none are published. The wiki gives no number of flowers, petals, distance or time for reaching a higher bonus (checked 31 December 2026).</p>
+      <p><span class="badge">Unverified</span> <b>Estimated formula</b>, our own fit to seven readings from one player (30 to 1,686 flowers, January 2027), each matched within 0.1 point:</p>
+      <ul><li>Planting bonus = 10% + 1 point for every 94 or so flowers planted, up to 30% (reached near 1,870 flowers).</li>
+      <li>While a 10% growth promo runs, the seedling page seems to show 1.1 × (1 + planting bonus) − 1: 21% at the start, 43% at most.</li></ul>
       <p><span class="badge">Unverified</span> From a <a href="https://www.reddit.com/r/PikminBloomApp/comments/18tkof8/">Reddit thread</a> about three years old:</p>
       <ul><li>The bonus grows the more flowers you plant, up to 30%. The seedling screen shows your current bonus in large type above the growing seedlings.</li>
       <li>The bonus adds to your steps; it does not take a share off the seedling’s total. At 30%, 770 steps count as about 1,001, so a 1,000-step seedling takes about 770 steps, not 700.</li></ul>

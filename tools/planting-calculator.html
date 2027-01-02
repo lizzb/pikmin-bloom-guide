@@ -13,6 +13,7 @@
 .warn{background:color-mix(in srgb,var(--bad) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 45%,var(--line));border-radius:10px;padding:10px 12px;font-size:14px}
 .caveat{font-size:14px;border-left:3px solid var(--warn);padding:2px 0 2px 10px}
 .flowers{max-width:200px}
+.boost{font-size:14px}
 .drain{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .drain th,.drain td{text-align:right;padding:5px 4px;border-bottom:1px solid var(--line)}
 .drain th{font-size:12px;font-weight:600;color:var(--muted);vertical-align:bottom}
@@ -63,6 +64,8 @@ function update(){
     <div>${M.still?`<b>${fmt(M.petalsPerMin*60)}</b><span>petals drained per hour</span>`:`<b>${distLong(c.meters)}</b><span>distance at ${spdTxt(st.speed)}</span>`}</div>
     <div><b>${fmt(c.nectar)}</b><span>nectar for those petals (${st.ppn===2?'budded Pikmin, 2 petals each':'leaf or flower Pikmin, 1 petal each'})</span></div></div>
     <p class="muted">A squad of ${st.squad} uses one petal every ${M.tier.interval} s while ${M.still?'planting is on':'you walk'} and plants about ${fmt(M.fpp,1)} flowers per petal${M.calibrated?' (your calibration)':''}, so ${plural(c.petals,'petal')} plant about ${fmt(c.expected)} flowers.</p>`;
+  const b=plantingBoost(n);
+  h+=`<p class="boost"><span class="badge">Unverified</span> Seedling growth bonus after ${plural(n,'flower')} in one session: about <b>${fmt(b.own,1)}%</b>, or <b>${fmt(b.promo,1)}%</b> on the seedling page while a 10% growth promo runs. <a href="#bonus" id="boostHow">How this is estimated</a></p>`;
   if(c.fewer){const f=c.fewer;h+=`<p class="hint">A smaller squad of <b>${tierRange(f.i)} Pikmin</b> needs only ${plural(f.petals,'petal')} for this (about ${longSecs(f.secs)} of walking).</p>`;}
   if(M.tooFast)h+=`<p class="warn">Above about ${fmt(spd(16),0)} ${spdU()} the game may plant nothing. Slow down.</p>`;
   if(M.still)h+=drainHtml(M);
@@ -89,6 +92,7 @@ if('IntersectionObserver' in window){
 }
 $('pill').addEventListener('click',()=>$('h-flowers').scrollIntoView({behavior:'smooth',block:'start'}));
 $('flowers').addEventListener('input',update);
+$('result').addEventListener('click',e=>{if(e.target.id!=='boostHow')return;e.preventDefault();$('bonus').open=true;$('bonus').scrollIntoView({behavior:'smooth',block:'start'});});
 
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 update();

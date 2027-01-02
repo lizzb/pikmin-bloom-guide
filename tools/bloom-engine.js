@@ -312,6 +312,15 @@ function plantingCalc(n,squad,speedKmh,eff,fppOv,ppn){
   return {M,n,petals,secs,meters:secs*speedKmh/3.6,nectar:Math.ceil(petals/(+ppn===2?2:1)),expected:petals*M.fpp,fewer};
 }
 
+// Seedling growth bonus after planting n flowers, in percent. UNVERIFIED: our own fit to seven readings from one
+// player (30 to 1,686 flowers, 2027-01-01), each matched within 0.1. own = the planting bonus: 10, plus 1 per
+// about 94 flowers, at most 30. The seedling page seemed to multiply it with a 10% promo that was running then.
+const BOOST_PER_POINT=93.7;
+function plantingBoost(n){
+  const own=Math.min(30,10+Math.max(0,n)/BOOST_PER_POINT);
+  return {own,promo:(1.1*(1+own/100)-1)*100,maxAt:20*BOOST_PER_POINT};
+}
+
 // ---- the circle, lanes and visits
 // Pikmin wiki "Flower planting": one flower per ~5 m cell, a cell is closed for 5 minutes after it is planted.
 // Only cells inside the Big Flower's circle count, so one visit can plant at most about CIRCLE_CELLS flowers.
