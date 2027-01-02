@@ -2,7 +2,7 @@
 
 Personal notes and guides for Pikmin Bloom, kept as plain Markdown.
 
-**Live site:** https://lizzb.github.io/pikmin-bloom-guide/ (index, [Big Flower helper](https://lizzb.github.io/pikmin-bloom-guide/big-flower-helper/), [planting calculator](https://lizzb.github.io/pikmin-bloom-guide/planting-calculator/), [decor checklist](https://lizzb.github.io/pikmin-bloom-guide/decor-checklist/), [decor map](https://lizzb.github.io/pikmin-bloom-guide/decor-map/), [handbook](https://lizzb.github.io/pikmin-bloom-guide/handbook/)). Unofficial; not affiliated with Niantic or Nintendo.
+**Live site:** https://lizzb.github.io/pikmin-bloom-guide/ (index, [Big Flower helper](https://lizzb.github.io/pikmin-bloom-guide/big-flower-helper/), [planting calculator](https://lizzb.github.io/pikmin-bloom-guide/planting-calculator/), [gift expedition planner](https://lizzb.github.io/pikmin-bloom-guide/expedition-planner/), [decor checklist](https://lizzb.github.io/pikmin-bloom-guide/decor-checklist/), [decor map](https://lizzb.github.io/pikmin-bloom-guide/decor-map/), [handbook](https://lizzb.github.io/pikmin-bloom-guide/handbook/)). Unofficial; not affiliated with Niantic or Nintendo.
 
 ## Contents
 
@@ -16,6 +16,10 @@ Personal notes and guides for Pikmin Bloom, kept as plain Markdown.
 [tools/planting-calculator.html](tools/planting-calculator.html) is a small page for any number of flowers: enter the count (or link to it with `?flowers=N`) and it gives the petals, walking time, distance and nectar for your squad, speed and efficiency, assuming fresh ground.
 
 Both pages share one copy of the logic and of step 2, "Your setup": [tools/bloom-engine.js](tools/bloom-engine.js) (the planting model and plans, which the tests read) and [tools/planting-setup.js](tools/planting-setup.js) (the setup card's markup, look, controls, units and calibration). Change those files once and both pages follow. The pages load them with `<script src>`; `tools/build_site.py` copies them into each built page, so the site pages stay single files. Both pages keep the setup in the same saved entry, so a change on one shows on the other.
+
+## Gift expedition planner
+
+[tools/expedition-planner.html](tools/expedition-planner.html) shows the route of a Pikmin sent to fetch its decor gift while you travel, when it catches up with you, and the best time to send it. The model is [tools/expedition-solver.js](tools/expedition-solver.js), tested by `node tools/test_expedition_solver.js` (the deploy runs it too). The Pikmin speeds in it are estimates with no published source. Places and dates are saved only in the visitor's own browser; searches go to OpenStreetMap.
 
 ## Decor checklist
 
@@ -38,6 +42,7 @@ Everything on the site is built from this repo by `tools/build_site.py` and depl
 | `/` (index) | written in `tools/build_site.py` (add a card to `CARDS` for a new page) |
 | `/big-flower-helper/` | `tools/bloom-planner.html`, with `tools/bloom-engine.js` and `tools/planting-setup.js` inlined |
 | `/planting-calculator/` | `tools/planting-calculator.html`, with the same two files inlined |
+| `/expedition-planner/` | `tools/expedition-planner.html`, with `tools/expedition-solver.js` inlined |
 | `/decor-checklist/` | `tools/decor-checklist.html` and `tools/decor-checklist-data.json` |
 | `/decor-map/` | `tools/decor-map.html`, copied as is |
 | `/handbook/` | `guide/handbook-skeleton.md`, rendered by `raw/build_handbook_html.py` |

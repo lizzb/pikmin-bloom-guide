@@ -173,3 +173,25 @@ Defaults chosen: phones open in the narrow card until a style is picked (alterna
 without published missions shows the estimate with a note; a mission in a color the flower does not have says "color not
 known yet" (June and August 2026 swapped colors, with no fixed rule); any-color missions show every color's bottle;
 seasonal nectar shows the plain nectar icon, as no source names the flower.
+
+#### PB-15 — Gift expedition planner: route, catch-up time and best send time while you travel — L / Conf:M
+
+Status: VERIFIED 2027-01-02 (55 solver tests and the build pass; local `_site` used at 375 px light and 1280 px dark: example, place search, same-name towns, the game's time, added stops, error messages, slider and buttons; no sideways overflow at 375 px. Not checked: the phone's own location button, and the speeds against the game, C8)
+Verified by: Claude Opus 5.6, 2027-01-02 (builder)
+Approval: PENDING
+Built by: Claude Opus 5.6, 2027-01-02
+Dependencies: none
+Min agent: medium Opus
+Filed: 2027-01-02
+Owner (2027-01-02): a calculator for decor gift expeditions while travelling: a tested solver, place search, trip builder,
+route map, send-time slider and a comparison of send times; "check the existing codebase first to match our UI framework".
+Built: `tools/expedition-planner.html` at `/expedition-planner/`, `tools/expedition-solver.js`, `tools/test_expedition_solver.js`.
+❓ The Pikmin speeds are the owner's figures; no published source was looked for.
+Changed from the request:
+1. Plain JavaScript with JSDoc types, not TypeScript and React: the site has neither, and no build tool for them.
+2. Place search runs on Find, not while typing: OpenStreetMap's public search service does not allow autocomplete.
+3. Trips take landing times only, no departure times: the model moves you when you land.
+4. A stop under 24 hours counts as a layover (purple, skipped by "On landing in").
+5. The game's time also moves the gift's pin to the exact distance, so the way back agrees with it. A time that is off
+   by more than 10% of the distance (and more than 80 km) is not used, and the page says so.
+6. The run out is a dark dashed line, drawn over the way back, so it shows where both follow the same path.

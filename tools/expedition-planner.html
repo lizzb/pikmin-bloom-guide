@@ -1,0 +1,518 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gift expedition planner</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="expedition-solver.js"></script>
+<style>
+/* Served at /expedition-planner/. The model is tools/expedition-solver.js, inlined by the build. The map is Leaflet
+   from the same CDN as the decor map; when it cannot load, the same lines and pins are drawn as an SVG. */
+:root{--bg:#F1F5F2;--surface:#FFFFFF;--sunken:#E8EEEA;--ink:#15211B;--muted:#586861;--line:#D3DCD6;--accent:#1D7A53;--accent-ink:#FFFFFF;--bad:#B3261E;--warn:#A5500A;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0E1512;--surface:#17221D;--sunken:#0B110F;--ink:#E6EFE9;--muted:#9BADA3;--line:#2A3A33;--accent:#58D19A;--accent-ink:#052217;--bad:#FF8F85;--warn:#F2A55E;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.wrap{max-width:640px;margin:0 auto;padding:8px max(14px,env(safe-area-inset-right)) 48px max(14px,env(safe-area-inset-left))}
+.cols{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (min-width:980px){.wrap{max-width:1180px}.cols{grid-template-columns:380px minmax(0,1fr);align-items:start}}
+h1{margin:8px 0 4px;font-size:28px;line-height:1.15}
+h2{margin:0;font-size:18px;line-height:1.2}
+h3{margin:0;font-size:15px}
+p{margin:0}
+.sub{margin:0 0 16px;color:var(--muted);max-width:65ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.muted{color:var(--muted);font-size:14px}
+.warn{font-size:14px;border-left:3px solid var(--warn);padding:2px 0 2px 10px}
+.err{font-size:14px;border-left:3px solid var(--bad);padding:2px 0 2px 10px}
+label,.lbl{font-size:14px;font-weight:600}
+input,button{font:inherit;color:inherit}
+input[type=text],input[type=number],input[type=datetime-local]{background:var(--sunken);border:1px solid var(--line);border-radius:10px;min-height:46px;padding:0 12px;width:100%;min-width:0}
+button{cursor:pointer;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+button.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.link{border:0;background:none;padding:0 4px;color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.find{display:flex;gap:8px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+
+.piks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;padding:0;margin:0}
+.piks legend{font-size:18px;font-weight:700;padding:0;margin:0 0 10px}
+.pik{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 10px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px;line-height:1.2}
+.pik input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pik i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.3)}
+.pik small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.pik:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.pik:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+
+.chosen{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--sunken);border-radius:10px;padding:2px 6px 2px 12px;min-height:46px}
+.chosen span{min-width:0;overflow-wrap:anywhere}
+.hits{display:flex;flex-direction:column;gap:6px}
+.hits button{text-align:left;padding:8px 12px;font-weight:500;line-height:1.3}
+.hits small{display:block;color:var(--muted);font-weight:400}
+.hits button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.eta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.eta label{font-weight:400;font-size:13px;color:var(--muted)}
+.stop{border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.stop-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.check input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+
+.best{border-color:var(--accent);border-width:2px}
+.best .when{font-size:24px;font-weight:700;line-height:1.2;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0}
+.facts div{background:var(--sunken);border-radius:10px;padding:8px 10px}
+.facts dt{font-size:12px;color:var(--muted)}
+.facts dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+
+#map{height:380px;border-radius:10px;overflow:hidden;background:var(--sunken);isolation:isolate}
+#map svg.flat{display:block;width:100%;height:100%}
+.leaflet-container{font:inherit}
+.leaflet-container .leaflet-control-attribution{font-size:11px;line-height:1.4}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;color:#15211B}
+.pin b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--c);font-size:13px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pin span{margin-top:2px;background:#fff;border-radius:6px;padding:0 5px;font:600 11px/1.5 system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.pin.turn b{width:18px;height:18px;border-radius:3px;border-width:2px;font-size:11px;transform:rotate(45deg)}
+.pin.turn b::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.pin.turn span{margin-top:5px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:22px;height:0;border-top:4px solid var(--c);margin-right:6px;vertical-align:middle}
+.legend i.dash{border-top-style:dashed}
+
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);touch-action:pan-y}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:-10px}
+.pick{font-size:17px}
+.btns button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;font-size:13px}
+.bar{position:relative;height:20px;border-radius:5px;background:var(--sunken);overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;background:var(--c);border-right:1px solid var(--surface)}
+.bar i.out{background:repeating-linear-gradient(90deg,var(--c) 0 7px,transparent 7px 11px)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:12px;color:var(--muted);vertical-align:bottom}
+tr.top{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+td small,th small{display:block;color:var(--muted);font-weight:400}
+.legs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.legs li{border-left:5px solid var(--c,var(--line));padding-left:12px}
+.legs li.out{border-left-style:dashed}
+.legs b{display:block;font-size:14px}
+details summary{cursor:pointer;font-weight:600;min-height:30px}
+details ul{margin:8px 0 0;padding-left:20px;font-size:14px}
+</style>
+
+<main class="wrap">
+  <header>
+    <h1>Gift expedition planner</h1>
+    <p class="sub">Going on a trip? A Pikmin fetching its decor gift walks back to wherever you are, so a flight can add weeks. See its route, and the best time to send it.</p>
+  </header>
+  <div class="cols">
+    <div class="col">
+      <section class="card"><fieldset class="piks" id="piks"><legend>Pikmin <span class="muted" style="font-weight:400">speed out / back, in m/s</span></legend></fieldset></section>
+      <section class="card">
+        <h2>Where you are now</h2>
+        <div id="home"></div>
+      </section>
+      <section class="card">
+        <h2>Where the gift is</h2>
+        <div id="gift"></div>
+        <div class="field">
+          <span class="lbl" id="etaLbl">Time the game shows (optional)</span>
+          <div class="eta" role="group" aria-labelledby="etaLbl">
+            <label>Days<input type="number" id="etaD" inputmode="numeric" min="0" max="999"></label>
+            <label>Hours<input type="number" id="etaH" inputmode="numeric" min="0" max="23"></label>
+            <label>Minutes<input type="number" id="etaM" inputmode="numeric" min="0" max="59"></label>
+          </div>
+          <p class="muted">The time for the Pikmin picked above, sent from where you are now. It picks the right town when several share a name, and sets the exact distance.</p>
+          <div id="etaNote" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Your trip</h2>
+        <p class="muted">Add each place where you will open the game, including layovers over about 15 minutes. Enter when you land, not when you leave: until then the game still has you at the place before. Times are in this device's time zone<span id="tz"></span>.</p>
+        <div id="stops" class="col"></div>
+        <div class="btns"><button type="button" id="addStop">+ Add destination or layover</button></div>
+        <div id="backBox" class="field">
+          <label class="check"><input type="checkbox" id="returns">I come back to where I am now</label>
+          <div class="field" id="backField"><label for="back">Back home (when you land)</label><input type="datetime-local" id="back"></div>
+        </div>
+      </section>
+    </div>
+    <div class="col">
+      <div id="msg" aria-live="polite"></div>
+      <div id="out" class="col" hidden>
+        <section class="card best" id="best"></section>
+        <section class="card">
+          <h2>Route</h2>
+          <div id="map"></div>
+          <div class="legend" id="legend"></div>
+        </section>
+        <section class="card">
+          <h2><label for="scrub" style="font:inherit">Try another send time</label></h2>
+          <p class="pick" id="pick"></p>
+          <div>
+            <input type="range" id="scrub" min="0" step="1">
+            <div class="ends"><span>Now</span><span id="scrubEnd"></span></div>
+          </div>
+          <div class="btns" id="snaps"></div>
+          <div class="tl" id="tl"></div>
+        </section>
+        <section class="card"><h2>Step by step</h2><ol class="legs" id="legs"></ol></section>
+        <section class="card"><h2>Compare</h2><div class="scroll" id="cmp"></div></section>
+      </div>
+      <section class="card">
+        <details><summary>How this is worked out</summary>
+          <ul>
+            <li>The speeds are estimates; the game does not publish them. Check them by comparing the time above with the one the game shows.</li>
+            <li>The Pikmin runs straight to the gift, then walks the shortest way over the globe toward you. Each time you land somewhere, it turns toward the new place.</li>
+            <li>Distances use the middle of a town unless you enter the game's time.</li>
+            <li>Your places and dates are saved only in this browser. Searching sends the text you typed to OpenStreetMap, which also supplies the map pictures.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),KEY='expeditionPlanner.v1',DAY=86400;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SWATCH={Red:'#DD4B3E',Yellow:'#F2C230',Blue:'#3B72DE',White:'#F7F7F2',Purple:'#7B4FB5',Rock:'#77797D',Winged:'#F29AC0',Ice:'#A9E0EE'};
+const HOME='#2F6FE0',LAYOVER='#8A4FD0',DESTS=['#F0643C','#0E9C93','#D18B00','#D63D8B'];
+
+/* ---------- saved entries ---------- */
+// Places are {label, lat, lng}; times are datetime-local strings. Nothing here leaves the browser.
+const fresh=()=>({pik:'Blue',home:null,gift:null,cands:[],eta:{d:'',h:'',m:''},stops:[],returns:true,back:''});
+let st=fresh();
+try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){}
+if(!PIKMIN_SPEEDS[st.pik])st.pik='Blue';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+
+/* ---------- words ---------- */
+const miles=/^en-(US|GB)/i.test(navigator.language||'');
+const dist=m=>{const n=m/(miles?1609.344:1000);return `${n.toLocaleString(undefined,{maximumFractionDigits:n<10?1:0})} ${miles?'mi':'km'}`;};
+const opts=(t,o)=>new Date(t*1000).getFullYear()===new Date().getFullYear()?o:{...o,year:'numeric'};
+const day=t=>new Date(t*1000).toLocaleDateString(undefined,opts(t,{month:'short',day:'numeric'}));
+const days=(a,b)=>day(a)===day(b)?day(a):`${day(a)} – ${day(b)}`;
+const dayTime=t=>new Date(t*1000).toLocaleString(undefined,opts(t,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}));
+function dur(s){
+  const m=Math.ceil(s/60-1e-6),d=Math.floor(m/1440),h=Math.floor(m%1440/60),r=m%60;
+  return d?`${d}d${h?` ${h}h`:''}`:h?`${h}h${r?` ${r}m`:''}`:`${r}m`;
+}
+const DIRS=['north','northeast','east','southeast','south','southwest','west','northwest'];
+const dir=(a,b)=>DIRS[(Math.round(forwardBearing(a,b)/(Math.PI/4))+8)%8];
+const parse=s=>{const t=new Date(s).getTime()/1000;return s&&isFinite(t)?t:null;};
+const local=t=>{const d=new Date(t*1000);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);};
+
+/* ---------- place search (Nominatim, as on the decor map: one request per search, never per key press) ---------- */
+function shortName(x){
+  const a=x.address||{},iso=(a['ISO3166-2-lvl4']||'').match(/^(?:US|CA)-(\w+)$/);
+  const name=x.name||x.display_name.split(',')[0],region=iso?iso[1]:a.country;
+  return region&&region!==name?`${name}, ${region}`:name;
+}
+async function search(q){
+  const ll=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+  if(ll&&Math.abs(ll[1])<=90&&Math.abs(ll[2])<=180)return [{label:`${+ll[1]}, ${+ll[2]}`,full:'Coordinates',lat:+ll[1],lng:+ll[2]}];
+  const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=15&q='+encodeURIComponent(q));
+  if(!r.ok)throw new Error('error '+r.status);
+  const out=[];
+  for(const x of await r.json()){
+    const p={label:shortName(x),full:x.display_name,lat:+x.lat,lng:+x.lon};
+    // The same town often comes back twice, as an area and as a point.
+    if(!out.some(o=>o.label===p.label&&haversineDistance(o,p)<15000))out.push(p);
+  }
+  return out;
+}
+const slim=p=>({label:p.label,lat:p.lat,lng:p.lng});
+
+// A search box that turns into the chosen place with a Change button. gift: keeps the matches, ranked by the game's time.
+function placePicker(host,{name,get,set,gift,locate}){
+  const id='p'+Math.random().toString(36).slice(2,8);
+  let hits=[],note='',editing=false;
+  const list=()=>{
+    const rows=gift&&!editing?st.cands:hits,cur=get();
+    if(gift&&!editing&&st.cands.length<2)return '';
+    return rows.map((p,i)=>{
+      const from=gift&&st.home?` · ${dist(haversineDistance(st.home,p))} from you, game time about ${dur(staticEta(haversineDistance(st.home,p),st.pik))}`:'';
+      return `<button type="button" data-i="${i}"${gift&&!editing?` aria-pressed="${!!cur&&cur.lat===p.lat&&cur.lng===p.lng}"`:''}>${esc(p.label)}<small>${esc(p.full)}${from}</small></button>`;}).join('');
+  };
+  function draw(focus){
+    const cur=get(),open=!cur||editing;
+    host.innerHTML=`<div class="field">${open
+      ?`<form class="find"><input type="text" id="${id}" aria-label="${esc(name)}" placeholder="City, airport or lat, lng" autocomplete="off" enterkeyhint="search"><button class="main">Find</button></form>
+        ${locate?'<div><button type="button" class="link" data-loc>Use my location</button></div>':''}`
+      :`<div class="chosen"><span>${esc(cur.label)}</span><button type="button" class="link" data-change aria-label="Change ${esc(name)}">Change</button></div>`}
+      ${open||!list()?`<div class="hits">${list()}</div>`:`<details><summary>Other matches</summary><div class="hits">${list()}</div></details>`}${note?`<p class="muted" role="status">${esc(note)}</p>`:''}</div>`;
+    if(focus){const i=$(id);if(i)i.focus();}
+  }
+  const choose=p=>{set(slim(p));editing=false;hits=[];note='';draw();update(true);};
+  host.onsubmit=async e=>{
+    e.preventDefault();const input=$(id),q=input.value.trim(),btn=host.querySelector('.find button');
+    if(!q)return;
+    btn.disabled=true;
+    let found=[];
+    try{found=await search(q);note=found.length?'':'No match. Try adding the state or country.';}
+    catch(err){note=`The search did not work (${err.message}). You can enter coordinates instead, such as 41.88, -87.63.`;}
+    if(gift&&found.length){
+      st.cands=found;
+      if(found.length===1||giftByEta()){choose(found.length===1?found[0]:st.gift);return;}
+    }else if(found.length===1){choose(found[0]);return;}
+    hits=found;editing=true;draw();
+    const again=$(id);if(again){again.value=q;again.focus();}
+  };
+  host.onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.i!==undefined)choose((gift&&!editing?st.cands:hits)[+b.dataset.i]);
+    else if('change' in b.dataset){editing=true;draw(true);}
+    else if('loc' in b.dataset){
+      if(!navigator.geolocation){note='This browser cannot give a location.';draw();return;}
+      b.disabled=true;
+      navigator.geolocation.getCurrentPosition(p=>choose({label:'My location',lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4)}),
+        err=>{note='Could not get your location: '+err.message;draw();},{timeout:15000,maximumAge:6e5});
+    }
+  };
+  draw();
+  return {draw,close(){editing=false;hits=[];note='';draw();}};
+}
+
+/* ---------- the game's time ---------- */
+// The time belongs to the kind of Pikmin chosen when it was typed, so switching kinds keeps the distance.
+const etaPik=()=>PIKMIN_SPEEDS[st.eta.pik]?st.eta.pik:st.pik;
+const etaSec=()=>{const v=k=>Math.max(0,+st.eta[k]||0);return v('d')*DAY+v('h')*3600+v('m')*60;};
+// Picks the match nearest to the game's distance. False when there is nothing to go by.
+function giftByEta(){
+  if(!st.home||!etaSec()||!st.cands.length)return false;
+  const ranked=rankCandidates(st.home,st.cands.map(c=>({...c,location:c})),calibratedDistanceFromEta(etaSec(),etaPik()));
+  st.cands=ranked.map(({label,full,lat,lng})=>({label,full,lat,lng}));
+  st.gift=slim(st.cands[0]);
+  return true;
+}
+// Where the gift is, moved to the game's distance when that fits the chosen place.
+function giftPoint(now){
+  const raw={lat:st.gift.lat,lng:st.gift.lng},d=haversineDistance(now,raw);
+  if(!etaSec())return {origin:raw,note:`<p class="muted">At ${dist(d)}, the game should show about <b>${dur(staticEta(d,st.pik))}</b> for this Pikmin.</p>`};
+  const exact=calibratedDistanceFromEta(etaSec(),etaPik()),off=Math.abs(exact-d);
+  if(off>Math.max(80e3,d*.1))return {origin:raw,note:`<p class="warn">That time means ${dist(exact)}, but ${esc(st.gift.label)} is ${dist(d)} away. It may be another place with the same name, or the time may not be for a ${esc(etaPik())} Pikmin. The time is not used.</p>`};
+  return {origin:calibrateOrigin(now,raw,exact),exact,note:`<p class="muted">Distance set to ${dist(exact)} from the game's time for a ${esc(etaPik())} Pikmin (${dist(off)} from the map's spot).</p>`};
+}
+
+/* ---------- trip ---------- */
+let pickers=[];
+function drawStops(){
+  $('stops').innerHTML=st.stops.map((s,i)=>`<div class="stop" data-i="${i}">
+    <div class="stop-h"><h3>Stop ${i+1}<span class="muted" data-kind></span></h3><button type="button" class="link" data-del aria-label="Remove stop ${i+1}">Remove</button></div>
+    <div data-place></div>
+    <div class="field"><label for="arr${i}">You land</label><input type="datetime-local" id="arr${i}" value="${esc(s.arrive)}"></div></div>`).join('');
+  pickers=[...$('stops').children].map((el,i)=>placePicker(el.querySelector('[data-place]'),
+    {name:`Stop ${i+1}`,get:()=>st.stops[i].place,set:p=>{st.stops[i].place=p;}}));
+  $('backBox').hidden=!st.stops.length;
+  $('returns').checked=st.returns;$('back').value=st.back;$('backField').hidden=!st.returns;
+}
+$('stops').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;st.stops.splice(+b.closest('.stop').dataset.i,1);drawStops();update(true);});
+$('stops').addEventListener('input',e=>{if(e.target.type!=='datetime-local')return;st.stops[+e.target.closest('.stop').dataset.i].arrive=e.target.value;update(true);});
+$('addStop').onclick=()=>{st.stops.push({place:null,arrive:''});drawStops();update(true);$('stops').lastElementChild.querySelector('input').focus();};
+$('returns').onchange=e=>{st.returns=e.target.checked;$('backField').hidden=!st.returns;update(true);};
+$('back').oninput=e=>{st.back=e.target.value;update(true);};
+
+// The itinerary for the solver, from the place you are at now on. Throws a sentence for the page when an entry is missing.
+function itinerary(now){
+  const at=p=>({lat:p.lat,lng:p.lng}),points=[{label:st.home.label,location:at(st.home),t:-Infinity,home:true}];
+  st.stops.forEach((s,i)=>{
+    const t=parse(s.arrive);
+    if(!s.place)throw new Error(`Stop ${i+1}: find the place, or remove the stop.`);
+    if(t===null)throw new Error(`Stop ${i+1}: enter when you land.`);
+    points.push({label:s.place.label,location:at(s.place),t,stop:i});
+  });
+  if(st.stops.length&&st.returns){
+    const t=parse(st.back);
+    if(t===null)throw new Error('Enter when you are back home, or untick “I come back”.');
+    points.push({label:st.home.label,location:at(st.home),t,home:true});
+  }
+  points.forEach((p,i)=>{
+    const name=p.home?'Back home':`Stop ${p.stop+1}`;
+    if(i&&p.t<=points[i-1].t)throw new Error(`${name}: must be later than the place before it.`);
+    if(i&&p.t>now+730*DAY)throw new Error(`${name}: must be within two years.`);
+  });
+  const colors=new Map();
+  return points.map((p,i)=>{
+    const endTime=i+1<points.length?points[i+1].t:Infinity;
+    const kind=p.home?'home':endTime-p.t<DAY?'layover':'destination',key=p.location.lat+','+p.location.lng;
+    if(kind==='destination'&&!colors.has(key))colors.set(key,DESTS[colors.size%DESTS.length]);
+    return {id:'s'+i,label:p.label,location:p.location,startTime:p.t,endTime,kind,stop:p.stop,
+      color:kind==='home'?HOME:kind==='layover'?LAYOVER:colors.get(key)};
+  });
+}
+
+/* ---------- map ---------- */
+// Points along the great circle, with longitudes that never jump by 360 from one to the next.
+function arc(a,b,lng0){
+  const d=haversineDistance(a,b),th=forwardBearing(a,b),n=Math.max(2,Math.ceil(d/75e3)),pts=[];
+  let prev=lng0;
+  for(let i=0;i<=n;i++){const p=i===n?b:destinationPoint(a,d*i/n,th);prev=nearLng(p.lng,prev);pts.push([p.lat,prev]);}
+  return pts;
+}
+const nearLng=(lng,ref)=>lng+360*Math.round((ref-lng)/360);
+function shapes(c,sim){
+  const g=c.origin,color=id=>c.itin.find(s=>s.id===id).color,lines=[],pins=[];
+  let lng=g.lng;
+  for(const l of sim.legs){
+    const o=l.type==='outbound',pts=o?arc(g,l.from,g.lng).reverse():arc(l.from,l.to,lng);
+    if(!o)lng=pts[pts.length-1][1];
+    lines.push({pts,color:o?'#15211B':color(l.segmentId),dashed:o});
+  }
+  const ends=lines.map(l=>l.pts[l.pts.length-1]);
+  lines.push(lines.shift());  // the run out is drawn last, so its dashes show where the way back covers it
+  const places=new Map();
+  for(const s of c.itin){
+    const k=s.location.lat+','+s.location.lng;
+    if(!places.has(k))places.set(k,{...s,dates:[]});
+    if(s.kind!=='home')places.get(k).dates.push(s.endTime===Infinity?`from ${day(s.startTime)}`:days(s.startTime,s.endTime));
+  }
+  for(const p of places.values())pins.push({lat:p.location.lat,lng:nearLng(p.location.lng,g.lng),color:p.color,icon:p.kind==='home'?'🏠':p.kind==='layover'?'✈️':'📍',
+    text:p.kind==='home'?'Home':p.dates.join(', '),tip:`${p.label}${p.dates.length?': '+p.dates.join(', '):''}`});
+  pins.push({lat:g.lat,lng:g.lng,color:'#1D7A53',icon:'🎁',text:'Gift',tip:`Gift: ${st.gift.label}. Picked up ${dayTime(sim.legs[0].endTime)}`});
+  sim.legs.forEach((l,i)=>{
+    if(l.type!=='return'||l.arrives)return;
+    const end=ends[i],next=sim.legs[i+1];
+    pins.push({lat:end[0],lng:end[1],color:color(next.segmentId),turn:true,icon:'',text:day(l.endTime),
+      tip:`${dayTime(l.endTime)}: turns toward ${next.label} at ${end[0].toFixed(2)}, ${l.to.lng.toFixed(2)}`});
+  });
+  return {lines,pins};
+}
+const pinHtml=p=>`<div class="pin${p.turn?' turn':''}" style="--c:${p.color}"><b>${p.icon}</b><span>${esc(p.text)}</span></div>`;
+let map=null,layer=null;
+function drawMap(sh,fit){
+  if(window.L){
+    if(!map){
+      map=L.map('map',{scrollWheelZoom:false,zoomSnap:.25});
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+      layer=L.layerGroup().addTo(map);fit=true;
+    }
+    if(fit)map.fitBounds(L.latLngBounds([...sh.lines.flatMap(l=>l.pts),...sh.pins.map(p=>[p.lat,p.lng])]),{padding:[36,36],maxZoom:12,animate:false});
+    layer.clearLayers();
+    for(const l of sh.lines){
+      L.polyline(l.pts,{color:'#fff',weight:l.dashed?0:7,opacity:.85,interactive:false}).addTo(layer);
+      L.polyline(l.pts,{color:l.color,weight:l.dashed?2.5:5,dashArray:l.dashed?'8 8':null,interactive:false}).addTo(layer);
+    }
+    for(const p of sh.pins)L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:pinHtml(p),iconSize:[0,0]}),title:p.tip,alt:p.tip,zIndexOffset:p.turn?500:0}).bindPopup(esc(p.tip)).addTo(layer);
+    return;
+  }
+  // No Leaflet (offline, or the CDN is blocked): the same shapes on a plain grid.
+  const all=[...sh.lines.flatMap(l=>l.pts),...sh.pins.map(p=>[p.lat,p.lng])],lat=all.map(p=>p[0]),lng=all.map(p=>p[1]);
+  const W=$('map').clientWidth||600,H=380,pad=44,la0=Math.min(...lat),la1=Math.max(...lat),lo0=Math.min(...lng),lo1=Math.max(...lng);
+  const k=Math.max(.2,Math.cos((la0+la1)/2*Math.PI/180)),z=Math.min((W-2*pad)/Math.max(.05,(lo1-lo0)*k),(H-2*pad)/Math.max(.05,la1-la0));
+  const X=o=>W/2+(o-(lo0+lo1)/2)*k*z,Y=a=>H/2-(a-(la0+la1)/2)*z;
+  const step=[.1,.5,1,5,10,20,30].find(s=>s*z>45)||30,grid=[];
+  for(let o=Math.ceil((lo0-60)/step)*step;o<lo1+60;o+=step)grid.push(`<path d="M${X(o).toFixed(1)} 0V${H}"/>`);
+  for(let a=Math.ceil(Math.max(-90,la0-60)/step)*step;a<=Math.min(90,la1+60);a+=step)grid.push(`<path d="M0 ${Y(a).toFixed(1)}H${W}"/>`);
+  $('map').innerHTML=`<svg class="flat" viewBox="0 0 ${W} ${H}" role="img" aria-label="Route without a background map"><g stroke="var(--line)" fill="none">${grid.join('')}</g>
+    ${sh.lines.map(l=>`<polyline fill="none" stroke="${l.dashed?'var(--ink)':l.color}" stroke-width="${l.dashed?2.5:5}"${l.dashed?' stroke-dasharray="8 8"':''} points="${l.pts.map(p=>`${X(p[1]).toFixed(1)},${Y(p[0]).toFixed(1)}`).join(' ')}"/>`).join('')}
+    ${sh.pins.map(p=>`<foreignObject x="${X(p.lng).toFixed(1)}" y="${Y(p.lat).toFixed(1)}" width="1" height="1" style="overflow:visible"><div title="${esc(p.tip)}">${pinHtml(p)}</div></foreignObject>`).join('')}</svg>`;
+}
+
+/* ---------- results ---------- */
+let c=null,mode='best',frame=0;   // c: what the inputs give; mode: a snap button, or a time from the slider
+const sent=()=>mode==='now'?c.o.sendNow:mode==='dest'&&c.o.sendAtDestination?c.o.sendAtDestination:typeof mode==='number'?c.sim(mode):c.o.best;
+const destName=()=>c.itin.find(s=>s.startTime===c.o.sendAtDestination.dispatchTime).label;
+
+// inputs: the entries changed, so solve again. Otherwise only the send time moved.
+function update(inputs){
+  if(inputs){
+    save();
+    c=null;
+    let msg='';
+    document.querySelectorAll('[data-kind]').forEach(e=>{e.textContent='';});
+    document.querySelectorAll('.stop').forEach(e=>e.style.removeProperty('--c'));
+    $('etaNote').innerHTML='';
+    if(!st.home||!st.gift){
+      msg=`<div class="card"><p>Choose where you are and where the gift is to see the route.</p>${!st.home&&!st.gift&&!st.stops.length?'<div><button type="button" id="example">Show an example</button></div>':''}</div>`;
+    }else try{
+      const now=Math.floor(Date.now()/6e4)*60,all=itinerary(now),itin=all.filter(s=>s.endTime>now);
+      for(const s of all)if(s.stop!==undefined){const el=$('stops').children[s.stop];el.style.setProperty('--c',s.color);el.querySelector('[data-kind]').textContent=s.kind==='layover'?' · layover':'';}
+      const g=giftPoint(itin[0].location),p={pikminColor:st.pik,giftOrigin:g.origin,itinerary:itin,calibratedDistance:g.exact,now};
+      $('etaNote').innerHTML=g.note;
+      const last=itin[itin.length-1].startTime;
+      c={itin,origin:g.origin,now,end:last>now?last:now+14*DAY,o:findOptimalDispatch(p),sim:dispatchTime=>simulateExpedition({...p,dispatchTime})};
+      if(typeof mode==='number'&&(mode<now||mode>c.end))mode='best';
+    }catch(err){msg=`<div class="card"><p class="err">${esc(err.message)}</p></div>`;}
+    $('msg').innerHTML=msg;$('msg').hidden=!msg;$('out').hidden=!c;
+    const ex=$('example');if(ex)ex.onclick=example;
+    if(!c)return;
+    drawBest();drawCompare();
+    $('scrub').max=Math.ceil((c.end-c.now)/3600);$('scrubEnd').textContent=day(c.end);
+  }
+  if(!c)return;
+  const s=sent();
+  $('scrub').value=Math.round((s.dispatchTime-c.now)/3600);
+  $('scrub').setAttribute('aria-valuetext',`Send ${dayTime(s.dispatchTime)}, back ${dayTime(s.arrivalTime)}`);
+  const late=s.arrivalTime-c.o.earliestArrivalTime;
+  $('pick').innerHTML=`Send <b>${s.dispatchTime<=c.now?'now':dayTime(s.dispatchTime)}</b>, back <b>${dayTime(s.arrivalTime)}</b><br><span class="muted">Away ${dur(s.expeditionDurationSec)} (${s.inGameDisplayMinutes.toLocaleString()} min)${late>60?`, ${dur(late)} later than the best time`:', the earliest possible'}</span>`;
+  const b=(m,t)=>`<button type="button" data-m="${m}" aria-pressed="${mode===m}">${t}</button>`;
+  $('snaps').innerHTML=b('best','Best time (fastest)')+b('now','Send now')+(c.o.sendAtDestination?b('dest',`On landing in ${esc(destName())}`):'');
+  drawTimeline(s);drawLegs(s);
+  drawMap(shapes(c,s),!!inputs);
+}
+function drawBest(){
+  const {best,sendNow,sendAtDestination:dest}=c.o,isNow=best.dispatchTime===c.now;
+  // Compared with the other obvious choice: waiting until you land, or sending at once.
+  const other=isNow?dest:sendNow,saved=other?other.arrivalTime-best.arrivalTime:0;
+  $('best').innerHTML=`<h2>Best time to send your ${esc(st.pik)} Pikmin</h2><p class="when">${isNow?'Now':esc(dayTime(best.dispatchTime))}</p>
+    <dl class="facts"><div><dt>Back with its decor</dt><dd>${dayTime(best.arrivalTime)}</dd></div>
+    <div><dt>Away for</dt><dd>${dur(best.expeditionDurationSec)}</dd></div>
+    ${saved>60?`<div><dt>Saved, compared with ${isNow?`waiting until ${esc(destName())}`:'sending now'}</dt><dd>${saved>=DAY?`${(saved/DAY).toFixed(1)} days`:dur(saved)}</dd></div>`:''}</dl>`;
+}
+function drawCompare(){
+  const {best,sendNow,sendAtDestination:dest}=c.o;
+  const row=(name,s,top)=>`<tr${top?' class="top"':''}><th scope="row">${name}<small>${dayTime(s.dispatchTime)}</small></th><td>${dayTime(s.arrivalTime)}</td><td>${dur(s.totalElapsedFromNowSec)}</td><td>${dur(s.expeditionDurationSec)}</td></tr>`;
+  $('cmp').innerHTML=`<table><thead><tr><th scope="col">Send</th><th scope="col">Back</th><th scope="col">Wait from today</th><th scope="col">Pikmin away</th></tr></thead><tbody>
+    ${row('Now',sendNow)}${dest?row(`On landing in ${esc(destName())}`,dest):''}${row('Best time',best,true)}</tbody></table>
+    <p class="muted" style="margin-top:8px">While it is away, the Pikmin cannot join your squad or a mushroom battle.</p>`;
+}
+function drawTimeline(s){
+  const t0=c.now,t1=Math.max(s.arrivalTime,c.o.sendNow.arrivalTime,c.itin[c.itin.length-1].startTime+DAY),pc=t=>Math.max(0,Math.min(100,(t-t0)/(t1-t0)*100));
+  const bar=(a,b,color,cls,tip)=>`<i class="${cls}" title="${esc(tip)}" style="--c:${color};left:${pc(a)}%;width:${pc(b)-pc(a)}%"></i>`;
+  $('tl').innerHTML=`<span>You</span><div class="bar">${c.itin.map(g=>bar(g.startTime,g.endTime,g.color,'',g.label)).join('')}</div>
+    <span>Pikmin</span><div class="bar">${s.legs.map(l=>bar(l.startTime,l.endTime,c.itin.find(g=>g.id===l.segmentId).color,l.type==='outbound'?'out':'',l.type==='outbound'?'Running to the gift':'Walking toward '+l.label)).join('')}</div>
+    <span></span><div class="ends" style="margin:0"><span>${day(t0)}</span><span>${day(t1)}</span></div>`;
+  const seen=new Map();
+  for(const g of c.itin)seen.set(g.color+g.label,`<span><i style="--c:${g.color}"></i>Walking toward ${esc(g.label)}</span>`);
+  $('legend').innerHTML=`<span><i class="dash" style="--c:currentColor"></i>Running to the gift</span>${[...seen.values()].join('')}`;
+}
+function drawLegs(s){
+  const gift=esc(st.gift.label);
+  $('legs').innerHTML=(s.dispatchTime>c.now?`<li><b>${day(c.now)} – ${dayTime(s.dispatchTime)}</b>Keep the Pikmin with you (${dur(s.dispatchTime-c.now)}).</li>`:'')
+    +s.legs.map((l,i)=>{
+      const color=c.itin.find(g=>g.id===l.segmentId).color,next=s.legs[i+1],who=esc(l.label),d=`${dist(l.distance)}, ${dur(l.endTime-l.startTime)}`,way=l.distance>100?dir(l.from,l.to)+' ':'';
+      const text=l.type==='outbound'?`Runs ${way}from ${who} to the gift in ${gift} (${d}).`
+        :l.arrives?`Walks ${way}and reaches you in ${who} (${d}).`
+        :`Walks ${way}toward ${who} (${d}), then turns: you land in ${esc(next.label)}.`;
+      return `<li class="${l.type==='outbound'?'out':''}" style="--c:${color}"><b>${l.arrives?`${day(l.startTime)} – ${dayTime(l.endTime)}`:days(l.startTime,l.endTime)}</b>${text}</li>`;}).join('');
+}
+
+/* ---------- controls ---------- */
+$('scrub').oninput=e=>{
+  mode=Math.min(c.end,c.now+e.target.value*3600);
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;update();});
+};
+$('snaps').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;update();$('snaps').querySelector(`[data-m=${mode}]`).focus();};
+$('piks').insertAdjacentHTML('beforeend',Object.entries(PIKMIN_SPEEDS).map(([n,v])=>`<label class="pik"><input type="radio" name="pik" value="${n}"${n===st.pik?' checked':''}><i style="background:${SWATCH[n]}"></i><span>${n}<small>${v.out} out / ${v.ret} back</small></span></label>`).join(''));
+$('piks').onchange=e=>{st.pik=e.target.value;gift.draw();update(true);};
+for(const [id,k] of [['etaD','d'],['etaH','h'],['etaM','m']]){
+  $(id).value=st.eta[k];
+  $(id).oninput=e=>{st.eta[k]=e.target.value;st.eta.pik=st.pik;if(giftByEta())gift.close();update(true);};
+}
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(tz)$('tz').textContent=` (${tz.replace(/_/g,' ')})`;
+const home=placePicker($('home'),{name:'Where you are now',locate:true,get:()=>st.home,set:p=>{st.home=p;if(giftByEta())gift.close();else gift.draw();}});
+const gift=placePicker($('gift'),{name:'Where the gift is',gift:true,get:()=>st.gift,set:p=>{st.gift=p;if(!st.cands.some(x=>x.lat===p.lat&&x.lng===p.lng))st.cands=[];}});
+function example(){
+  const d=new Date();d.setHours(14,0,0,0);const t=d/1000;
+  st={...fresh(),pik:st.pik,home:{label:'Chicago, IL',lat:41.8781,lng:-87.6298},gift:{label:'Boise, ID',lat:43.615,lng:-116.2023},
+    stops:[{place:{label:'Denver, CO',lat:39.8561,lng:-104.6737},arrive:local(t+20*DAY)},{place:{label:'Salt Lake City, UT',lat:40.7608,lng:-111.891},arrive:local(t+20*DAY+4*3600)}],
+    back:local(t+27*DAY)};
+  home.draw();gift.draw();drawStops();update(true);
+}
+drawStops();update(true);
+})();
+</script>

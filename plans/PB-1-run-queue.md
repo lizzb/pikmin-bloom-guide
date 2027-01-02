@@ -2,7 +2,7 @@
 
 The one run queue for this project (owner, 2026-12-11). A sequencing pass, never built itself. Send `NEXT PB-1` (or just `NEXT`) to run the next ready row. This repo is public, so nothing private goes in here.
 
-No rows to run; waiting on owner checks C2 and C3 (filed 2026-12-12) C4 and C5 (filed 2026-12-19), and C6 and C7 (filed 2027-01-02). New work: add rows and set the roadmap status back to QUEUE OPEN.
+No rows to run; waiting on owner checks C2 and C3 (filed 2026-12-12) C4 and C5 (filed 2026-12-19), and C6, C7 and C8 (filed 2027-01-02). New work: add rows and set the roadmap status back to QUEUE OPEN.
 
 ## Open items
 
@@ -17,6 +17,7 @@ No rows to run; waiting on owner checks C2 and C3 (filed 2026-12-12) C4 and C5 (
 | C5 | PB-12 | In the Decor map, open **Data**, paste your Foursquare Places service key and tap **Scan Foursquare**. Note whether it lists a count per category or says the browser could not reach Foursquare (then it needs a small proxy). | |
 | C6 | PB-7 | While the 10% growth promo runs, plant over 2,000 flowers in one session and read the boost on the seedling page. The calculator's unverified formula predicts 43.0%; anything else means the formula needs changing. | |
 | C7 | PB-13 | On your phone, open the guide, tap the **Event challenge helper** card and look over January: the steps, **Community Day, January 9 and 10** and **Wagashi Event dates**. Say whether PB-13 is approved. | |
+| C8 | PB-15 | In the game, open a decor gift expedition without sending it and note the time shown for one kind of Pikmin. In the [gift expedition planner](https://lizzb.github.io/pikmin-bloom-guide/expedition-planner/), pick that kind, enter where you are and the gift's town, and compare with "the game should show about". Repeat with a second kind. A large difference means a speed is wrong. | |
 
 ### Open questions
 
@@ -85,6 +86,14 @@ Owner's OK 2026-12-22 ("ok all").
 | 6.1 | PB-13 | BUILD | 2027-01-01 | 172e873: VERIFIED by builder |
 | 6.2 | PB-13 | VERIFY | 6.1 | skipped: builder verified |
 | 6.3 | PB-14 | BUILD (owner's message 2026-12-24) |  | built and VERIFIED by builder (roadmap PB-14) |
+
+### Phase 7: gift expedition planner
+
+Owner's message 2027-01-02.
+
+| # | Pass | Action | Waits on | Done |
+|---|---|---|---|---|
+| 7.1 | PB-15 | BUILD | | built and VERIFIED by builder (roadmap PB-15); C8 |
 
 ## Pass notes
 

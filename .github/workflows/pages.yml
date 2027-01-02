@@ -28,6 +28,8 @@ jobs:
         run: node tools/test_bloom_engine.js
       - name: Event challenge day-count checks
         run: node tools/test_event_challenge.js
+      - name: Gift expedition checks
+        run: node tools/test_expedition_solver.js
       - name: Build site
         run: python3 tools/build_site.py
       - uses: actions/configure-pages@v5
